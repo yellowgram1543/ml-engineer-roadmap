@@ -37,8 +37,9 @@ export interface DsaPracticeProblem {
   id: string;
   tier: 'Easy' | 'Medium' | 'Hard' | 'Challenge' | string;
   problem: string;
-  cue: string;
+  cue?: string;
   target: string;
+  maxTime?: string;
   striver180?: boolean;
 }
 

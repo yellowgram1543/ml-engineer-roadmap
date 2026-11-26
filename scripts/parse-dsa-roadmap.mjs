@@ -33,6 +33,37 @@ function parseTable(tableLines) {
   return { headers, rows };
 }
 
+function getPacingTimes(problemTitle, tier, rawTarget) {
+  const norm = (problemTitle || '').toLowerCase();
+
+  // Explicit overrides from user image
+  if (norm.includes('next permutation')) return { target: '35 min', maxTime: '50 min' };
+  if (norm.includes('rotate image')) return { target: '30 min', maxTime: '40 min' };
+  if (norm.includes('3sum') && !norm.includes('closest')) return { target: '50 min', maxTime: '65 min' };
+  if (norm.includes('container with most water')) return { target: '30 min', maxTime: '40 min' };
+  if (norm.includes('rotate array')) return { target: '30 min', maxTime: '40 min' };
+  if (norm.includes('duplicate number')) return { target: '40 min', maxTime: '50 min' };
+  if (norm.includes('repeat and missing')) return { target: '35 min', maxTime: '45 min' };
+  if (norm.includes('trapping rain water')) return { target: '50 min', maxTime: '65 min' };
+
+  // Tier-based logic derivation pacing
+  const t = (tier || '').toLowerCase();
+  if (t === 'easy') {
+    return { target: '20 min', maxTime: '30 min' };
+  } else if (t === 'hard' || t === 'challenge') {
+    if (norm.includes('median of two') || norm.includes('sudoku') || norm.includes('alien') || norm.includes('burst balloons')) {
+      return { target: '55 min', maxTime: '75 min' };
+    }
+    return { target: '50 min', maxTime: '65 min' };
+  } else {
+    // Medium
+    if (norm.includes('4sum') || norm.includes('lru cache') || norm.includes('lfu cache') || norm.includes('word break') || norm.includes('reverse nodes') || norm.includes('k-group')) {
+      return { target: '40 min', maxTime: '55 min' };
+    }
+    return { target: '35 min', maxTime: '45 min' };
+  }
+}
+
 function parseContentElements(lines, idPrefix, allCheckableIds) {
   const elements = [];
   let i = 0;
@@ -424,12 +455,14 @@ function parseBlockSection(blockHeading, blockLines, phaseId, phaseName, allChec
           if (row.length >= 4) {
             probCounter++;
             const cid = `${id}-ladder-${probCounter}`;
+            const pacing = getPacingTimes(row[1], row[0], row[3]);
             practiceLadder.push({
               id: cid,
               tier: row[0],
               problem: row[1],
               cue: row[2],
-              target: row[3],
+              target: pacing.target,
+              maxTime: pacing.maxTime,
               striver180: isStriver180(row[1]),
             });
             blockCheckables.push(cid);
@@ -916,12 +949,14 @@ function createSyntheticPhaseD(allCheckableIds) {
       const cid = `${id}-ladder-${idx + 1}`;
       blockCheckables.push(cid);
       allCheckableIds.push(cid);
+      const pacing = getPacingTimes(pr.problem, pr.tier, pr.target);
       return {
         id: cid,
         tier: pr.tier,
         problem: pr.problem,
         cue: pr.cue,
-        target: pr.target,
+        target: pacing.target,
+        maxTime: pacing.maxTime,
         striver180: isStriver180(pr.problem),
       };
     });

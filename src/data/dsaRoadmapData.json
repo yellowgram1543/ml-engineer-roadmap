@@ -714,7 +714,8 @@
               "tier": "Easy",
               "problem": "Two Sum II — Input Array Is Sorted (LC 167)",
               "cue": "Sorted pair, opposite ends",
-              "target": "12 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -722,7 +723,8 @@
               "tier": "Easy",
               "problem": "Valid Palindrome (LC 125)",
               "cue": "Mirrored compare, skip non-alnum",
-              "target": "10 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": false
             },
             {
@@ -730,7 +732,8 @@
               "tier": "Easy",
               "problem": "Pascal's Triangle (LC 118)",
               "cue": "Row simulation with previous row sums",
-              "target": "12 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -738,7 +741,8 @@
               "tier": "Easy",
               "problem": "Remove Duplicates from Sorted Array (LC 26)",
               "cue": "Read/write pointer gap",
-              "target": "10 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -746,7 +750,8 @@
               "tier": "Easy",
               "problem": "Best Time to Buy and Sell Stock (LC 121)",
               "cue": "Single pass tracking minimum buy price",
-              "target": "12 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -754,7 +759,8 @@
               "tier": "Easy",
               "problem": "Sort Colors (LC 75)",
               "cue": "Dutch National Flag, three regions",
-              "target": "15 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -762,7 +768,8 @@
               "tier": "Medium",
               "problem": "Set Matrix Zeroes (LC 73)",
               "cue": "First row/col as O(1) flags",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -770,7 +777,8 @@
               "tier": "Medium",
               "problem": "Next Permutation (LC 31)",
               "cue": "Find pivot, swap successor, reverse tail",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "50 min",
               "striver180": true
             },
             {
@@ -778,7 +786,8 @@
               "tier": "Medium",
               "problem": "Rotate Image (LC 48)",
               "cue": "Transpose matrix + reverse each row",
-              "target": "20 min",
+              "target": "30 min",
+              "maxTime": "40 min",
               "striver180": true
             },
             {
@@ -786,7 +795,8 @@
               "tier": "Medium",
               "problem": "3Sum (LC 15)",
               "cue": "Sort + fix one + two-pointer dedupe",
-              "target": "25 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -794,7 +804,8 @@
               "tier": "Medium",
               "problem": "Container With Most Water (LC 11)",
               "cue": "Move the shorter wall inward",
-              "target": "20 min",
+              "target": "30 min",
+              "maxTime": "40 min",
               "striver180": false
             },
             {
@@ -802,7 +813,8 @@
               "tier": "Medium",
               "problem": "Rotate Array (LC 189)",
               "cue": "Three reversals, O(1) space",
-              "target": "20 min",
+              "target": "30 min",
+              "maxTime": "40 min",
               "striver180": true
             },
             {
@@ -810,7 +822,8 @@
               "tier": "Medium",
               "problem": "Find the Duplicate Number (LC 287)",
               "cue": "Floyd cycle detection on array indices",
-              "target": "20 min",
+              "target": "40 min",
+              "maxTime": "50 min",
               "striver180": true
             },
             {
@@ -818,7 +831,8 @@
               "tier": "Medium",
               "problem": "Repeat and Missing Number (InterviewBit / GFG)",
               "cue": "Math equations (sum & sum of squares) or XOR",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -826,7 +840,8 @@
               "tier": "Hard",
               "problem": "Trapping Rain Water (LC 42)",
               "cue": "Opposite ends with running max",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             }
           ],
@@ -1234,7 +1249,8 @@
               "tier": "Easy",
               "problem": "Two Sum (LC 1)",
               "cue": "Seen-before complement map",
-              "target": "10 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -1242,7 +1258,8 @@
               "tier": "Easy",
               "problem": "Valid Anagram (LC 242)",
               "cue": "Frequency count array",
-              "target": "10 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -1250,7 +1267,8 @@
               "tier": "Easy",
               "problem": "Isomorphic Strings (LC 205)",
               "cue": "Two-way character bijection maps",
-              "target": "15 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": false
             },
             {
@@ -1258,7 +1276,8 @@
               "tier": "Medium",
               "problem": "Group Anagrams (LC 49)",
               "cue": "Canonical sorted key or 26-tuple",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -1266,7 +1285,8 @@
               "tier": "Medium",
               "problem": "4Sum (LC 18)",
               "cue": "Sort + two nested loops + two pointers",
-              "target": "25 min",
+              "target": "40 min",
+              "maxTime": "55 min",
               "striver180": true
             },
             {
@@ -1274,7 +1294,8 @@
               "tier": "Medium",
               "problem": "Subarray Sum Equals K (LC 560)",
               "cue": "Prefix sum + {0: 1} frequency map",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -1282,7 +1303,8 @@
               "tier": "Medium",
               "problem": "Longest Consecutive Sequence (LC 128)",
               "cue": "HashSet + start-of-sequence lookup",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -1290,7 +1312,8 @@
               "tier": "Medium",
               "problem": "Largest Subarray with 0 Sum (GFG / LC 525)",
               "cue": "Earliest prefix sum index map",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -1298,7 +1321,8 @@
               "tier": "Medium",
               "problem": "Count Subarrays with Given XOR K (InterviewBit / GFG)",
               "cue": "Prefix XOR running count hashmap",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -1306,7 +1330,8 @@
               "tier": "Medium",
               "problem": "Continuous Subarray Sum (LC 523)",
               "cue": "Prefix mod k + earliest index",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             }
           ],
@@ -1680,7 +1705,8 @@
               "tier": "Easy",
               "problem": "Maximum Average Subarray I (LC 643)",
               "cue": "Fixed window",
-              "target": "10 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": false
             },
             {
@@ -1688,7 +1714,8 @@
               "tier": "Medium",
               "problem": "Longest Substring Without Repeating Characters (LC 3)",
               "cue": "Variable longest + set",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -1696,7 +1723,8 @@
               "tier": "Medium",
               "problem": "Longest Repeating Character Replacement (LC 424)",
               "cue": "Validity on len - maxfreq",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -1704,7 +1732,8 @@
               "tier": "Medium",
               "problem": "Permutation in String (LC 567)",
               "cue": "Fixed window + count match",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -1712,7 +1741,8 @@
               "tier": "Medium",
               "problem": "Find All Anagrams in a String (LC 438)",
               "cue": "Fixed window + count match",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -1720,7 +1750,8 @@
               "tier": "Medium",
               "problem": "Max Consecutive Ones III (LC 1004)",
               "cue": "At most k flips",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -1728,7 +1759,8 @@
               "tier": "Medium",
               "problem": "Fruit Into Baskets (LC 904)",
               "cue": "At most 2 distinct",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -1736,7 +1768,8 @@
               "tier": "Medium",
               "problem": "Minimum Size Subarray Sum (LC 209)",
               "cue": "Shortest, positive numbers",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -1744,7 +1777,8 @@
               "tier": "Hard",
               "problem": "Minimum Window Substring (LC 76)",
               "cue": "Need/have, shortest",
-              "target": "40 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -1752,7 +1786,8 @@
               "tier": "Hard",
               "problem": "Subarrays with K Different Integers (LC 992)",
               "cue": "atMost(k) - atMost(k-1)",
-              "target": "40 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             }
           ],
@@ -2125,7 +2160,8 @@
               "tier": "Easy",
               "problem": "Range Sum Query — Immutable (LC 303)",
               "cue": "1D prefix sum array",
-              "target": "10 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": false
             },
             {
@@ -2133,7 +2169,8 @@
               "tier": "Easy",
               "problem": "Find Pivot Index (LC 724)",
               "cue": "Left sum vs total minus left",
-              "target": "12 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": false
             },
             {
@@ -2141,7 +2178,8 @@
               "tier": "Easy",
               "problem": "Maximum Subarray (LC 53)",
               "cue": "Kadane's single pass running max",
-              "target": "12 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -2149,7 +2187,8 @@
               "tier": "Easy",
               "problem": "Majority Element (> n/2) (LC 169)",
               "cue": "Boyer-Moore voting algorithm",
-              "target": "15 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -2157,7 +2196,8 @@
               "tier": "Medium",
               "problem": "Majority Element II (> n/3) (LC 229)",
               "cue": "Boyer-Moore two candidate counters",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -2165,7 +2205,8 @@
               "tier": "Medium",
               "problem": "Product of Array Except Self (LC 238)",
               "cue": "Prefix and suffix products, O(1) space",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -2173,7 +2214,8 @@
               "tier": "Medium",
               "problem": "Maximum Product Subarray (LC 152)",
               "cue": "Kadane tracking both min and max",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -2181,7 +2223,8 @@
               "tier": "Medium",
               "problem": "Subarray Sums Divisible by K (LC 974)",
               "cue": "Prefix mod k + frequency hashmap",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -2189,7 +2232,8 @@
               "tier": "Medium",
               "problem": "Range Sum Query 2D — Immutable (LC 304)",
               "cue": "2D inclusion-exclusion",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -2197,7 +2241,8 @@
               "tier": "Medium",
               "problem": "Contiguous Array (LC 525)",
               "cue": "Map 0 to -1, prefix sum index map",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -2205,7 +2250,8 @@
               "tier": "Hard",
               "problem": "Reverse Pairs (LC 493)",
               "cue": "Modified merge sort split counting",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -2213,7 +2259,8 @@
               "tier": "Hard",
               "problem": "Count Inversions in Array (GFG / LC 493 Var)",
               "cue": "Merge sort inversion counting",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             }
           ],
@@ -2607,7 +2654,8 @@
               "tier": "Easy",
               "problem": "Binary Search (LC 704)",
               "cue": "Canonical invariant template",
-              "target": "8 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": false
             },
             {
@@ -2615,7 +2663,8 @@
               "tier": "Easy",
               "problem": "Sqrt(x) (LC 69)",
               "cue": "Integer binary search on answer",
-              "target": "12 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": false
             },
             {
@@ -2623,7 +2672,8 @@
               "tier": "Medium",
               "problem": "Search in a 2D Matrix (LC 74)",
               "cue": "Virtual 1D index mapping",
-              "target": "15 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -2631,7 +2681,8 @@
               "tier": "Medium",
               "problem": "Single Element in a Sorted Array (LC 540)",
               "cue": "Halves parity check on even/odd indices",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -2639,7 +2690,8 @@
               "tier": "Medium",
               "problem": "Find First and Last Position (LC 34)",
               "cue": "Lower bound and upper bound bisection",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -2647,7 +2699,8 @@
               "tier": "Medium",
               "problem": "Search in Rotated Sorted Array (LC 33)",
               "cue": "Sorted-half monotonic test",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -2655,7 +2708,8 @@
               "tier": "Medium",
               "problem": "Find Minimum in Rotated Sorted Array (LC 153)",
               "cue": "Pivot search comparison with high",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -2663,7 +2717,8 @@
               "tier": "Medium",
               "problem": "Find Peak Element (LC 162)",
               "cue": "Gradient / local monotonicity climb",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -2671,7 +2726,8 @@
               "tier": "Medium",
               "problem": "Koko Eating Bananas (LC 875)",
               "cue": "Predicate feasibility search on speed",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -2679,7 +2735,8 @@
               "tier": "Hard",
               "problem": "Allocate Minimum Number of Pages (GFG / LC 410)",
               "cue": "Feasibility check on max page limit",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -2687,7 +2744,8 @@
               "tier": "Hard",
               "problem": "Aggressive Cows (SPOJ / LC 1552)",
               "cue": "Feasibility distance check on sorted stalls",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -2695,7 +2753,8 @@
               "tier": "Hard",
               "problem": "Matrix Median (InterviewBit / GFG)",
               "cue": "Row-wise binary search count",
-              "target": "40 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -2703,7 +2762,8 @@
               "tier": "Hard",
               "problem": "K-th Element of Two Sorted Arrays (GFG / LC 4 Var)",
               "cue": "Partition invariant on two sorted arrays",
-              "target": "40 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -2711,7 +2771,8 @@
               "tier": "Hard",
               "problem": "Median of Two Sorted Arrays (LC 4)",
               "cue": "Partition cut balance condition",
-              "target": "45 min",
+              "target": "55 min",
+              "maxTime": "75 min",
               "striver180": true
             }
           ],
@@ -3119,7 +3180,8 @@
               "tier": "Easy",
               "problem": "Merge Sorted Array (LC 88)",
               "cue": "Three pointers from the back",
-              "target": "12 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -3127,7 +3189,8 @@
               "tier": "Medium",
               "problem": "Sort an Array (LC 912)",
               "cue": "Merge sort or randomized quicksort",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -3135,7 +3198,8 @@
               "tier": "Medium",
               "problem": "Kth Largest Element in an Array (LC 215)",
               "cue": "Quickselect or min-heap",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -3143,7 +3207,8 @@
               "tier": "Medium",
               "problem": "Merge Intervals (LC 56)",
               "cue": "Sort by start + merge",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -3151,7 +3216,8 @@
               "tier": "Medium",
               "problem": "Insert Interval (LC 57)",
               "cue": "Three-phase scan",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -3159,7 +3225,8 @@
               "tier": "Medium",
               "problem": "Meeting Rooms II (LC 253)",
               "cue": "Sweep line or min-heap of end times",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -3167,7 +3234,8 @@
               "tier": "Medium",
               "problem": "Non-overlapping Intervals (LC 435)",
               "cue": "Greedy by earliest end time",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -3175,7 +3243,8 @@
               "tier": "Medium",
               "problem": "Largest Number (LC 179)",
               "cue": "Custom comparator: a+b vs b+a",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -3183,7 +3252,8 @@
               "tier": "Hard",
               "problem": "Meeting Rooms III (LC 2402)",
               "cue": "Heaps + assignment simulation",
-              "target": "40 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             }
           ],
@@ -3552,7 +3622,8 @@
               "tier": "Easy",
               "problem": "Valid Palindrome II (LC 680)",
               "cue": "Two pointers with one mismatch skip",
-              "target": "15 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": false
             },
             {
@@ -3560,7 +3631,8 @@
               "tier": "Easy",
               "problem": "Roman to Integer (LC 13)",
               "cue": "Subtractive numeral pairs",
-              "target": "12 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -3568,7 +3640,8 @@
               "tier": "Easy",
               "problem": "Longest Common Prefix (LC 14)",
               "cue": "Horizontal scanning or vertical scan",
-              "target": "15 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -3576,7 +3649,8 @@
               "tier": "Medium",
               "problem": "Reverse Words in a String (LC 151)",
               "cue": "In-place word token reversal",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -3584,7 +3658,8 @@
               "tier": "Medium",
               "problem": "String to Integer (atoi) (LC 8)",
               "cue": "Deterministic state machine + clamping",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -3592,7 +3667,8 @@
               "tier": "Medium",
               "problem": "Implement strStr / KMP (LC 28)",
               "cue": "Longest prefix which is suffix (LPS)",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -3600,7 +3676,8 @@
               "tier": "Medium",
               "problem": "Longest Palindromic Substring (LC 5)",
               "cue": "Expand around 2n-1 potential centres",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -3608,7 +3685,8 @@
               "tier": "Medium",
               "problem": "Count and Say (LC 38)",
               "cue": "Run-length string generation",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -3616,7 +3694,8 @@
               "tier": "Medium",
               "problem": "Compare Version Numbers (LC 165)",
               "cue": "Two-pointer chunk numerical comparison",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -3624,7 +3703,8 @@
               "tier": "Hard",
               "problem": "Minimum Characters to Make Palindromic (GFG / LC 214)",
               "cue": "KMP LPS on s + '#' + rev(s)",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             }
           ],
@@ -4273,7 +4353,8 @@
               "tier": "Easy",
               "problem": "Reverse Linked List (LC 206)",
               "cue": "Three-pointer pointer reversal",
-              "target": "10 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -4281,7 +4362,8 @@
               "tier": "Easy",
               "problem": "Middle of the Linked List (LC 876)",
               "cue": "Fast and slow runner pointers",
-              "target": "10 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -4289,7 +4371,8 @@
               "tier": "Easy",
               "problem": "Merge Two Sorted Lists (LC 21)",
               "cue": "Dummy head + tail pointer splice",
-              "target": "12 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -4297,7 +4380,8 @@
               "tier": "Easy",
               "problem": "Linked List Cycle (LC 141)",
               "cue": "Floyd's cycle-finding tortoise and hare",
-              "target": "12 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -4305,7 +4389,8 @@
               "tier": "Easy",
               "problem": "Delete Node in a Linked List (LC 237)",
               "cue": "Copy next value and skip next pointer",
-              "target": "8 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -4313,7 +4398,8 @@
               "tier": "Easy",
               "problem": "Intersection of Two Linked Lists (LC 160)",
               "cue": "Dual pointer traversal with length switch",
-              "target": "15 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -4322,6 +4408,7 @@
               "problem": "Palindrome Linked List (LC 234)",
               "cue": "Find middle, reverse half, compare",
               "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -4329,7 +4416,8 @@
               "tier": "Medium",
               "problem": "Remove Nth Node From End of List (LC 19)",
               "cue": "Fast runner n-step lead gap",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -4337,7 +4425,8 @@
               "tier": "Medium",
               "problem": "Linked List Cycle II (LC 142)",
               "cue": "Floyd cycle detection and meeting node",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -4345,7 +4434,8 @@
               "tier": "Medium",
               "problem": "Rotate List (LC 61)",
               "cue": "Connect tail to head, break at k",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -4353,7 +4443,8 @@
               "tier": "Medium",
               "problem": "Add Two Numbers (LC 2)",
               "cue": "Traverse with carry propagation",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -4361,7 +4452,8 @@
               "tier": "Medium",
               "problem": "Copy List with Random Pointer (LC 138)",
               "cue": "Interweave nodes or hash map clone",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -4369,7 +4461,8 @@
               "tier": "Medium",
               "problem": "Flattening a Linked List (GFG / LC 430 Var)",
               "cue": "Merge sorted sublists recursively",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -4377,7 +4470,8 @@
               "tier": "Hard",
               "problem": "LRU Cache (LC 146)",
               "cue": "Hash map + Doubly Linked List in O(1)",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -4385,7 +4479,8 @@
               "tier": "Hard",
               "problem": "Reverse Nodes in k-Group (LC 25)",
               "cue": "Segment reversal with count lookahead",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             }
           ],
@@ -4812,7 +4907,8 @@
               "tier": "Easy",
               "problem": "Valid Parentheses (LC 20)",
               "cue": "Stack top matching brackets",
-              "target": "10 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -4820,7 +4916,8 @@
               "tier": "Easy",
               "problem": "Implement Min Stack (LC 155)",
               "cue": "Value and running minimum pairs",
-              "target": "15 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -4828,7 +4925,8 @@
               "tier": "Easy",
               "problem": "Next Greater Element I (LC 496)",
               "cue": "Monotonic decreasing stack with hashmap",
-              "target": "15 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -4836,7 +4934,8 @@
               "tier": "Easy",
               "problem": "Next Smaller Element (InterviewBit / GFG)",
               "cue": "Monotonic stack looking for smaller element",
-              "target": "15 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -4844,7 +4943,8 @@
               "tier": "Medium",
               "problem": "Daily Temperatures (LC 739)",
               "cue": "Monotonic stack storing unresolved indices",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -4852,7 +4952,8 @@
               "tier": "Medium",
               "problem": "Next Greater Element II (LC 503)",
               "cue": "Monotonic stack with 2n circular loop",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -4860,7 +4961,8 @@
               "tier": "Medium",
               "problem": "Online Stock Span (LC 901)",
               "cue": "Monotonic stack storing (price, span)",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -4868,7 +4970,8 @@
               "tier": "Medium",
               "problem": "Asteroid Collision (LC 735)",
               "cue": "Stack collision resolution with signs",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -4876,7 +4979,8 @@
               "tier": "Medium",
               "problem": "The Celebrity Problem (LC 277)",
               "cue": "Stack elimination or two-pointer candidate",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -4884,7 +4988,8 @@
               "tier": "Medium",
               "problem": "Sort a Stack (GFG / Recursion)",
               "cue": "Recursion-based insertion sort",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -4892,7 +4997,8 @@
               "tier": "Hard",
               "problem": "Largest Rectangle in Histogram (LC 84)",
               "cue": "Monotonic stack with sentinel zero",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -4900,7 +5006,8 @@
               "tier": "Hard",
               "problem": "LFU Cache (LC 460)",
               "cue": "Frequency map + DLL per frequency tier",
-              "target": "40 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             }
           ],
@@ -5289,7 +5396,8 @@
               "tier": "Easy",
               "problem": "Implement Queue using Stacks (LC 232)",
               "cue": "In-stack and out-stack amortised O(1)",
-              "target": "15 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -5297,7 +5405,8 @@
               "tier": "Easy",
               "problem": "Implement Stack using Queues (LC 225)",
               "cue": "Single queue rotation or two queues",
-              "target": "15 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -5305,7 +5414,8 @@
               "tier": "Easy",
               "problem": "Number of Recent Calls (LC 933)",
               "cue": "Deque sliding timestamp window",
-              "target": "12 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": false
             },
             {
@@ -5313,7 +5423,8 @@
               "tier": "Medium",
               "problem": "Design Circular Queue (LC 622)",
               "cue": "Fixed array with head/tail modulo index",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -5321,7 +5432,8 @@
               "tier": "Medium",
               "problem": "Sliding Window Maximum (LC 239)",
               "cue": "Monotonic decreasing deque of indices",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -5329,7 +5441,8 @@
               "tier": "Medium",
               "problem": "Rotting Oranges (LC 994)",
               "cue": "Multi-source BFS with time-level queue",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -5337,7 +5450,8 @@
               "tier": "Medium",
               "problem": "01 Matrix (LC 542)",
               "cue": "Multi-source BFS expanding from all zeros",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -5345,7 +5459,8 @@
               "tier": "Medium",
               "problem": "Open the Lock (LC 752)",
               "cue": "BFS level traversal with visited deadends",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -5353,7 +5468,8 @@
               "tier": "Hard",
               "problem": "Sliding Window Median (LC 480)",
               "cue": "Two heaps with lazy deletion or multiset",
-              "target": "40 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             }
           ],
@@ -5711,7 +5827,8 @@
               "tier": "Easy",
               "problem": "Kth Largest Element in a Stream (LC 703)",
               "cue": "Size-k min-heap tracking threshold",
-              "target": "15 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -5719,7 +5836,8 @@
               "tier": "Easy",
               "problem": "Last Stone Weight (LC 1046)",
               "cue": "Max-heap simulation via negated values",
-              "target": "12 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": false
             },
             {
@@ -5727,7 +5845,8 @@
               "tier": "Medium",
               "problem": "Top K Frequent Elements (LC 347)",
               "cue": "Counter + min-heap or bucket sort O(n)",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -5735,7 +5854,8 @@
               "tier": "Medium",
               "problem": "K Closest Points to Origin (LC 973)",
               "cue": "Max-heap of size k on Euclidean distance",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -5743,7 +5863,8 @@
               "tier": "Medium",
               "problem": "Maximum Sum Combination (InterviewBit / GFG)",
               "cue": "Max-heap + visited index set on sorted arrays",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -5751,7 +5872,8 @@
               "tier": "Medium",
               "problem": "Reorganize String (LC 767)",
               "cue": "Max-heap tracking counts with cooldown slot",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -5760,6 +5882,7 @@
               "problem": "Furthest Building You Can Reach (LC 1642)",
               "cue": "Min-heap of largest ladder allocations",
               "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -5767,7 +5890,8 @@
               "tier": "Hard",
               "problem": "Merge k Sorted Lists (LC 23)",
               "cue": "Min-heap of current node heads",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -5775,7 +5899,8 @@
               "tier": "Hard",
               "problem": "Find Median from Data Stream (LC 295)",
               "cue": "Two balanced heaps (max-heap + min-heap)",
-              "target": "40 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -5783,7 +5908,8 @@
               "tier": "Hard",
               "problem": "IPO (LC 502)",
               "cue": "Two heaps: min-capital and max-profit",
-              "target": "40 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             }
           ],
@@ -6173,7 +6299,8 @@
               "tier": "Easy",
               "problem": "Maximum Depth of Binary Tree (LC 104)",
               "cue": "DFS postorder depth: 1 + max(L, R)",
-              "target": "8 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -6181,7 +6308,8 @@
               "tier": "Easy",
               "problem": "Same Tree (LC 100)",
               "cue": "Simultaneous structural DFS matching",
-              "target": "10 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -6189,7 +6317,8 @@
               "tier": "Easy",
               "problem": "Invert Binary Tree (LC 226)",
               "cue": "Swap left and right children recursively",
-              "target": "10 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": false
             },
             {
@@ -6197,7 +6326,8 @@
               "tier": "Easy",
               "problem": "Symmetric Tree (LC 101)",
               "cue": "Mirror recursion on dual roots",
-              "target": "12 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -6206,6 +6336,7 @@
               "problem": "Diameter of Binary Tree (LC 543)",
               "cue": "Postorder global diameter updates",
               "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -6213,7 +6344,8 @@
               "tier": "Medium",
               "problem": "Binary Tree Level Order Traversal (LC 102)",
               "cue": "BFS queue level-by-level processing",
-              "target": "15 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -6221,7 +6353,8 @@
               "tier": "Medium",
               "problem": "Binary Tree Zigzag Level Order Traversal (LC 103)",
               "cue": "BFS levels with alternating reverse",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -6229,7 +6362,8 @@
               "tier": "Medium",
               "problem": "Binary Tree Right Side View (LC 199)",
               "cue": "Level order collecting rightmost element",
-              "target": "18 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -6237,7 +6371,8 @@
               "tier": "Medium",
               "problem": "Boundary Traversal of Binary Tree (LC 545)",
               "cue": "Left boundary + leaves + reverse right boundary",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -6245,7 +6380,8 @@
               "tier": "Medium",
               "problem": "Top View of Binary Tree (GFG / LC 314 Var)",
               "cue": "BFS queue tracking horizontal coordinate",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -6253,7 +6389,8 @@
               "tier": "Medium",
               "problem": "Bottom View of Binary Tree (GFG / LC 314 Var)",
               "cue": "BFS horizontal coordinate map overwriting",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -6261,7 +6398,8 @@
               "tier": "Medium",
               "problem": "Maximum Width of Binary Tree (LC 662)",
               "cue": "BFS with 0-based node indexing",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -6269,7 +6407,8 @@
               "tier": "Medium",
               "problem": "Lowest Common Ancestor of a Binary Tree (LC 236)",
               "cue": "Subtree result matching both targets",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -6277,7 +6416,8 @@
               "tier": "Medium",
               "problem": "Construct Tree from Preorder and Inorder (LC 105)",
               "cue": "Root from preorder, split inorder via map",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -6285,7 +6425,8 @@
               "tier": "Medium",
               "problem": "Construct Tree from Inorder and Postorder (LC 106)",
               "cue": "Root from postorder, split inorder via map",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -6293,7 +6434,8 @@
               "tier": "Hard",
               "problem": "Binary Tree Maximum Path Sum (LC 124)",
               "cue": "Global max path with max(0, gain)",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -6301,7 +6443,8 @@
               "tier": "Hard",
               "problem": "Serialize and Deserialize Binary Tree (LC 297)",
               "cue": "Preorder string with sentinel null tokens",
-              "target": "40 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             }
           ],
@@ -6742,7 +6885,8 @@
               "tier": "Easy",
               "problem": "Search in a Binary Search Tree (LC 700)",
               "cue": "Directional BST descent",
-              "target": "8 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -6750,7 +6894,8 @@
               "tier": "Easy",
               "problem": "Lowest Common Ancestor of a BST (LC 235)",
               "cue": "Branching split point check",
-              "target": "15 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -6759,6 +6904,7 @@
               "problem": "Convert Sorted Array to BST (LC 108)",
               "cue": "Pick midpoint as root, divide and conquer",
               "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -6766,7 +6912,8 @@
               "tier": "Easy",
               "problem": "Range Sum of BST (LC 938)",
               "cue": "Directional range pruning",
-              "target": "15 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": false
             },
             {
@@ -6774,7 +6921,8 @@
               "tier": "Medium",
               "problem": "Validate Binary Search Tree (LC 98)",
               "cue": "Pass valid (low, high) range bounds",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -6782,7 +6930,8 @@
               "tier": "Medium",
               "problem": "Kth Smallest Element in a BST (LC 230)",
               "cue": "Inorder traversal counter or stack",
-              "target": "22 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -6790,7 +6939,8 @@
               "tier": "Medium",
               "problem": "Two Sum IV - Input is a BST (LC 653)",
               "cue": "Dual BST iterators or hash set lookup",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -6798,7 +6948,8 @@
               "tier": "Medium",
               "problem": "Populating Next Right Pointers (LC 116)",
               "cue": "Level traversal or parent next links",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -6806,7 +6957,8 @@
               "tier": "Medium",
               "problem": "Ceil and Floor in a BST (GFG / LC 700 Var)",
               "cue": "Directional tracking of closest bounds",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -6814,7 +6966,8 @@
               "tier": "Medium",
               "problem": "Binary Search Tree Iterator (LC 173)",
               "cue": "Explicit stack mimicking inorder descent",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -6822,7 +6975,8 @@
               "tier": "Hard",
               "problem": "Recover a Binary Search Tree (LC 99)",
               "cue": "Inorder traversal finding two swapped nodes",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -6830,7 +6984,8 @@
               "tier": "Hard",
               "problem": "Size of the Largest BST in Binary Tree (LC 333)",
               "cue": "Bottom-up return of (isBST, size, min, max)",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             }
           ],
@@ -7226,7 +7381,8 @@
               "tier": "Medium",
               "problem": "Subsets (LC 78)",
               "cue": "Include/exclude or loop",
-              "target": "15 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -7234,7 +7390,8 @@
               "tier": "Medium",
               "problem": "Subsets II (LC 90)",
               "cue": "Sort + skip duplicates at same depth",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -7242,7 +7399,8 @@
               "tier": "Medium",
               "problem": "Permutations (LC 46)",
               "cue": "Used-set or in-place swap",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -7250,7 +7408,8 @@
               "tier": "Medium",
               "problem": "Permutations II (LC 47)",
               "cue": "Sort + used-array with duplicate skip",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -7258,7 +7417,8 @@
               "tier": "Medium",
               "problem": "Combination Sum (LC 39)",
               "cue": "Re-use allowed, subtract from target",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -7266,7 +7426,8 @@
               "tier": "Medium",
               "problem": "Combination Sum II (LC 40)",
               "cue": "Use-once, sort + dedupe at breadth",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -7274,7 +7435,8 @@
               "tier": "Medium",
               "problem": "Combinations (LC 77)",
               "cue": "Fixed size k, prune when remaining elements cannot satisfy",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -7282,7 +7444,8 @@
               "tier": "Medium",
               "problem": "Letter Combinations of a Phone Number (LC 17)",
               "cue": "Digit-to-letters mapping DFS",
-              "target": "15 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -7290,7 +7453,8 @@
               "tier": "Medium",
               "problem": "Generate Parentheses (LC 22)",
               "cue": "Count open < n and close < open",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -7298,7 +7462,8 @@
               "tier": "Medium",
               "problem": "Word Search (LC 79)",
               "cue": "Grid DFS + in-place visited marking",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -7306,7 +7471,8 @@
               "tier": "Hard",
               "problem": "N-Queens (LC 51)",
               "cue": "Three conflict sets: col, diag1, diag2",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -7314,7 +7480,8 @@
               "tier": "Hard",
               "problem": "Palindrome Partitioning (LC 131)",
               "cue": "Prefix is-palindrome check + recurse",
-              "target": "30 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             }
           ],
@@ -7957,7 +8124,8 @@
               "tier": "Medium",
               "problem": "Implement Trie (Prefix Tree) (LC 208)",
               "cue": "TrieNode with children dict and isEnd flag",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -7965,7 +8133,8 @@
               "tier": "Medium",
               "problem": "Design Add and Search Words (LC 211)",
               "cue": "Wildcard '.' branches over all children",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -7973,7 +8142,8 @@
               "tier": "Medium",
               "problem": "Replace Words (LC 648)",
               "cue": "Walk trie until shortest root prefix found",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -7981,7 +8151,8 @@
               "tier": "Medium",
               "problem": "Rat in a Maze Problem (GFG / Backtracking)",
               "cue": "Backtracking 4-direction path discovery",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -7989,7 +8160,8 @@
               "tier": "Medium",
               "problem": "M-Coloring Problem (GFG / Backtracking)",
               "cue": "Backtracking vertex coloring check",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -7997,7 +8169,8 @@
               "tier": "Medium",
               "problem": "Word Break II (LC 140)",
               "cue": "Trie / memoized DFS sentence construction",
-              "target": "35 min",
+              "target": "40 min",
+              "maxTime": "55 min",
               "striver180": true
             },
             {
@@ -8005,7 +8178,8 @@
               "tier": "Hard",
               "problem": "Sudoku Solver (LC 37)",
               "cue": "Row, col, and 3x3 box constraint sets",
-              "target": "45 min",
+              "target": "55 min",
+              "maxTime": "75 min",
               "striver180": true
             },
             {
@@ -8013,7 +8187,8 @@
               "tier": "Hard",
               "problem": "Word Search II (LC 212)",
               "cue": "Prefix trie + grid DFS with tree pruning",
-              "target": "45 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -8021,7 +8196,8 @@
               "tier": "Hard",
               "problem": "Partition to K Equal Sum Subsets (LC 698)",
               "cue": "Sort descending + bucket filling DFS",
-              "target": "40 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -8029,7 +8205,8 @@
               "tier": "Hard",
               "problem": "Maximum XOR of Two Numbers in an Array (LC 421)",
               "cue": "Bitwise binary trie maximum search",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             }
           ],
@@ -8436,7 +8613,8 @@
               "tier": "Medium",
               "problem": "Number of Islands (LC 200)",
               "cue": "Grid DFS/BFS sink visited land cells",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -8444,7 +8622,8 @@
               "tier": "Medium",
               "problem": "Max Area of Island (LC 695)",
               "cue": "Recursive component area counting",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -8452,7 +8631,8 @@
               "tier": "Medium",
               "problem": "Flood Fill (LC 733)",
               "cue": "Connected cell color mutation DFS",
-              "target": "15 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -8460,7 +8640,8 @@
               "tier": "Medium",
               "problem": "Clone Graph (LC 133)",
               "cue": "Visited hashmap mapping old node to new",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -8468,7 +8649,8 @@
               "tier": "Medium",
               "problem": "Is Graph Bipartite? (LC 785)",
               "cue": "2-color BFS/DFS odd-cycle conflict test",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -8476,7 +8658,8 @@
               "tier": "Medium",
               "problem": "Course Schedule (LC 207)",
               "cue": "Directed cycle detection (3-state coloring)",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -8484,7 +8667,8 @@
               "tier": "Medium",
               "problem": "Course Schedule II (LC 210)",
               "cue": "Kahn's algorithm with indegree queue",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -8492,7 +8676,8 @@
               "tier": "Medium",
               "problem": "Surrounded Regions (LC 130)",
               "cue": "Reverse DFS boundary-connected marking",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -8501,6 +8686,7 @@
               "problem": "Pacific Atlantic Water Flow (LC 417)",
               "cue": "Dual ocean inward reachable DFS",
               "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -8508,7 +8694,8 @@
               "tier": "Medium",
               "problem": "Word Ladder (LC 127)",
               "cue": "BFS on intermediate wildcard word states",
-              "target": "40 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -8516,7 +8703,8 @@
               "tier": "Hard",
               "problem": "Strongly Connected Components (Kosaraju / GFG)",
               "cue": "DFS postorder stack + reverse transpose DFS",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -8524,7 +8712,8 @@
               "tier": "Hard",
               "problem": "Alien Dictionary (LC 269)",
               "cue": "Lexicographical order topological sort",
-              "target": "45 min",
+              "target": "55 min",
+              "maxTime": "75 min",
               "striver180": false
             }
           ],
@@ -8955,7 +9144,8 @@
               "tier": "Medium",
               "problem": "Number of Provinces (LC 547)",
               "cue": "DSU component counting on adjacency",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -8963,7 +9153,8 @@
               "tier": "Medium",
               "problem": "Redundant Connection (LC 684)",
               "cue": "DSU cycle detection on first closed edge",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -8972,6 +9163,7 @@
               "problem": "Accounts Merge (LC 721)",
               "cue": "Union by shared email address",
               "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -8979,7 +9171,8 @@
               "tier": "Medium",
               "problem": "Number of Connected Components (LC 323)",
               "cue": "DSU decrement on successful union",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -8987,7 +9180,8 @@
               "tier": "Medium",
               "problem": "Evaluate Division (LC 399)",
               "cue": "Weighted DSU ratios or graph BFS",
-              "target": "40 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -8995,7 +9189,8 @@
               "tier": "Medium",
               "problem": "MST using Prim's Algorithm (GFG / LC 1584 Var)",
               "cue": "Priority queue growing tree from seed",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -9004,6 +9199,7 @@
               "problem": "Min Cost to Connect All Points (LC 1584)",
               "cue": "Kruskal's algorithm with sorted edges + DSU",
               "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -9011,7 +9207,8 @@
               "tier": "Medium",
               "problem": "Satisfiability of Equality Equations (LC 990)",
               "cue": "Union equality pairs, verify inequality",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -9019,7 +9216,8 @@
               "tier": "Hard",
               "problem": "Redundant Connection II (LC 685)",
               "cue": "Directed two-parents and cycle case logic",
-              "target": "45 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -9027,7 +9225,8 @@
               "tier": "Hard",
               "problem": "Optimize Water Distribution in a Village (LC 1168)",
               "cue": "Virtual well source node + Kruskal MST",
-              "target": "40 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             }
           ],
@@ -9425,7 +9624,8 @@
               "tier": "Medium",
               "problem": "Network Delay Time / Dijkstra (LC 743)",
               "cue": "Min-heap relaxation with dist array",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -9433,7 +9633,8 @@
               "tier": "Medium",
               "problem": "Path with Maximum Probability (LC 1514)",
               "cue": "Max-heap Dijkstra with probabilities",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -9442,6 +9643,7 @@
               "problem": "Cheapest Flights Within K Stops / Bellman-Ford (LC 787)",
               "cue": "K+1 rounds edge relaxation",
               "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -9450,6 +9652,7 @@
               "problem": "Path with Minimum Effort (LC 1631)",
               "cue": "Min-heap Dijkstra on max-edge weight",
               "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -9458,6 +9661,7 @@
               "problem": "Swim in Rising Water (LC 778)",
               "cue": "Priority queue Dijkstra or binary search",
               "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -9465,7 +9669,8 @@
               "tier": "Hard",
               "problem": "Find the City / Floyd-Warshall (LC 1334)",
               "cue": "Triple loop all-pairs shortest paths",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -9473,7 +9678,8 @@
               "tier": "Hard",
               "problem": "Minimum Cost to Reach Destination in Time (LC 1928)",
               "cue": "Dijkstra tracking (time, cost) states",
-              "target": "45 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -9481,7 +9687,8 @@
               "tier": "Hard",
               "problem": "Shortest Path with Obstacles Elimination (LC 1293)",
               "cue": "3D state BFS over (r, c, k_remaining)",
-              "target": "45 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             }
           ],
@@ -9911,7 +10118,8 @@
               "tier": "Easy",
               "problem": "Single Number (LC 136)",
               "cue": "XOR cancellation: a ^ a = 0",
-              "target": "10 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": false
             },
             {
@@ -9919,7 +10127,8 @@
               "tier": "Easy",
               "problem": "Number of 1 Bits (LC 191)",
               "cue": "Brian Kernighan bit trick: x & (x - 1)",
-              "target": "8 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": false
             },
             {
@@ -9927,7 +10136,8 @@
               "tier": "Easy",
               "problem": "Counting Bits (LC 338)",
               "cue": "Bit manipulation DP: dp[i] = dp[i >> 1] + (i & 1)",
-              "target": "15 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": false
             },
             {
@@ -9935,7 +10145,8 @@
               "tier": "Easy",
               "problem": "Assign Cookies (LC 455)",
               "cue": "Two pointers greedy match smallest child",
-              "target": "10 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": true
             },
             {
@@ -9943,7 +10154,8 @@
               "tier": "Medium",
               "problem": "N Meetings in One Room (GFG / LC 435 Var)",
               "cue": "Sort by finish time, greedy selection",
-              "target": "15 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -9951,7 +10163,8 @@
               "tier": "Medium",
               "problem": "Minimum Platforms Required (GFG / LC 253 Var)",
               "cue": "Sort arrivals and departures, sweep line",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -9959,7 +10172,8 @@
               "tier": "Medium",
               "problem": "Job Sequencing Problem (GFG / LC 1235 Var)",
               "cue": "Sort by profit desc, place at latest slot",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -9967,7 +10181,8 @@
               "tier": "Medium",
               "problem": "Fractional Knapsack Problem (GFG / Greedy)",
               "cue": "Sort by value/weight ratio desc, greedy fill",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -9975,7 +10190,8 @@
               "tier": "Medium",
               "problem": "Greedy Minimum Coins (GFG / Greedy)",
               "cue": "Greedy largest denomination decrement",
-              "target": "15 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -9983,7 +10199,8 @@
               "tier": "Medium",
               "problem": "Jump Game (LC 55)",
               "cue": "Running farthest reachable boundary",
-              "target": "15 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -9991,7 +10208,8 @@
               "tier": "Medium",
               "problem": "Jump Game II (LC 45)",
               "cue": "Interval window boundary BFS jumps",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -9999,7 +10217,8 @@
               "tier": "Medium",
               "problem": "Gas Station (LC 134)",
               "cue": "Total fuel deficit and greedy reset start",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -10007,7 +10226,8 @@
               "tier": "Medium",
               "problem": "Single Number II (LC 137)",
               "cue": "Bit-level counting mod 3",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -10015,7 +10235,8 @@
               "tier": "Medium",
               "problem": "Single Number III (LC 260)",
               "cue": "Total XOR + lowest set bit partition",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -10023,7 +10244,8 @@
               "tier": "Hard",
               "problem": "Candy (LC 135)",
               "cue": "Two-pass left-to-right and right-to-left",
-              "target": "30 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             }
           ],
@@ -10642,7 +10864,8 @@
               "tier": "Easy",
               "problem": "Climbing Stairs (LC 70)",
               "cue": "dp[i] = dp[i-1] + dp[i-2], Fibonacci transition",
-              "target": "10 min",
+              "target": "20 min",
+              "maxTime": "30 min",
               "striver180": false
             },
             {
@@ -10650,7 +10873,8 @@
               "tier": "Medium",
               "problem": "House Robber (LC 198)",
               "cue": "dp[i] = max(dp[i-1], dp[i-2] + nums[i])",
-              "target": "15 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -10658,7 +10882,8 @@
               "tier": "Medium",
               "problem": "Decode Ways (LC 91)",
               "cue": "Single digit and two-digit valid code transitions",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -10666,7 +10891,8 @@
               "tier": "Medium",
               "problem": "Longest Increasing Subsequence (LC 300)",
               "cue": "Patience sorting binary search or O(n²) DP",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -10674,7 +10900,8 @@
               "tier": "Medium",
               "problem": "Maximum Sum Increasing Subsequence (GFG / LC 300 Var)",
               "cue": "LIS variation accumulating max sum instead of length",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -10682,7 +10909,8 @@
               "tier": "Medium",
               "problem": "House Robber II (LC 213)",
               "cue": "Break circle into two subproblems: nums[0..n-2] and nums[1..n-1]",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -10690,7 +10918,8 @@
               "tier": "Medium",
               "problem": "Maximum Length of Repeated Subarray (LC 718)",
               "cue": "Suffix match matching dp[i][j] = dp[i-1][j-1] + 1",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -10698,7 +10927,8 @@
               "tier": "Medium",
               "problem": "Integer Break (LC 343)",
               "cue": "dp[i] = max(j * (i - j), j * dp[i - j])",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             }
           ],
@@ -10821,7 +11051,8 @@
               "tier": "Medium",
               "problem": "0/1 Knapsack Problem (GFG / Standard)",
               "cue": "Item iteration with capacity iterating backwards to prevent reuse",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -10829,7 +11060,8 @@
               "tier": "Medium",
               "problem": "Partition Equal Subset Sum (LC 416)",
               "cue": "Target = sum(nums) / 2, 0/1 knapsack backward loop",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -10837,7 +11069,8 @@
               "tier": "Medium",
               "problem": "Target Sum (LC 494)",
               "cue": "Subset sum transformation: P = (sum + S) / 2",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -10845,7 +11078,8 @@
               "tier": "Medium",
               "problem": "Coin Change (LC 322)",
               "cue": "Unbounded knapsack min coins: dp[a] = min(dp[a], dp[a - c] + 1)",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -10853,7 +11087,8 @@
               "tier": "Medium",
               "problem": "Coin Change II (LC 518)",
               "cue": "Unbounded knapsack total ways: coins outer loop",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -10861,7 +11096,8 @@
               "tier": "Medium",
               "problem": "Rod Cutting Problem (GFG / LC 322 Var)",
               "cue": "Unbounded knapsack max value cut: dp[j] = max(dp[j], price[i] + dp[j - i])",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -10869,7 +11105,8 @@
               "tier": "Medium",
               "problem": "Ones and Zeroes (LC 474)",
               "cue": "2D capacity 0/1 knapsack: dp[m][n] iterating backwards",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -10877,7 +11114,8 @@
               "tier": "Medium",
               "problem": "Last Stone Weight II (LC 1049)",
               "cue": "Minimize difference between two partitions, target = sum // 2",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -10885,7 +11123,8 @@
               "tier": "Medium",
               "problem": "Combination Sum IV (LC 377)",
               "cue": "Target outer loop counts all ordered permutations",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             }
           ],
@@ -11009,7 +11248,8 @@
               "tier": "Medium",
               "problem": "Unique Paths (LC 62)",
               "cue": "dp[r][c] = dp[r-1][c] + dp[r][c-1], rolling 1D array",
-              "target": "15 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -11017,7 +11257,8 @@
               "tier": "Medium",
               "problem": "Minimum Path Sum (LC 64)",
               "cue": "dp[r][c] = min(dp[r-1][c], dp[r][c-1]) + grid[r][c]",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -11025,7 +11266,8 @@
               "tier": "Medium",
               "problem": "Longest Common Subsequence (LC 1143)",
               "cue": "Match: dp[i-1][j-1]+1; Mismatch: max(dp[i-1][j], dp[i][j-1])",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -11033,7 +11275,8 @@
               "tier": "Hard",
               "problem": "Edit Distance (LC 72)",
               "cue": "Insert, Delete, Replace operations on 2D table",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -11041,7 +11284,8 @@
               "tier": "Medium",
               "problem": "Maximal Square (LC 221)",
               "cue": "dp[r][c] = min(left, top, diag) + 1 when cell is '1'",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -11049,7 +11293,8 @@
               "tier": "Medium",
               "problem": "Word Break (LC 139)",
               "cue": "1D boolean matching with dictionary word lookup",
-              "target": "25 min",
+              "target": "40 min",
+              "maxTime": "55 min",
               "striver180": true
             },
             {
@@ -11057,7 +11302,8 @@
               "tier": "Hard",
               "problem": "Dungeon Game (LC 174)",
               "cue": "Bottom-right to top-left reverse DP for minimum initial health",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -11065,7 +11311,8 @@
               "tier": "Medium",
               "problem": "Interleaving String (LC 97)",
               "cue": "2D matching of s1[i-1] and s2[j-1] against s3[i+j-1]",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             }
           ],
@@ -11188,7 +11435,8 @@
               "tier": "Hard",
               "problem": "Matrix Chain Multiplication (MCM) (GFG / Partition DP)",
               "cue": "Partition cut k from i to j: min(dp[i][k] + dp[k+1][j] + cost)",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -11196,7 +11444,8 @@
               "tier": "Hard",
               "problem": "Burst Balloons (LC 312)",
               "cue": "Interval DP: consider balloon k popped LAST in range [i, j]",
-              "target": "35 min",
+              "target": "55 min",
+              "maxTime": "75 min",
               "striver180": false
             },
             {
@@ -11204,7 +11453,8 @@
               "tier": "Hard",
               "problem": "Palindrome Partitioning II (LC 132)",
               "cue": "MCM cut variation for minimum cuts to partition palindrome",
-              "target": "30 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -11212,7 +11462,8 @@
               "tier": "Hard",
               "problem": "Minimum Cost to Cut a Stick (LC 1547)",
               "cue": "Interval DP on sorted cuts array with boundary sticks",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -11220,7 +11471,8 @@
               "tier": "Hard",
               "problem": "Maximum Profit in Job Scheduling (LC 1235)",
               "cue": "Sort by end time + DP with binary search for non-overlapping job",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -11228,7 +11480,8 @@
               "tier": "Medium",
               "problem": "House Robber III (LC 337)",
               "cue": "Tree postorder DFS returning (rob_current, not_rob_current)",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -11236,7 +11489,8 @@
               "tier": "Medium",
               "problem": "Best Time to Buy and Sell Stock with Cooldown (LC 309)",
               "cue": "3-state machine: Hold, Sold (cooldown), Rest",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -11244,7 +11498,8 @@
               "tier": "Hard",
               "problem": "Russian Doll Envelopes (LC 354)",
               "cue": "Sort by width asc, height desc; run LIS on heights",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             }
           ],
@@ -11367,7 +11622,8 @@
               "tier": "Medium",
               "problem": "Pow(x, n) (LC 50)",
               "cue": "Binary exponentiation in O(log n), handle negative n",
-              "target": "15 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -11375,7 +11631,8 @@
               "tier": "Medium",
               "problem": "Super Pow (LC 372)",
               "cue": "Modular exponentiation with array of digits: a^b % 1337",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -11383,7 +11640,8 @@
               "tier": "Medium",
               "problem": "Can I Win (LC 464)",
               "cue": "Minimax with bitmask state representing chosen integers",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -11391,7 +11649,8 @@
               "tier": "Medium",
               "problem": "Beautiful Arrangement (LC 526)",
               "cue": "Bitmask DP / memoized backtracking on valid index divisibility",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -11399,7 +11658,8 @@
               "tier": "Hard",
               "problem": "Egg Dropping Problem (LC 887)",
               "cue": "Binary search or DP with k eggs and n floors: 1 + max(break, survive)",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -11407,7 +11667,8 @@
               "tier": "Hard",
               "problem": "Find the Shortest Superstring (LC 943)",
               "cue": "TSP with overlap graph: dp[mask][last] bitmask DP",
-              "target": "40 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -11415,7 +11676,8 @@
               "tier": "Hard",
               "problem": "Smallest Sufficient Team (LC 1125)",
               "cue": "Bitmask DP covering all required skills with minimum people",
-              "target": "40 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             }
           ],
@@ -11560,7 +11822,8 @@
               "tier": "Medium",
               "problem": "Design Tic-Tac-Toe (LC 348)",
               "cue": "O(1) move verification via row/col/diag counters",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -11568,7 +11831,8 @@
               "tier": "Hard",
               "problem": "Design In-Memory File System (LC 588)",
               "cue": "Trie / Composite directory hierarchy with path parsing",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -11576,7 +11840,8 @@
               "tier": "Medium",
               "problem": "Design Twitter (LC 355)",
               "cue": "Follower graph + merge-k sorted tweet feeds with heap",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -11584,7 +11849,8 @@
               "tier": "Hard",
               "problem": "Design Search Autocomplete System (LC 642)",
               "cue": "Trie + historical query frequency ranking",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -11592,7 +11858,8 @@
               "tier": "Medium",
               "problem": "Design Underground System (LC 1396)",
               "cue": "Check-in/out tracking + route average compute",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -11600,7 +11867,8 @@
               "tier": "Medium",
               "problem": "Design Snake Game (LC 353)",
               "cue": "Deque coordinate simulation + 2D boundary collision checks",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -11608,7 +11876,8 @@
               "tier": "Medium",
               "problem": "Design Browser History (LC 1472)",
               "cue": "Doubly-linked list or two-stack URL history traversal",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -11616,7 +11885,8 @@
               "tier": "Medium",
               "problem": "Design Food Rating System (LC 2353)",
               "cue": "Hash map + SortedSet / Heap for top cuisine ratings",
-              "target": "30 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             }
           ],
@@ -11745,7 +12015,8 @@
               "tier": "Hard",
               "problem": "Trapping Rain Water II (LC 407)",
               "cue": "3D priority queue min-heap flood-fill from boundary inward",
-              "target": "40 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -11753,7 +12024,8 @@
               "tier": "Hard",
               "problem": "Minimum Cost to Cut a Stick (LC 1547)",
               "cue": "Interval DP: add 0 and n, sort cuts, dp[i][j] = cost + cuts[j] - cuts[i]",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -11761,7 +12033,8 @@
               "tier": "Hard",
               "problem": "Minimum Window Subsequence (LC 727)",
               "cue": "Two pointers + reverse validation for contiguous substring",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -11769,7 +12042,8 @@
               "tier": "Hard",
               "problem": "Regular Expression Matching (LC 10)",
               "cue": "2D DP handling '.' and '*' Kleene star transitions",
-              "target": "40 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -11777,7 +12051,8 @@
               "tier": "Hard",
               "problem": "Wildcard Matching (LC 44)",
               "cue": "2D DP / greedy two-pointer matching with '?' and '*'",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             }
           ],
@@ -11956,7 +12231,8 @@
               "tier": "Medium",
               "problem": "Longest Substring Without Repeating Characters (LC 3)",
               "cue": "Set A · Sliding window with hash map",
-              "target": "15 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -11964,7 +12240,8 @@
               "tier": "Medium",
               "problem": "3Sum (LC 15)",
               "cue": "Set A · Two pointers on sorted array",
-              "target": "20 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -11972,7 +12249,8 @@
               "tier": "Hard",
               "problem": "Minimum Window Substring (LC 76)",
               "cue": "Set A · Sliding window frequency counter",
-              "target": "25 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -11980,7 +12258,8 @@
               "tier": "Medium",
               "problem": "Course Schedule II (LC 210)",
               "cue": "Set B · Kahn's topological sort",
-              "target": "20 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -11988,7 +12267,8 @@
               "tier": "Medium",
               "problem": "Lowest Common Ancestor of a Binary Tree (LC 236)",
               "cue": "Set B · Postorder tree traversal",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             },
             {
@@ -11996,7 +12276,8 @@
               "tier": "Hard",
               "problem": "Trapping Rain Water (LC 42)",
               "cue": "Set C · Two pointers max-left/max-right",
-              "target": "30 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": true
             },
             {
@@ -12004,7 +12285,8 @@
               "tier": "Hard",
               "problem": "Alien Dictionary (LC 269)",
               "cue": "Set C · Graph build + topological sort",
-              "target": "35 min",
+              "target": "55 min",
+              "maxTime": "75 min",
               "striver180": false
             },
             {
@@ -12012,7 +12294,8 @@
               "tier": "Medium",
               "problem": "Word Break (LC 139)",
               "cue": "Set D · 1D DP with dictionary set",
-              "target": "20 min",
+              "target": "40 min",
+              "maxTime": "55 min",
               "striver180": true
             },
             {
@@ -12020,7 +12303,8 @@
               "tier": "Medium",
               "problem": "Clone Graph (LC 133)",
               "cue": "Set D · BFS / DFS hash map copy",
-              "target": "25 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": true
             }
           ],
@@ -12287,6 +12571,7 @@
               "problem": "LLD 1 — Token Bucket Rate Limiter",
               "cue": "Sliding window + token bucket with thread safety",
               "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -12294,7 +12579,8 @@
               "tier": "Hard",
               "problem": "LLD 2 — LRU / LFU In-Memory Cache",
               "cue": "Doubly linked list + freq-buckets with O(1) eviction",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -12303,6 +12589,7 @@
               "problem": "LLD 3 — Multi-Floor Parking Lot System",
               "cue": "Vehicle hierarchy, spot allocation & fee strategy",
               "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -12310,7 +12597,8 @@
               "tier": "Hard",
               "problem": "LLD 4 — Elevator Controller Dispatcher",
               "cue": "LOOK/SCAN heuristic + heap scheduling",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -12319,6 +12607,7 @@
               "problem": "LLD 5 — Splitwise Expense Sharing System",
               "cue": "Balance sheet graph + minimum cash flow algorithm",
               "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -12326,7 +12615,8 @@
               "tier": "Hard",
               "problem": "LLD 6 — Chess / Board Game Engine Model",
               "cue": "Command pattern, board state & move validation",
-              "target": "35 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -12334,7 +12624,8 @@
               "tier": "Medium",
               "problem": "Mock Round 1 — Peer Coding Medium",
               "cue": "Observed single medium with live scoring rubric",
-              "target": "45 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -12342,7 +12633,8 @@
               "tier": "Hard",
               "problem": "Mock Round 2 — Coding with Follow-up Twist",
               "cue": "Medium problem + invariant-breaking twist",
-              "target": "45 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -12350,7 +12642,8 @@
               "tier": "Hard",
               "problem": "Mock Round 3 — Solo Camera-On Hard",
               "cue": "Hard problem under camera with continuous narration",
-              "target": "45 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -12358,7 +12651,8 @@
               "tier": "Hard",
               "problem": "Mock Round 4 — Senior Engineer Deep-Dive",
               "cue": "System architecture + project STAR deep-dive",
-              "target": "60 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             }
           ],
@@ -12892,7 +13186,8 @@
               "tier": "Medium",
               "problem": "Day 91: ML Coding From Scratch",
               "cue": "Implement k-means, logistic regression with GD, AUC",
-              "target": "45 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -12900,7 +13195,8 @@
               "tier": "Medium",
               "problem": "Day 92: SQL Under Timer",
               "cue": "10 timed queries with window functions & self-joins",
-              "target": "45 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -12908,7 +13204,8 @@
               "tier": "Medium",
               "problem": "Day 93: ML Theory Rapid-Fire",
               "cue": "30 rapid-fire questions answered out loud",
-              "target": "45 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -12916,7 +13213,8 @@
               "tier": "Hard",
               "problem": "Day 94: ML System Design",
               "cue": "End-to-end recommender/search system in 45m",
-              "target": "45 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -12924,7 +13222,8 @@
               "tier": "Medium",
               "problem": "Day 95: Statistics & Experimentation",
               "cue": "Power calculation, CUPED variance reduction, A/B",
-              "target": "45 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             }
           ],
@@ -13060,7 +13359,8 @@
               "tier": "Medium",
               "problem": "Simulated Loop Round 1: Core Coding",
               "cue": "LRU Cache or Number of Islands with continuous narration",
-              "target": "45 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -13068,7 +13368,8 @@
               "tier": "Hard",
               "problem": "Simulated Loop Round 2: Coding + Twist",
               "cue": "Course Schedule II with cycle node recovery twist",
-              "target": "45 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -13076,7 +13377,8 @@
               "tier": "Hard",
               "problem": "Simulated Loop Round 3: Specialist / LLD",
               "cue": "SDE: Rate Limiter LLD · ML: k-means or RecSys Design",
-              "target": "45 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -13084,7 +13386,8 @@
               "tier": "Medium",
               "problem": "Simulated Loop Round 4: Behavioral STAR",
               "cue": "3 STAR stories strictly ≤ 90s each under interrogation",
-              "target": "45 min",
+              "target": "35 min",
+              "maxTime": "45 min",
               "striver180": false
             },
             {
@@ -13092,7 +13395,8 @@
               "tier": "Hard",
               "problem": "Day 96: Weakness Report & Ledger Sweep",
               "cue": "Replay open rows & write written gap self-assessment",
-              "target": "60 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -13100,7 +13404,8 @@
               "tier": "Hard",
               "problem": "Day 97: Targeted Repair Coding Mock",
               "cue": "Repair gap 1 and gap 2 with timed coding mock",
-              "target": "45 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -13108,7 +13413,8 @@
               "tier": "Hard",
               "problem": "Day 99: Loop Weakest Dimension Repair",
               "cue": "Two timed sets addressing the loop's weakest dimension",
-              "target": "60 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             },
             {
@@ -13116,7 +13422,8 @@
               "tier": "Challenge",
               "problem": "Day 100: Final Graduation Gate",
               "cue": "Final ledger sweep, 6 STAR stories, graduation bar ≥ 14/20",
-              "target": "60 min",
+              "target": "50 min",
+              "maxTime": "65 min",
               "striver180": false
             }
           ],

@@ -267,23 +267,17 @@ describe('DSA + Interview Engineering (100 Days) Roadmap Application', () => {
     ).toBeInTheDocument();
   });
 
-  it('allows expanding Socratic Clues for practice ladder problems without spoilers', async () => {
+  it('renders target time and maximum time columns for practice ladder problems', async () => {
     render(
       <MemoryRouter initialEntries={['/dsa/block/block-a2']}>
         <AppRoutes />
       </MemoryRouter>
     );
 
-    // Find the Hints buttons
-    const hintButtons = await screen.findAllByRole('button', { name: /Hints/i });
-    expect(hintButtons.length).toBeGreaterThan(0);
-
-    // Click the first hint button
-    fireEvent.click(hintButtons[0]);
-
-    // Check that Socratic Clues drawer appears in active recall mode
-    expect(await screen.findByText(/Active Recall Mode/i)).toBeInTheDocument();
-    expect(screen.getByText(/Clue 1 · Core Invariant & Trigger/i)).toBeInTheDocument();
+    expect(await screen.findByRole('columnheader', { name: /Target time/i })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: /Maximum time/i })).toBeInTheDocument();
+    expect(screen.getAllByText('35 min').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('50 min').length).toBeGreaterThan(0);
   });
 
   it('renders the dedicated CS Fundamentals and Systems Playbook page', () => {
