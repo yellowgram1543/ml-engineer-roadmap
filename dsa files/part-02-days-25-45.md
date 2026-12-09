@@ -13,8 +13,8 @@
 | **Phase** | B — Linked structures, trees, recursion |
 | **Days** | 25–45 |
 | **Blocks** | B1 linked lists · B2 stacks and monotonic stack · B3 queues and deques · B4 heaps · B5 binary trees · B6 binary search trees · B7 backtracking I |
-| **New problems** | ~65 |
-| **Checkpoints** | Day 25 (checkpoint 1), Day 45 (checkpoint 2) |
+| **New problems** | 87 |
+| **Checkpoint** | Day 45 — 120 minutes, 3 problems (checkpoint 2) |
 | **Outcome** | Manipulate pointers without losing references, write every tree traversal both recursively and iteratively, and generate combinations under a recursion template you can reproduce cold. |
 
 **Prerequisites.** Phase A gate passed. Specifically: you can write a loop invariant, you are fluent with `None` checks, and you can state complexity before coding.
@@ -80,6 +80,13 @@
 | Hard | LRU Cache (LC 146) | Hash map + Doubly Linked List in O(1) | 35 min |
 | Hard | Reverse Nodes in k-Group (LC 25) | Segment reversal with count lookahead | 35 min |
 
+### What interviewers probe
+
+- Why must Floyd's cycle-entry reset work mathematically (distance `a` from head to entry equals `k·c - b` from meeting point)?
+- How does Copy List with Random Pointer achieve O(1) extra space without a hash map, and how do you restore the original list?
+- In LRU Cache, what happens if you forget to remove the evicted key from the hash map as well as the doubly linked list?
+- In Reverse Nodes in k-Group, how do you avoid reversing a trailing partial group of fewer than `k` nodes?
+
 > **Gate B1.** Reverse, reverse-II, and reorder written without losing a node on the first run. Floyd entry-point derived on paper, not memorised. LRU Cache passes `get`/`put` with capacity 1 and capacity 2.
 
 ---
@@ -141,6 +148,13 @@
 | Hard | Largest Rectangle in Histogram (LC 84) | Monotonic stack with sentinel zero | 35 min |
 | Hard | LFU Cache (LC 460) | Frequency map + DLL per frequency tier | 40 min |
 
+### What interviewers probe
+
+- Why is Largest Rectangle in Histogram O(n) when there is an inner `while` loop popping bars?
+- How do you handle duplicate bar heights in a monotonic stack (strict `<` vs `<=` pop condition)?
+- In LFU Cache, why do you need `min_freq` tracking alongside per-frequency doubly linked lists to stay O(1)?
+- In Min Stack, can you achieve O(1) extra space (without storing pairs) by encoding deltas, and what overflow caveat applies?
+
 > **Gate B2.** Largest Rectangle in Histogram written with the sentinel and the width formula correct on the first run. You can state the pop condition for four different monotonic variants without notes. Remove K Digits produces "0" rather than "" for the all-zeros case.
 
 ---
@@ -192,6 +206,13 @@
 | Medium | 01 Matrix (LC 542) | Multi-source BFS expanding from all zeros | 25 min |
 | Medium | Open the Lock (LC 752) | BFS level traversal with visited deadends | 30 min |
 | Hard | Sliding Window Median (LC 480) | Two heaps with lazy deletion or multiset | 40 min |
+
+### What interviewers probe
+
+- Why does marking `visited` on dequeue instead of enqueue cause TLE or memory blowup on grids?
+- In Sliding Window Maximum, why does the monotonic deque beat a max-heap in asymptotic time (O(n) vs O(n log k))?
+- In Implement Queue using Stacks, prove the O(1) amortised cost using the banker's / accounting method.
+- In multi-source BFS (Rotting Oranges / 01 Matrix), why must all initial sources be enqueued before the first level pops?
 
 > **Gate B3.** Sliding Window Maximum in O(n) from memory. You can explain, in one sentence, why deque beats heap for a fixed window. Every BFS you write marks visited on enqueue.
 
@@ -249,6 +270,13 @@
 | Hard | Merge k Sorted Lists (LC 23) | Min-heap of current node heads | 35 min |
 | Hard | Find Median from Data Stream (LC 295) | Two balanced heaps (max-heap + min-heap) | 40 min |
 | Hard | IPO (LC 502) | Two heaps: min-capital and max-profit | 40 min |
+
+### What interviewers probe
+
+- Why is `heapq.heapify` O(n) rather than O(n log n)?
+- In Find Median from Data Stream, what changes if 99% of numbers fall in `[0, 100]` (counting array / bucket optimisation)?
+- How does lazy deletion work when a problem requires removing an arbitrary element from a heap (e.g. Sliding Window Median)?
+- When does Quickselect beat a size-k heap for Top-K, and when does a heap win (streaming / immutability / worst-case bounds)?
 
 > **Gate B4.** Running median with correct rebalancing on the first run, tested on even and odd insert counts. You can justify O(n log k) out loud. You can say when quickselect or bucket sort beats a heap.
 
@@ -315,11 +343,18 @@
 | Hard | Binary Tree Maximum Path Sum (LC 124) | Global max path with max(0, gain) | 35 min |
 | Hard | Serialize and Deserialize Binary Tree (LC 297) | Preorder string with sentinel null tokens | 40 min |
 
+### What interviewers probe
+
+- In Binary Tree Maximum Path Sum, what breaks if all node values are negative and you initialise `best = 0`?
+- Why can you reconstruct a binary tree from Preorder + Inorder, yet Preorder + Postorder is only unique for full binary trees?
+- In Lowest Common Ancestor, what happens if one of `p` or `q` might NOT exist in the tree?
+- How does Morris traversal achieve O(1) extra space, and why must it restore the temporary right pointers before finishing?
+
 > **Gate B5.** All four traversals written recursively and iteratively from memory. Maximum Path Sum correct with negative-node tests. Serialize/deserialize round-trips a random tree of 100 nodes including duplicates.
 
 ---
 
-## Block B6 — Binary search trees · Days 41–43
+## Block B6 — Binary search trees · Days 41–42
 
 **Objective.** Exploit the ordering invariant, and know exactly when a BST degrades to a linked list.
 
@@ -374,11 +409,18 @@
 | Hard | Recover a Binary Search Tree (LC 99) | Inorder traversal finding two swapped nodes | 35 min |
 | Hard | Size of the Largest BST in Binary Tree (LC 333) | Bottom-up return of (isBST, size, min, max) | 35 min |
 
+### What interviewers probe
+
+- What counterexample breaks naive BST validation that only checks `left.val < node.val < right.val`?
+- In Kth Smallest Element in a BST, how would you optimise repeated `kthSmallest` calls if the BST is modified frequently (augmented subtree sizes)?
+- In Recover Binary Search Tree, how do you distinguish two adjacent swapped nodes from two non-adjacent swapped nodes during inorder traversal?
+- In BST Iterator, why is space O(h) rather than O(n), and what is the worst-case time of a single `next()` call versus amortised?
+
 > **Gate B6.** Validate BST passes the deep-violation counterexample. Delete-node handles all three cases. You can explain why degenerate insertion is O(n) and what a balanced tree buys.
 
 ---
 
-## Block B7 — Backtracking I · Days 44–45
+## Block B7 — Backtracking I · Days 43–44
 
 **Objective.** One recursion template that generates every combination, permutation, and subset — with correct duplicate handling.
 
@@ -406,6 +448,8 @@
 - [ ] Word Search: mark visited in place (`board[r][c] = '#'`) and restore on the way out.
 - [ ] N-Queens: three sets (columns, diagonals `r - c`, anti-diagonals `r + c`).
 - [ ] Complexity discipline: state the size of the output tree, not a vague "exponential".
+- [ ] Memoisation preview: add `@lru_cache` to a recursive function whose subproblems repeat (Fibonacci, grid paths) and watch exponential time become linear. This is Phase D's starting point.
+- [ ] Spot overlapping subproblems in a recursion tree: the same arguments appearing in two branches.
 
 ### Concept drill
 
@@ -435,6 +479,13 @@
 | Hard | N-Queens (LC 51) | Three conflict sets: col, diag1, diag2 | 35 min |
 | Hard | Palindrome Partitioning (LC 131) | Prefix is-palindrome check + recurse | 30 min |
 
+### What interviewers probe
+
+- Why is the time complexity of Subsets `O(n · 2^n)` rather than `O(2^n)` (copying each subset of average length `n/2`)?
+- In Permutations II, why does `not used[i-1]` prune earlier than `used[i-1]`, even though both avoid duplicate results?
+- In Combination Sum, how does sorting and breaking early when `candidates[i] > remaining` change practical runtime?
+- What is the exact boundary between backtracking (enumerate all valid outputs) and DP (count or optimise over overlapping subproblems)?
+
 > **Gate B7.** The template reproduced from memory. Subsets II and Permutations II both correct with duplicates on the first run. Every solution states an output-sensitive complexity (e.g. `O(n · 2^n)`) rather than "exponential".
 
 ---
@@ -445,12 +496,12 @@
 |---|---|
 | 1 · Blank page | Write from memory: iterative inorder, reverse linked list, monotonic stack template, heap top-k, backtracking template, DSU-free Floyd cycle detection. |
 | 2 · Ledger replay | Every `open` row from B1–B7. |
-| 3 · Mixed set | 45 minutes: 1 linked list + 1 tree + 1 heap, no topic hints. |
+| 3 · Checkpoint 2 | 120 minutes, 3 problems (1 medium + 2 medium/hard across linked lists, stacks, heaps, trees) + iterative inorder from memory. |
 | 4 · Explain out loud | "When do you use a heap versus sorting?" and "why is a monotonic stack O(n)?" |
 
 **Phase B gate:**
 
-- [ ] ≥ 45 of the ~65 Phase B problems attempted, ≥ 28 at T2 or better.
+- [ ] ≥ 61 of the ~87 Phase B problems attempted, ≥ 35 at T2 or better.
 - [ ] All four tree traversals iterative and recursive, from memory.
 - [ ] Checkpoint 2 passed (Day 45).
-- [ ] Ledger rows for this phase all have both re-solve dates scheduled.
+- [ ] Ledger rows for this phase all have re-solve dates (D+2, D+7, D+21) scheduled.

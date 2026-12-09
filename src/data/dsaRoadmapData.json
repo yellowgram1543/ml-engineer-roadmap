@@ -4,10 +4,10 @@
     "subtitle": "SDE · ML Engineer · Applied Scientist · Recognition & Execution Edition",
     "targets": "SDE (Generalist) · ML Engineer · Applied Scientist",
     "totalPhases": 5,
-    "totalBlocks": 31,
-    "totalCheckables": 656,
-    "totalProblems": 349,
-    "totalDrills": 163,
+    "totalBlocks": 32,
+    "totalCheckables": 681,
+    "totalProblems": 363,
+    "totalDrills": 169,
     "totalPatterns": 22
   },
   "dailyLoop": [
@@ -263,8 +263,8 @@
         "Phase": "A — Foundations and linear structures",
         "Days": "1–24",
         "Blocks": "A1 Python floor · A2 arrays and strings · A3 hashing · A4 sliding window · A5 prefix sums · A6 binary search · A7 sorting and intervals · A8 string algorithms",
-        "New problems": "~55",
-        "Checkpoint": "Day 25 — 90 minutes, 3 problems",
+        "New problems": "83",
+        "Checkpoint": "Day 24 — 90 minutes, 3 problems",
         "Outcome": "Recognise and execute the four linear patterns; write the binary-search template and the window template from memory, correctly, first time."
       },
       "blocks": [
@@ -847,7 +847,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "Why is moving the shorter pointer in Container With Most Water guaranteed never to skip the optimal pair?",
+            "How do you handle duplicate triplets in 3Sum without putting tuples into a set?",
+            "In Trapping Rain Water, compare the O(n) space prefix-max solution against the O(1) space two-pointer invariant.",
+            "What breaks in Find the Duplicate Number if you are not allowed to modify the input array?"
+          ],
           "gate": {
             "id": "block-a2-gate",
             "title": "Gate A2",
@@ -1093,10 +1098,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-a2-bullet-9",
+                  "text": "Why is moving the shorter pointer in Container With Most Water guaranteed never to skip the optimal pair?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a2-bullet-10",
+                  "text": "How do you handle duplicate triplets in 3Sum without putting tuples into a set?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a2-bullet-11",
+                  "text": "In Trapping Rain Water, compare the O(n) space prefix-max solution against the O(1) space two-pointer invariant.",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a2-bullet-12",
+                  "text": "What breaks in Find the Duplicate Number if you are not allowed to modify the input array?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate A2.** 3Sum and Trapping Rain Water solved unaided in the target time, with duplicate handling correct on the first run. You can explain why the pointer move is safe in Container With Most Water without hand-waving. You have written Rotate Array using O(1) extra space.",
-              "checkId": "block-a2-gate-9"
+              "checkId": "block-a2-gate-13"
             }
           ],
           "checkableIds": [
@@ -1217,6 +1254,10 @@
             {
               "id": "block-a3-chk-8",
               "text": "Hash collisions: why worst case is O(n) and what an interviewer wants to hear (\"average O(1), worst case O(n) with chaining\")."
+            },
+            {
+              "id": "block-a3-chk-9",
+              "text": "Cyclic sort / index-as-hash: when values lie in 1..n, place each value at index value−1 (or mark by negating) for O(1) extra space."
             }
           ],
           "conceptDrill": [
@@ -1335,10 +1376,42 @@
               "target": "35 min",
               "maxTime": "45 min",
               "striver180": false
+            },
+            {
+              "id": "block-a3-ladder-11",
+              "tier": "Medium",
+              "problem": "Find All Duplicates in an Array (LC 442)",
+              "cue": "Negate the value at index |x|−1",
+              "target": "35 min",
+              "maxTime": "45 min",
+              "striver180": false
+            },
+            {
+              "id": "block-a3-ladder-12",
+              "tier": "Medium",
+              "problem": "Find All Numbers Disappeared in an Array (LC 448)",
+              "cue": "Same marking; collect positives",
+              "target": "35 min",
+              "maxTime": "45 min",
+              "striver180": false
+            },
+            {
+              "id": "block-a3-ladder-13",
+              "tier": "Hard",
+              "problem": "First Missing Positive (LC 41)",
+              "cue": "Cyclic sort into place, then scan",
+              "target": "50 min",
+              "maxTime": "65 min",
+              "striver180": false
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "Why is Longest Consecutive Sequence O(n) even though there is a `while` loop nested inside the `for` loop?",
+            "What fails in First Missing Positive if the array contains zeros, negatives, or values greater than `n`?",
+            "How do you handle `k = 0` or negative numbers in Continuous Subarray Sum (`prefix % k`)?",
+            "When does a hash map degrade to O(n) per lookup, and when should you switch to sorting or a trie?"
+          ],
           "gate": {
             "id": "block-a3-gate",
             "title": "Gate A3",
@@ -1450,6 +1523,11 @@
                 {
                   "id": "block-a3-chk-8",
                   "text": "Hash collisions: why worst case is O(n) and what an interviewer wants to hear (\"average O(1), worst case O(n) with chaining\").",
+                  "kind": "checklist"
+                },
+                {
+                  "id": "block-a3-chk-9",
+                  "text": "Cyclic sort / index-as-hash: when values lie in 1..n, place each value at index value−1 (or mark by negating) for O(1) extra space.",
                   "kind": "checklist"
                 }
               ]
@@ -1567,14 +1645,64 @@
                   "Continuous Subarray Sum (LC 523)",
                   "Prefix mod k + earliest index",
                   "25 min"
+                ],
+                [
+                  "Medium",
+                  "Find All Duplicates in an Array (LC 442)",
+                  "Negate the value at index |x|−1",
+                  "15 min"
+                ],
+                [
+                  "Medium",
+                  "Find All Numbers Disappeared in an Array (LC 448)",
+                  "Same marking; collect positives",
+                  "15 min"
+                ],
+                [
+                  "Hard",
+                  "First Missing Positive (LC 41)",
+                  "Cyclic sort into place, then scan",
+                  "30 min"
                 ]
+              ]
+            },
+            {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-a3-bullet-10",
+                  "text": "Why is Longest Consecutive Sequence O(n) even though there is a `while` loop nested inside the `for` loop?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a3-bullet-11",
+                  "text": "What fails in First Missing Positive if the array contains zeros, negatives, or values greater than `n`?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a3-bullet-12",
+                  "text": "How do you handle `k = 0` or negative numbers in Continuous Subarray Sum (`prefix % k`)?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a3-bullet-13",
+                  "text": "When does a hash map degrade to O(n) per lookup, and when should you switch to sorting or a trie?",
+                  "kind": "bullet"
+                }
               ]
             },
             {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate A3.** Subarray Sum Equals K and Longest Consecutive Sequence written in O(n) without hints. You can state the `{0: -1}` initialisation trick and explain why it exists. You can name three different \"canonical key\" strategies.",
-              "checkId": "block-a3-gate-9"
+              "checkId": "block-a3-gate-14"
             }
           ],
           "checkableIds": [
@@ -1586,6 +1714,7 @@
             "block-a3-chk-6",
             "block-a3-chk-7",
             "block-a3-chk-8",
+            "block-a3-chk-9",
             "block-a3-ladder-1",
             "block-a3-ladder-2",
             "block-a3-ladder-3",
@@ -1596,6 +1725,9 @@
             "block-a3-ladder-8",
             "block-a3-ladder-9",
             "block-a3-ladder-10",
+            "block-a3-ladder-11",
+            "block-a3-ladder-12",
+            "block-a3-ladder-13",
             "block-a3-gate"
           ]
         },
@@ -1795,7 +1927,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "Why is this O(n) when there is a nested `while` loop inside the `for` loop?",
+            "What changes if the array contains negative numbers, and which pattern replaces sliding window?",
+            "In Longest Repeating Character Replacement, why do we never need to recompute `max_freq` when shrinking the window?",
+            "Can you solve this with a fixed window instead, or does the condition require variable width?"
+          ],
           "gate": {
             "id": "block-a4-gate",
             "title": "Gate A4",
@@ -2017,10 +2154,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-a4-bullet-9",
+                  "text": "Why is this O(n) when there is a nested `while` loop inside the `for` loop?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a4-bullet-10",
+                  "text": "What changes if the array contains negative numbers, and which pattern replaces sliding window?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a4-bullet-11",
+                  "text": "In Longest Repeating Character Replacement, why do we never need to recompute `max_freq` when shrinking the window?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a4-bullet-12",
+                  "text": "Can you solve this with a fixed window instead, or does the condition require variable width?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate A4.** The template reproduced from memory in under 3 minutes. Minimum Window Substring solved in 40 with correctness on duplicates. You can explain in one sentence why negative numbers break the pattern and what to use instead.",
-              "checkId": "block-a4-gate-9"
+              "checkId": "block-a4-gate-13"
             }
           ],
           "checkableIds": [
@@ -2269,7 +2438,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "What happens to Boyer–Moore voting (Majority Element II) if no element actually appears more than ⌊n/3⌋ times?",
+            "In Maximum Product Subarray, how do zeros and odd counts of negative numbers affect your running state?",
+            "In Reverse Pairs (LC 493), why must the counting step be separated from the merge step instead of folded into one loop?",
+            "How would you support point updates alongside range-sum queries (prefix sum vs Fenwick tree)?"
+          ],
           "gate": {
             "id": "block-a5-gate",
             "title": "Gate A5",
@@ -2508,10 +2682,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-a5-bullet-9",
+                  "text": "What happens to Boyer–Moore voting (Majority Element II) if no element actually appears more than ⌊n/3⌋ times?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a5-bullet-10",
+                  "text": "In Maximum Product Subarray, how do zeros and odd counts of negative numbers affect your running state?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a5-bullet-11",
+                  "text": "In Reverse Pairs (LC 493), why must the counting step be separated from the merge step instead of folded into one loop?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a5-bullet-12",
+                  "text": "How would you support point updates alongside range-sum queries (prefix sum vs Fenwick tree)?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate A5.** 2D prefix written correctly on the first attempt, including boundary clamping. Kadane reproduced from memory. You can explain why the prefix-hashmap approach subsumes the sliding window when negatives appear.",
-              "checkId": "block-a5-gate-9"
+              "checkId": "block-a5-gate-13"
             }
           ],
           "checkableIds": [
@@ -2782,7 +2988,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "How do you prove that your binary search loop always terminates (especially when `lo` and `hi` differ by 1)?",
+            "What changes in Search in Rotated Sorted Array when duplicates are allowed, and why does worst-case time become O(n)?",
+            "In Binary Search on the Answer (Koko / Book Allocation), how do you pick safe `lo` and `hi` bounds and verify monotonicity?",
+            "Why is Median of Two Sorted Arrays O(log min(m, n)) and what happens if you binary search on the larger array instead?"
+          ],
           "gate": {
             "id": "block-a6-gate",
             "title": "Gate A6",
@@ -3036,10 +3247,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-a6-bullet-10",
+                  "text": "How do you prove that your binary search loop always terminates (especially when `lo` and `hi` differ by 1)?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a6-bullet-11",
+                  "text": "What changes in Search in Rotated Sorted Array when duplicates are allowed, and why does worst-case time become O(n)?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a6-bullet-12",
+                  "text": "In Binary Search on the Answer (Koko / Book Allocation), how do you pick safe `lo` and `hi` bounds and verify monotonicity?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a6-bullet-13",
+                  "text": "Why is Median of Two Sorted Arrays O(log min(m, n)) and what happens if you binary search on the larger array instead?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate A6.** Lower-bound template written from memory in 2 minutes. Two \"search on the answer\" problems solved where you wrote the predicate before the search. One rotated-array problem with duplicates handled. You can state why Median of Two Sorted Arrays is O(log min(m,n)) rather than O(log(m+n)).",
-              "checkId": "block-a6-gate-10"
+              "checkId": "block-a6-gate-14"
             }
           ],
           "checkableIds": [
@@ -3264,7 +3507,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "Why is Quickselect O(n) on average (geometric series) yet O(n²) worst case, and how do you defend against adversarial input?",
+            "In Meeting Rooms II, if a meeting ends at `t = 5` and another starts at `t = 5`, which event must be processed first?",
+            "Why does sorting intervals by start time work for Merge Intervals but fail for Non-overlapping Intervals?",
+            "In Largest Number (LC 179), how do you handle the all-zeros edge case (`[0, 0]` → `\"0\"`) and prove comparator transitivity?"
+          ],
           "gate": {
             "id": "block-a7-gate",
             "title": "Gate A7",
@@ -3484,10 +3732,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-a7-bullet-10",
+                  "text": "Why is Quickselect O(n) on average (geometric series) yet O(n²) worst case, and how do you defend against adversarial input?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a7-bullet-11",
+                  "text": "In Meeting Rooms II, if a meeting ends at `t = 5` and another starts at `t = 5`, which event must be processed first?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a7-bullet-12",
+                  "text": "Why does sorting intervals by start time work for Merge Intervals but fail for Non-overlapping Intervals?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a7-bullet-13",
+                  "text": "In Largest Number (LC 179), how do you handle the all-zeros edge case (`[0, 0]` → `\"0\"`) and prove comparator transitivity?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate A7.** Merge sort written from memory and passing on a 10-element array. Kth largest via quickselect with an average-O(n) justification. All four interval variants classified correctly by their sort key without hesitation.",
-              "checkId": "block-a7-gate-10"
+              "checkId": "block-a7-gate-14"
             }
           ],
           "checkableIds": [
@@ -3518,7 +3798,7 @@
           "phaseId": "phase-a",
           "phaseName": "FOUNDATIONS AND LINEAR STRUCTURES",
           "title": "String algorithms",
-          "days": "Days 22–24",
+          "days": "Days 22–23",
           "objective": "Handle the string problems that are not hashing or windows: palindromes, pattern matching, and parsing.",
           "patternCards": [
             {
@@ -3716,7 +3996,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "Why does building KMP's `lps` array take O(m) time despite the inner `while` loop?",
+            "How do you handle hash collisions in Rabin–Karp, and what is its worst-case complexity if every window collides?",
+            "In Longest Palindromic Substring, why is expand-around-centre O(1) space while DP is O(n²), and when would you mention Manacher's?",
+            "What edge cases break naive `atoi` parsers (leading whitespace, multiple signs, overflow clamping, trailing non-digits)?"
+          ],
           "gate": {
             "id": "block-a8-gate",
             "title": "Gate A8",
@@ -3942,10 +4227,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-a8-bullet-10",
+                  "text": "Why does building KMP's `lps` array take O(m) time despite the inner `while` loop?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a8-bullet-11",
+                  "text": "How do you handle hash collisions in Rabin–Karp, and what is its worst-case complexity if every window collides?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a8-bullet-12",
+                  "text": "In Longest Palindromic Substring, why is expand-around-centre O(1) space while DP is O(n²), and when would you mention Manacher's?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-a8-bullet-13",
+                  "text": "What edge cases break naive `atoi` parsers (leading whitespace, multiple signs, overflow clamping, trailing non-digits)?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate A8.** Expand-around-centre and KMP both written from memory on the same day, and you can say which you would choose under time pressure and why. `atoi` passes the overflow cases. You can encode and decode a list containing delimiters.",
-              "checkId": "block-a8-gate-10"
+              "checkId": "block-a8-gate-14"
             }
           ],
           "checkableIds": [
@@ -4006,7 +4323,7 @@
           },
           {
             "type": "paragraph",
-            "text": "**Phase A gate — all must be true before Day 25's checkpoint:**"
+            "text": "**Phase A gate — all must be true before Day 25:**"
           },
           {
             "type": "checklist",
@@ -4019,17 +4336,17 @@
               },
               {
                 "id": "phase-a-review-chk-2",
-                "text": "≥ 40 of the ~55 Phase A problems attempted, ≥ 25 at T2 or better.",
+                "text": "≥ 58 of the ~83 Phase A problems attempted, ≥ 33 at T2 or better.",
                 "kind": "checklist"
               },
               {
                 "id": "phase-a-review-chk-3",
-                "text": "Ledger is current, every row has scheduled re-solve dates.",
+                "text": "Ledger is current, every row has scheduled re-solve dates (D+2, D+7, D+21).",
                 "kind": "checklist"
               },
               {
                 "id": "phase-a-review-chk-4",
-                "text": "Checkpoint 1 passed (Day 25).",
+                "text": "Checkpoint 1 passed (Day 24).",
                 "kind": "checklist"
               }
             ]
@@ -4097,6 +4414,7 @@
         "block-a3-chk-6",
         "block-a3-chk-7",
         "block-a3-chk-8",
+        "block-a3-chk-9",
         "block-a3-ladder-1",
         "block-a3-ladder-2",
         "block-a3-ladder-3",
@@ -4107,6 +4425,9 @@
         "block-a3-ladder-8",
         "block-a3-ladder-9",
         "block-a3-ladder-10",
+        "block-a3-ladder-11",
+        "block-a3-ladder-12",
+        "block-a3-ladder-13",
         "block-a3-gate",
         "block-a4-chk-1",
         "block-a4-chk-2",
@@ -4229,8 +4550,8 @@
         "Phase": "B — Linked structures, trees, recursion",
         "Days": "25–45",
         "Blocks": "B1 linked lists · B2 stacks and monotonic stack · B3 queues and deques · B4 heaps · B5 binary trees · B6 binary search trees · B7 backtracking I",
-        "New problems": "~65",
-        "Checkpoints": "Day 25 (checkpoint 1), Day 45 (checkpoint 2)",
+        "New problems": "87",
+        "Checkpoint": "Day 45 — 120 minutes, 3 problems (checkpoint 2)",
         "Outcome": "Manipulate pointers without losing references, write every tree traversal both recursively and iteratively, and generate combinations under a recursion template you can reproduce cold."
       },
       "blocks": [
@@ -4493,7 +4814,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "Why must Floyd's cycle-entry reset work mathematically (distance `a` from head to entry equals `k·c - b` from meeting point)?",
+            "How does Copy List with Random Pointer achieve O(1) extra space without a hash map, and how do you restore the original list?",
+            "In LRU Cache, what happens if you forget to remove the evicted key from the hash map as well as the doubly linked list?",
+            "In Reverse Nodes in k-Group, how do you avoid reversing a trailing partial group of fewer than `k` nodes?"
+          ],
           "gate": {
             "id": "block-b1-gate",
             "title": "Gate B1",
@@ -4759,10 +5085,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-b1-bullet-10",
+                  "text": "Why must Floyd's cycle-entry reset work mathematically (distance `a` from head to entry equals `k·c - b` from meeting point)?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b1-bullet-11",
+                  "text": "How does Copy List with Random Pointer achieve O(1) extra space without a hash map, and how do you restore the original list?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b1-bullet-12",
+                  "text": "In LRU Cache, what happens if you forget to remove the evicted key from the hash map as well as the doubly linked list?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b1-bullet-13",
+                  "text": "In Reverse Nodes in k-Group, how do you avoid reversing a trailing partial group of fewer than `k` nodes?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate B1.** Reverse, reverse-II, and reorder written without losing a node on the first run. Floyd entry-point derived on paper, not memorised. LRU Cache passes `get`/`put` with capacity 1 and capacity 2.",
-              "checkId": "block-b1-gate-10"
+              "checkId": "block-b1-gate-14"
             }
           ],
           "checkableIds": [
@@ -5021,7 +5379,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "Why is Largest Rectangle in Histogram O(n) when there is an inner `while` loop popping bars?",
+            "How do you handle duplicate bar heights in a monotonic stack (strict `<` vs `<=` pop condition)?",
+            "In LFU Cache, why do you need `min_freq` tracking alongside per-frequency doubly linked lists to stay O(1)?",
+            "In Min Stack, can you achieve O(1) extra space (without storing pairs) by encoding deltas, and what overflow caveat applies?"
+          ],
           "gate": {
             "id": "block-b2-gate",
             "title": "Gate B2",
@@ -5270,10 +5633,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-b2-bullet-10",
+                  "text": "Why is Largest Rectangle in Histogram O(n) when there is an inner `while` loop popping bars?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b2-bullet-11",
+                  "text": "How do you handle duplicate bar heights in a monotonic stack (strict `<` vs `<=` pop condition)?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b2-bullet-12",
+                  "text": "In LFU Cache, why do you need `min_freq` tracking alongside per-frequency doubly linked lists to stay O(1)?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b2-bullet-13",
+                  "text": "In Min Stack, can you achieve O(1) extra space (without storing pairs) by encoding deltas, and what overflow caveat applies?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate B2.** Largest Rectangle in Histogram written with the sentinel and the width formula correct on the first run. You can state the pop condition for four different monotonic variants without notes. Remove K Digits produces \"0\" rather than \"\" for the all-zeros case.",
-              "checkId": "block-b2-gate-10"
+              "checkId": "block-b2-gate-14"
             }
           ],
           "checkableIds": [
@@ -5484,7 +5879,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "Why does marking `visited` on dequeue instead of enqueue cause TLE or memory blowup on grids?",
+            "In Sliding Window Maximum, why does the monotonic deque beat a max-heap in asymptotic time (O(n) vs O(n log k))?",
+            "In Implement Queue using Stacks, prove the O(1) amortised cost using the banker's / accounting method.",
+            "In multi-source BFS (Rotting Oranges / 01 Matrix), why must all initial sources be enqueued before the first level pops?"
+          ],
           "gate": {
             "id": "block-b3-gate",
             "title": "Gate B3",
@@ -5690,10 +6090,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-b3-bullet-8",
+                  "text": "Why does marking `visited` on dequeue instead of enqueue cause TLE or memory blowup on grids?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b3-bullet-9",
+                  "text": "In Sliding Window Maximum, why does the monotonic deque beat a max-heap in asymptotic time (O(n) vs O(n log k))?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b3-bullet-10",
+                  "text": "In Implement Queue using Stacks, prove the O(1) amortised cost using the banker's / accounting method.",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b3-bullet-11",
+                  "text": "In multi-source BFS (Rotting Oranges / 01 Matrix), why must all initial sources be enqueued before the first level pops?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate B3.** Sliding Window Maximum in O(n) from memory. You can explain, in one sentence, why deque beats heap for a fixed window. Every BFS you write marks visited on enqueue.",
-              "checkId": "block-b3-gate-8"
+              "checkId": "block-b3-gate-12"
             }
           ],
           "checkableIds": [
@@ -5925,7 +6357,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "Why is `heapq.heapify` O(n) rather than O(n log n)?",
+            "In Find Median from Data Stream, what changes if 99% of numbers fall in `[0, 100]` (counting array / bucket optimisation)?",
+            "How does lazy deletion work when a problem requires removing an arbitrary element from a heap (e.g. Sliding Window Median)?",
+            "When does Quickselect beat a size-k heap for Top-K, and when does a heap win (streaming / immutability / worst-case bounds)?"
+          ],
           "gate": {
             "id": "block-b4-gate",
             "title": "Gate B4",
@@ -6156,10 +6593,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-b4-bullet-10",
+                  "text": "Why is `heapq.heapify` O(n) rather than O(n log n)?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b4-bullet-11",
+                  "text": "In Find Median from Data Stream, what changes if 99% of numbers fall in `[0, 100]` (counting array / bucket optimisation)?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b4-bullet-12",
+                  "text": "How does lazy deletion work when a problem requires removing an arbitrary element from a heap (e.g. Sliding Window Median)?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b4-bullet-13",
+                  "text": "When does Quickselect beat a size-k heap for Top-K, and when does a heap win (streaming / immutability / worst-case bounds)?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate B4.** Running median with correct rebalancing on the first run, tested on even and odd insert counts. You can justify O(n log k) out loud. You can say when quickselect or bucket sort beats a heap.",
-              "checkId": "block-b4-gate-10"
+              "checkId": "block-b4-gate-14"
             }
           ],
           "checkableIds": [
@@ -6461,7 +6930,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "In Binary Tree Maximum Path Sum, what breaks if all node values are negative and you initialise `best = 0`?",
+            "Why can you reconstruct a binary tree from Preorder + Inorder, yet Preorder + Postorder is only unique for full binary trees?",
+            "In Lowest Common Ancestor, what happens if one of `p` or `q` might NOT exist in the tree?",
+            "How does Morris traversal achieve O(1) extra space, and why must it restore the temporary right pointers before finishing?"
+          ],
           "gate": {
             "id": "block-b5-gate",
             "title": "Gate B5",
@@ -6739,10 +7213,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-b5-bullet-11",
+                  "text": "In Binary Tree Maximum Path Sum, what breaks if all node values are negative and you initialise `best = 0`?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b5-bullet-12",
+                  "text": "Why can you reconstruct a binary tree from Preorder + Inorder, yet Preorder + Postorder is only unique for full binary trees?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b5-bullet-13",
+                  "text": "In Lowest Common Ancestor, what happens if one of `p` or `q` might NOT exist in the tree?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b5-bullet-14",
+                  "text": "How does Morris traversal achieve O(1) extra space, and why must it restore the temporary right pointers before finishing?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate B5.** All four traversals written recursively and iteratively from memory. Maximum Path Sum correct with negative-node tests. Serialize/deserialize round-trips a random tree of 100 nodes including duplicates.",
-              "checkId": "block-b5-gate-11"
+              "checkId": "block-b5-gate-15"
             }
           ],
           "checkableIds": [
@@ -6782,7 +7288,7 @@
           "phaseId": "phase-b",
           "phaseName": "LINKED STRUCTURES, TREES, RECURSION",
           "title": "Binary search trees",
-          "days": "Days 41–43",
+          "days": "Days 41–42",
           "objective": "Exploit the ordering invariant, and know exactly when a BST degrades to a linked list.",
           "patternCards": [
             {
@@ -7003,7 +7509,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "What counterexample breaks naive BST validation that only checks `left.val < node.val < right.val`?",
+            "In Kth Smallest Element in a BST, how would you optimise repeated `kthSmallest` calls if the BST is modified frequently (augmented subtree sizes)?",
+            "In Recover Binary Search Tree, how do you distinguish two adjacent swapped nodes from two non-adjacent swapped nodes during inorder traversal?",
+            "In BST Iterator, why is space O(h) rather than O(n), and what is the worst-case time of a single `next()` call versus amortised?"
+          ],
           "gate": {
             "id": "block-b6-gate",
             "title": "Gate B6",
@@ -7246,10 +7757,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-b6-bullet-10",
+                  "text": "What counterexample breaks naive BST validation that only checks `left.val < node.val < right.val`?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b6-bullet-11",
+                  "text": "In Kth Smallest Element in a BST, how would you optimise repeated `kthSmallest` calls if the BST is modified frequently (augmented subtree sizes)?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b6-bullet-12",
+                  "text": "In Recover Binary Search Tree, how do you distinguish two adjacent swapped nodes from two non-adjacent swapped nodes during inorder traversal?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b6-bullet-13",
+                  "text": "In BST Iterator, why is space O(h) rather than O(n), and what is the worst-case time of a single `next()` call versus amortised?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate B6.** Validate BST passes the deep-violation counterexample. Delete-node handles all three cases. You can explain why degenerate insertion is O(n) and what a balanced tree buys.",
-              "checkId": "block-b6-gate-10"
+              "checkId": "block-b6-gate-14"
             }
           ],
           "checkableIds": [
@@ -7283,7 +7826,7 @@
           "phaseId": "phase-b",
           "phaseName": "LINKED STRUCTURES, TREES, RECURSION",
           "title": "Backtracking I",
-          "days": "Days 44–45",
+          "days": "Days 43–44",
           "objective": "One recursion template that generates every combination, permutation, and subset — with correct duplicate handling.",
           "patternCards": [
             {
@@ -7361,6 +7904,14 @@
             {
               "id": "block-b7-chk-9",
               "text": "Complexity discipline: state the size of the output tree, not a vague \"exponential\"."
+            },
+            {
+              "id": "block-b7-chk-10",
+              "text": "Memoisation preview: add `@lru_cache` to a recursive function whose subproblems repeat (Fibonacci, grid paths) and watch exponential time become linear. This is Phase D's starting point."
+            },
+            {
+              "id": "block-b7-chk-11",
+              "text": "Spot overlapping subproblems in a recursion tree: the same arguments appearing in two branches."
             }
           ],
           "conceptDrill": [
@@ -7500,7 +8051,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "Why is the time complexity of Subsets `O(n · 2^n)` rather than `O(2^n)` (copying each subset of average length `n/2`)?",
+            "In Permutations II, why does `not used[i-1]` prune earlier than `used[i-1]`, even though both avoid duplicate results?",
+            "In Combination Sum, how does sorting and breaking early when `candidates[i] > remaining` change practical runtime?",
+            "What is the exact boundary between backtracking (enumerate all valid outputs) and DP (count or optimise over overlapping subproblems)?"
+          ],
           "gate": {
             "id": "block-b7-gate",
             "title": "Gate B7",
@@ -7611,6 +8167,16 @@
                 {
                   "id": "block-b7-chk-9",
                   "text": "Complexity discipline: state the size of the output tree, not a vague \"exponential\".",
+                  "kind": "checklist"
+                },
+                {
+                  "id": "block-b7-chk-10",
+                  "text": "Memoisation preview: add `@lru_cache` to a recursive function whose subproblems repeat (Fibonacci, grid paths) and watch exponential time become linear. This is Phase D's starting point.",
+                  "kind": "checklist"
+                },
+                {
+                  "id": "block-b7-chk-11",
+                  "text": "Spot overlapping subproblems in a recursion tree: the same arguments appearing in two branches.",
                   "kind": "checklist"
                 }
               ]
@@ -7744,10 +8310,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-b7-bullet-12",
+                  "text": "Why is the time complexity of Subsets `O(n · 2^n)` rather than `O(2^n)` (copying each subset of average length `n/2`)?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b7-bullet-13",
+                  "text": "In Permutations II, why does `not used[i-1]` prune earlier than `used[i-1]`, even though both avoid duplicate results?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b7-bullet-14",
+                  "text": "In Combination Sum, how does sorting and breaking early when `candidates[i] > remaining` change practical runtime?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-b7-bullet-15",
+                  "text": "What is the exact boundary between backtracking (enumerate all valid outputs) and DP (count or optimise over overlapping subproblems)?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate B7.** The template reproduced from memory. Subsets II and Permutations II both correct with duplicates on the first run. Every solution states an output-sensitive complexity (e.g. `O(n · 2^n)`) rather than \"exponential\".",
-              "checkId": "block-b7-gate-10"
+              "checkId": "block-b7-gate-16"
             }
           ],
           "checkableIds": [
@@ -7760,6 +8358,8 @@
             "block-b7-chk-7",
             "block-b7-chk-8",
             "block-b7-chk-9",
+            "block-b7-chk-10",
+            "block-b7-chk-11",
             "block-b7-ladder-1",
             "block-b7-ladder-2",
             "block-b7-ladder-3",
@@ -7795,8 +8395,8 @@
                 "Every `open` row from B1–B7."
               ],
               [
-                "3 · Mixed set",
-                "45 minutes: 1 linked list + 1 tree + 1 heap, no topic hints."
+                "3 · Checkpoint 2",
+                "120 minutes, 3 problems (1 medium + 2 medium/hard across linked lists, stacks, heaps, trees) + iterative inorder from memory."
               ],
               [
                 "4 · Explain out loud",
@@ -7814,7 +8414,7 @@
             "items": [
               {
                 "id": "phase-b-review-chk-1",
-                "text": "≥ 45 of the ~65 Phase B problems attempted, ≥ 28 at T2 or better.",
+                "text": "≥ 61 of the ~87 Phase B problems attempted, ≥ 35 at T2 or better.",
                 "kind": "checklist"
               },
               {
@@ -7829,7 +8429,7 @@
               },
               {
                 "id": "phase-b-review-chk-4",
-                "text": "Ledger rows for this phase all have both re-solve dates scheduled.",
+                "text": "Ledger rows for this phase all have re-solve dates (D+2, D+7, D+21) scheduled.",
                 "kind": "checklist"
               }
             ]
@@ -7986,6 +8586,8 @@
         "block-b7-chk-7",
         "block-b7-chk-8",
         "block-b7-chk-9",
+        "block-b7-chk-10",
+        "block-b7-chk-11",
         "block-b7-ladder-1",
         "block-b7-ladder-2",
         "block-b7-ladder-3",
@@ -8010,16 +8612,16 @@
       "code": "C",
       "name": "GRAPHS, GREEDY, BITS",
       "days": "Days 46–62",
-      "blocksLabel": "Blocks C1–C5",
-      "goal": "The phase that separates candidates. Graphs are the most common \"second round\" topic and the one most people avoid until it is too late. By Day 62 you can look at any connectivity, ordering, or shortest-path problem and pick BFS, DFS, topological sort, union-find, Dijkstra, or Bellman-Ford in under a minute — and justify it.",
+      "blocksLabel": "Blocks C1–C6",
+      "goal": "The phase that separates candidates. Graphs are the most common \"second round\" topic and the one most people avoid until it is too late. By Day 62 you can look at any connectivity, ordering, or shortest-path problem and pick BFS, DFS, topological sort, union-find, Dijkstra, or Bellman-Ford in under a minute — and justify it — plus own greedy exchange arguments, bit tricks, number theory, and randomisation.",
       "prerequisites": "Phase B gate passed. You must be fluent with recursion, queues, and heaps before starting graphs — trying to learn Dijkstra while shaky on heaps is the most common reason this phase fails.",
       "dashboard": {
         "Phase": "C — Graphs, greedy, bits",
         "Days": "46–62",
-        "Blocks": "C1 tries and backtracking II · C2 graph traversal · C3 union-find and MST · C4 shortest paths · C5 greedy, intervals, bit manipulation",
-        "New problems": "~60",
+        "Blocks": "C1 tries and backtracking II · C2 graph traversal · C3 union-find and MST · C4 shortest paths · C5 greedy and intervals · C6 bit manipulation, number theory, and randomisation",
+        "New problems": "66",
         "Checkpoint": "Day 62 — 120 minutes, 3 problems",
-        "Outcome": "Implement BFS, DFS, topological sort, DSU, and Dijkstra from memory; recognise the six graph signals; defend greedy choices with an exchange argument."
+        "Outcome": "Implement BFS, DFS, topological sort, DSU, and Dijkstra from memory; recognise the six graph signals; defend greedy choices with an exchange argument; and reproduce core bit, number-theory, and sampling templates cold."
       },
       "blocks": [
         {
@@ -8226,7 +8828,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "Why does pruning empty leaf branches in Word Search II dramatically improve runtime on large dictionaries?",
+            "Compare the memory footprint of a trie using a 26-element array versus a dictionary when the alphabet is Unicode or sparse.",
+            "In Maximum XOR of Two Numbers (LC 421), why do we insert bits from MSB (bit 30) down to LSB (bit 0)?",
+            "In Sudoku Solver, how does choosing the empty cell with the fewest remaining candidates (MRV heuristic) speed up backtracking?"
+          ],
           "gate": {
             "id": "block-c1-gate",
             "title": "Gate C1",
@@ -8452,10 +9059,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-c1-bullet-10",
+                  "text": "Why does pruning empty leaf branches in Word Search II dramatically improve runtime on large dictionaries?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c1-bullet-11",
+                  "text": "Compare the memory footprint of a trie using a 26-element array versus a dictionary when the alphabet is Unicode or sparse.",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c1-bullet-12",
+                  "text": "In Maximum XOR of Two Numbers (LC 421), why do we insert bits from MSB (bit 30) down to LSB (bit 0)?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c1-bullet-13",
+                  "text": "In Sudoku Solver, how does choosing the empty cell with the fewest remaining candidates (MRV heuristic) speed up backtracking?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate C1.** Trie, wildcard search, and Word Search II written cold. You can state why the trie makes Word Search II tractable where a per-word scan would time out. Sudoku Solver backtracks without revisiting a failed constraint twice at the same level.",
-              "checkId": "block-c1-gate-10"
+              "checkId": "block-c1-gate-14"
             }
           ],
           "checkableIds": [
@@ -8487,7 +9126,7 @@
           "phaseId": "phase-c",
           "phaseName": "GRAPHS, GREEDY, BITS",
           "title": "Graph traversal",
-          "days": "Days 49–53",
+          "days": "Days 49–52",
           "objective": "The core of the phase. Build the graph, choose the traversal, and know the six signals that map a problem statement to an algorithm.",
           "patternCards": [
             {
@@ -8734,7 +9373,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "Why does undirected cycle detection only need 2 states (`visited` + `parent`) while directed cycle detection needs 3 colours?",
+            "In Alien Dictionary, what invalid input edge case has no cycle yet still has no valid ordering (`[\"abc\", \"ab\"]`)?",
+            "In Word Ladder, how does bidirectional BFS cut the search space from `b^d` down to `2 · b^(d/2)`?",
+            "When is an adjacency matrix better than an adjacency list, and what happens to BFS complexity if you use one (`O(V²)` vs `O(V + E)`)?"
+          ],
           "gate": {
             "id": "block-c2-gate",
             "title": "Gate C2",
@@ -9006,10 +9650,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-c2-bullet-13",
+                  "text": "Why does undirected cycle detection only need 2 states (`visited` + `parent`) while directed cycle detection needs 3 colours?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c2-bullet-14",
+                  "text": "In Alien Dictionary, what invalid input edge case has no cycle yet still has no valid ordering (`[\"abc\", \"ab\"]`)?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c2-bullet-15",
+                  "text": "In Word Ladder, how does bidirectional BFS cut the search space from `b^d` down to `2 · b^(d/2)`?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c2-bullet-16",
+                  "text": "When is an adjacency matrix better than an adjacency list, and what happens to BFS complexity if you use one (`O(V²)` vs `O(V + E)`)?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate C2.** Number of Islands and Course Schedule II written cold. You can draw the three-colour state diagram for directed cycle detection and explain it without notes. Every graph answer states `O(V+E)` with V and E defined.",
-              "checkId": "block-c2-gate-13"
+              "checkId": "block-c2-gate-17"
             }
           ],
           "checkableIds": [
@@ -9046,7 +9722,7 @@
           "phaseId": "phase-c",
           "phaseName": "GRAPHS, GREEDY, BITS",
           "title": "Union-find and minimum spanning trees",
-          "days": "Days 54–56",
+          "days": "Days 53–54",
           "objective": "The structure that makes connectivity questions trivial, plus the two MST algorithms an SDE interview occasionally asks about.",
           "patternCards": [
             {
@@ -9248,7 +9924,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "What is the complexity of DSU with path compression alone (no union by rank), versus both optimisations together?",
+            "Can DSU answer \"delete an edge and check connectivity\" directly? How do offline queries solve deletions (process queries in reverse)?",
+            "Compare Kruskal and Prim on a dense graph where `E ≈ V²`: why does Prim's O(V²) array variant beat Kruskal's O(E log E)?",
+            "In Redundant Connection II, why must you check for a node with in-degree 2 separately from a plain directed cycle?"
+          ],
           "gate": {
             "id": "block-c3-gate",
             "title": "Gate C3",
@@ -9479,10 +10160,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-c3-bullet-11",
+                  "text": "What is the complexity of DSU with path compression alone (no union by rank), versus both optimisations together?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c3-bullet-12",
+                  "text": "Can DSU answer \"delete an edge and check connectivity\" directly? How do offline queries solve deletions (process queries in reverse)?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c3-bullet-13",
+                  "text": "Compare Kruskal and Prim on a dense graph where `E ≈ V²`: why does Prim's O(V²) array variant beat Kruskal's O(E log E)?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c3-bullet-14",
+                  "text": "In Redundant Connection II, why must you check for a node with in-degree 2 separately from a plain directed cycle?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate C3.** DSU written from memory, correctly, with both optimisations. You can explain α(n) in one sentence. Kruskal and Prim both implemented once, and you can say which you would choose for a dense graph and why.",
-              "checkId": "block-c3-gate-11"
+              "checkId": "block-c3-gate-15"
             }
           ],
           "checkableIds": [
@@ -9515,7 +10228,7 @@
           "phaseId": "phase-c",
           "phaseName": "GRAPHS, GREEDY, BITS",
           "title": "Shortest paths",
-          "days": "Days 57–59",
+          "days": "Days 55–57",
           "objective": "Pick the right shortest-path algorithm from the edge weights — the exact question an interviewer asks to separate people who memorised Dijkstra from people who understand it.",
           "patternCards": [
             {
@@ -9711,7 +10424,12 @@
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "Construct a concrete 3-node graph with one negative edge where Dijkstra returns the wrong shortest path.",
+            "In Cheapest Flights Within K Stops, why must you copy the `dist` array each Bellman–Ford round instead of relaxing in place?",
+            "In Path With Minimum Effort, why is Dijkstra still valid when the path metric is `max(edge)` instead of `sum(edge)`?",
+            "When does 0-1 BFS beat Dijkstra, and why does `appendleft` keep the deque sorted by distance?"
+          ],
           "gate": {
             "id": "block-c4-gate",
             "title": "Gate C4",
@@ -9942,10 +10660,42 @@
               ]
             },
             {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-c4-bullet-11",
+                  "text": "Construct a concrete 3-node graph with one negative edge where Dijkstra returns the wrong shortest path.",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c4-bullet-12",
+                  "text": "In Cheapest Flights Within K Stops, why must you copy the `dist` array each Bellman–Ford round instead of relaxing in place?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c4-bullet-13",
+                  "text": "In Path With Minimum Effort, why is Dijkstra still valid when the path metric is `max(edge)` instead of `sum(edge)`?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c4-bullet-14",
+                  "text": "When does 0-1 BFS beat Dijkstra, and why does `appendleft` keep the deque sorted by distance?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate C4.** Dijkstra written from memory with the stale-entry skip, and you can explain in one sentence why it fails on negative edges. You can map any stated problem to one of the six rows in the table within 60 seconds.",
-              "checkId": "block-c4-gate-11"
+              "checkId": "block-c4-gate-15"
             }
           ],
           "checkableIds": [
@@ -9975,12 +10725,12 @@
           "code": "C5",
           "phaseId": "phase-c",
           "phaseName": "GRAPHS, GREEDY, BITS",
-          "title": "Greedy, intervals, and bit manipulation",
-          "days": "Days 60–62",
-          "objective": "Justify greedy choices with an exchange argument, and add the bit tricks that turn O(n) space into O(1).",
+          "title": "Greedy and intervals",
+          "days": "Days 58–59",
+          "objective": "Justify greedy choices with an exchange argument, prove when local optimality guarantees global optimality, and spot the counterexamples that force DP.",
           "patternCards": [
             {
-              "title": "greedy and bits",
+              "title": "greedy",
               "table": {
                 "headers": [
                   "Problem",
@@ -10022,42 +10772,6 @@
                     "Remove Duplicate Letters",
                     "monotonic stack + \"can I still place it later\"",
                     "lexicographic minimality"
-                  ],
-                  [
-                    "Bit trick",
-                    "Expression"
-                  ],
-                  [
-                    "---",
-                    "---"
-                  ],
-                  [
-                    "Isolate lowest set bit",
-                    "`x & -x`"
-                  ],
-                  [
-                    "Clear lowest set bit",
-                    "`x & (x - 1)`"
-                  ],
-                  [
-                    "Is power of two",
-                    "`x > 0 and x & (x - 1) == 0`"
-                  ],
-                  [
-                    "Count set bits",
-                    "loop on `x &= x - 1`, or `bin(x).count('1')`"
-                  ],
-                  [
-                    "Swap two values",
-                    "`a ^= b; b ^= a; a ^= b`"
-                  ],
-                  [
-                    "Single number",
-                    "XOR everything"
-                  ],
-                  [
-                    "Missing number",
-                    "XOR of indices and values"
                   ]
                 ]
               }
@@ -10087,22 +10801,6 @@
             {
               "id": "block-c5-chk-6",
               "text": "Two-pass greedy (Candy) and why a single pass is insufficient."
-            },
-            {
-              "id": "block-c5-chk-7",
-              "text": "Bit properties: XOR is associative and self-inverse; two's complement and `x & -x`."
-            },
-            {
-              "id": "block-c5-chk-8",
-              "text": "Single Number II (every element appears three times) — bitwise counting mod 3."
-            },
-            {
-              "id": "block-c5-chk-9",
-              "text": "Single Number III — partition by a set bit of the XOR."
-            },
-            {
-              "id": "block-c5-chk-10",
-              "text": "Bitmask enumeration: `for mask in range(1 << n)` and why it is `O(2^n · n)` when you iterate the bits."
             }
           ],
           "conceptDrill": [
@@ -10119,48 +10817,21 @@
               "answer": "Earliest finish leaves maximal room — exchange argument"
             },
             {
-              "question": "`x & -x` extracts what?",
-              "answer": "The lowest set bit"
+              "question": "Why is Jump Game II a level-order BFS in disguise?",
+              "answer": "Each jump defines the next reachable index window `[cur_end + 1 .. farthest]`"
             },
             {
-              "question": "Why does XOR find the single number?",
-              "answer": "Pairs cancel and XOR is commutative"
+              "question": "Why does Fractional Knapsack admit greedy while 0/1 Knapsack does not?",
+              "answer": "Divisible items let you fill remaining capacity at the highest value/weight ratio with no wasted gap"
             },
             {
-              "question": "Single Number III: what splits the array?",
-              "answer": "Any set bit in the total XOR partitions the two unique numbers"
+              "question": "In Candy, why do you take `max(left[i], right[i])` on the second pass?",
+              "answer": "So increasing a child's candies for the right neighbour never violates the left-neighbour constraint"
             }
           ],
           "practiceLadder": [
             {
               "id": "block-c5-ladder-1",
-              "tier": "Easy",
-              "problem": "Single Number (LC 136)",
-              "cue": "XOR cancellation: a ^ a = 0",
-              "target": "20 min",
-              "maxTime": "30 min",
-              "striver180": false
-            },
-            {
-              "id": "block-c5-ladder-2",
-              "tier": "Easy",
-              "problem": "Number of 1 Bits (LC 191)",
-              "cue": "Brian Kernighan bit trick: x & (x - 1)",
-              "target": "20 min",
-              "maxTime": "30 min",
-              "striver180": false
-            },
-            {
-              "id": "block-c5-ladder-3",
-              "tier": "Easy",
-              "problem": "Counting Bits (LC 338)",
-              "cue": "Bit manipulation DP: dp[i] = dp[i >> 1] + (i & 1)",
-              "target": "20 min",
-              "maxTime": "30 min",
-              "striver180": false
-            },
-            {
-              "id": "block-c5-ladder-4",
               "tier": "Easy",
               "problem": "Assign Cookies (LC 455)",
               "cue": "Two pointers greedy match smallest child",
@@ -10169,7 +10840,7 @@
               "striver180": true
             },
             {
-              "id": "block-c5-ladder-5",
+              "id": "block-c5-ladder-2",
               "tier": "Medium",
               "problem": "N Meetings in One Room (GFG / LC 435 Var)",
               "cue": "Sort by finish time, greedy selection",
@@ -10178,7 +10849,7 @@
               "striver180": true
             },
             {
-              "id": "block-c5-ladder-6",
+              "id": "block-c5-ladder-3",
               "tier": "Medium",
               "problem": "Minimum Platforms Required (GFG / LC 253 Var)",
               "cue": "Sort arrivals and departures, sweep line",
@@ -10187,7 +10858,7 @@
               "striver180": true
             },
             {
-              "id": "block-c5-ladder-7",
+              "id": "block-c5-ladder-4",
               "tier": "Medium",
               "problem": "Job Sequencing Problem (GFG / LC 1235 Var)",
               "cue": "Sort by profit desc, place at latest slot",
@@ -10196,7 +10867,7 @@
               "striver180": true
             },
             {
-              "id": "block-c5-ladder-8",
+              "id": "block-c5-ladder-5",
               "tier": "Medium",
               "problem": "Fractional Knapsack Problem (GFG / Greedy)",
               "cue": "Sort by value/weight ratio desc, greedy fill",
@@ -10205,7 +10876,7 @@
               "striver180": true
             },
             {
-              "id": "block-c5-ladder-9",
+              "id": "block-c5-ladder-6",
               "tier": "Medium",
               "problem": "Greedy Minimum Coins (GFG / Greedy)",
               "cue": "Greedy largest denomination decrement",
@@ -10214,7 +10885,7 @@
               "striver180": true
             },
             {
-              "id": "block-c5-ladder-10",
+              "id": "block-c5-ladder-7",
               "tier": "Medium",
               "problem": "Jump Game (LC 55)",
               "cue": "Running farthest reachable boundary",
@@ -10223,7 +10894,7 @@
               "striver180": false
             },
             {
-              "id": "block-c5-ladder-11",
+              "id": "block-c5-ladder-8",
               "tier": "Medium",
               "problem": "Jump Game II (LC 45)",
               "cue": "Interval window boundary BFS jumps",
@@ -10232,7 +10903,7 @@
               "striver180": false
             },
             {
-              "id": "block-c5-ladder-12",
+              "id": "block-c5-ladder-9",
               "tier": "Medium",
               "problem": "Gas Station (LC 134)",
               "cue": "Total fuel deficit and greedy reset start",
@@ -10241,49 +10912,63 @@
               "striver180": false
             },
             {
-              "id": "block-c5-ladder-13",
-              "tier": "Medium",
-              "problem": "Single Number II (LC 137)",
-              "cue": "Bit-level counting mod 3",
-              "target": "35 min",
-              "maxTime": "45 min",
-              "striver180": false
-            },
-            {
-              "id": "block-c5-ladder-14",
-              "tier": "Medium",
-              "problem": "Single Number III (LC 260)",
-              "cue": "Total XOR + lowest set bit partition",
-              "target": "35 min",
-              "maxTime": "45 min",
-              "striver180": false
-            },
-            {
-              "id": "block-c5-ladder-15",
+              "id": "block-c5-ladder-10",
               "tier": "Hard",
               "problem": "Candy (LC 135)",
               "cue": "Two-pass left-to-right and right-to-left",
               "target": "50 min",
               "maxTime": "65 min",
               "striver180": false
+            },
+            {
+              "id": "block-c5-ladder-11",
+              "tier": "Medium",
+              "problem": "Partition Labels (LC 763)",
+              "cue": "Extend the end to the farthest last occurrence",
+              "target": "35 min",
+              "maxTime": "45 min",
+              "striver180": false
+            },
+            {
+              "id": "block-c5-ladder-12",
+              "tier": "Medium",
+              "problem": "Task Scheduler (LC 621)",
+              "cue": "Idle slots set by the max frequency",
+              "target": "35 min",
+              "maxTime": "45 min",
+              "striver180": false
+            },
+            {
+              "id": "block-c5-ladder-13",
+              "tier": "Medium",
+              "problem": "Minimum Number of Arrows to Burst Balloons (LC 452)",
+              "cue": "Sort by end, count non-overlapping groups",
+              "target": "35 min",
+              "maxTime": "45 min",
+              "striver180": false
             }
           ],
           "practiceTasks": [],
-          "interviewProbes": [],
+          "interviewProbes": [
+            "Prove your greedy rule with a one-sentence exchange argument rather than intuition (\"it seems best\").",
+            "In Gas Station, why does `sum(gas) >= sum(cost)` guarantee a valid starting station exists at all?",
+            "In Task Scheduler, what happens when the number of distinct tasks exceeds `n + 1` (why the answer is `max(len(tasks), frame)`)?",
+            "In Minimum Arrows to Burst Balloons, how do touching endpoints (`[1, 2]` and `[2, 3]`) differ from Non-overlapping Intervals?"
+          ],
           "gate": {
             "id": "block-c5-gate",
             "title": "Gate C5",
-            "text": "You can state an exchange argument for one greedy problem out loud in under 30 seconds. All five bit tricks reproduced from memory. You can name a greedy problem that requires DP instead, and say why."
+            "text": "You can state an exchange argument for one greedy problem out loud in under 30 seconds. You can name a greedy problem that requires DP instead, and construct the counterexample cold."
           },
           "elements": [
             {
               "type": "paragraph",
-              "text": "**Objective.** Justify greedy choices with an exchange argument, and add the bit tricks that turn O(n) space into O(1)."
+              "text": "**Objective.** Justify greedy choices with an exchange argument, prove when local optimality guarantees global optimality, and spot the counterexamples that force DP."
             },
             {
               "type": "subheading",
               "variant": "practice",
-              "title": "Pattern card — greedy and bits",
+              "title": "Pattern card — greedy",
               "subtitle": null
             },
             {
@@ -10332,43 +11017,6 @@
               ]
             },
             {
-              "type": "table",
-              "headers": [
-                "Bit trick",
-                "Expression"
-              ],
-              "rows": [
-                [
-                  "Isolate lowest set bit",
-                  "`x & -x`"
-                ],
-                [
-                  "Clear lowest set bit",
-                  "`x & (x - 1)`"
-                ],
-                [
-                  "Is power of two",
-                  "`x > 0 and x & (x - 1) == 0`"
-                ],
-                [
-                  "Count set bits",
-                  "loop on `x &= x - 1`, or `bin(x).count('1')`"
-                ],
-                [
-                  "Swap two values",
-                  "`a ^= b; b ^= a; a ^= b`"
-                ],
-                [
-                  "Single number",
-                  "XOR everything"
-                ],
-                [
-                  "Missing number",
-                  "XOR of indices and values"
-                ]
-              ]
-            },
-            {
               "type": "subheading",
               "variant": "practice",
               "title": "Learn — checklist",
@@ -10407,26 +11055,6 @@
                   "id": "block-c5-chk-6",
                   "text": "Two-pass greedy (Candy) and why a single pass is insufficient.",
                   "kind": "checklist"
-                },
-                {
-                  "id": "block-c5-chk-7",
-                  "text": "Bit properties: XOR is associative and self-inverse; two's complement and `x & -x`.",
-                  "kind": "checklist"
-                },
-                {
-                  "id": "block-c5-chk-8",
-                  "text": "Single Number II (every element appears three times) — bitwise counting mod 3.",
-                  "kind": "checklist"
-                },
-                {
-                  "id": "block-c5-chk-9",
-                  "text": "Single Number III — partition by a set bit of the XOR.",
-                  "kind": "checklist"
-                },
-                {
-                  "id": "block-c5-chk-10",
-                  "text": "Bitmask enumeration: `for mask in range(1 << n)` and why it is `O(2^n · n)` when you iterate the bits.",
-                  "kind": "checklist"
                 }
               ]
             },
@@ -10456,16 +11084,16 @@
                   "Earliest finish leaves maximal room — exchange argument"
                 ],
                 [
-                  "`x & -x` extracts what?",
-                  "The lowest set bit"
+                  "Why is Jump Game II a level-order BFS in disguise?",
+                  "Each jump defines the next reachable index window `[cur_end + 1 .. farthest]`"
                 ],
                 [
-                  "Why does XOR find the single number?",
-                  "Pairs cancel and XOR is commutative"
+                  "Why does Fractional Knapsack admit greedy while 0/1 Knapsack does not?",
+                  "Divisible items let you fill remaining capacity at the highest value/weight ratio with no wasted gap"
                 ],
                 [
-                  "Single Number III: what splits the array?",
-                  "Any set bit in the total XOR partitions the two unique numbers"
+                  "In Candy, why do you take `max(left[i], right[i])` on the second pass?",
+                  "So increasing a child's candies for the right neighbour never violates the left-neighbour constraint"
                 ]
               ]
             },
@@ -10484,24 +11112,6 @@
                 "Target"
               ],
               "rows": [
-                [
-                  "Easy",
-                  "Single Number (LC 136)",
-                  "XOR cancellation: a ^ a = 0",
-                  "10 min"
-                ],
-                [
-                  "Easy",
-                  "Number of 1 Bits (LC 191)",
-                  "Brian Kernighan bit trick: x & (x - 1)",
-                  "8 min"
-                ],
-                [
-                  "Easy",
-                  "Counting Bits (LC 338)",
-                  "Bit manipulation DP: dp[i] = dp[i >> 1] + (i & 1)",
-                  "15 min"
-                ],
                 [
                   "Easy",
                   "Assign Cookies (LC 455)",
@@ -10557,29 +11167,67 @@
                   "25 min"
                 ],
                 [
-                  "Medium",
-                  "Single Number II (LC 137)",
-                  "Bit-level counting mod 3",
-                  "25 min"
-                ],
-                [
-                  "Medium",
-                  "Single Number III (LC 260)",
-                  "Total XOR + lowest set bit partition",
-                  "25 min"
-                ],
-                [
                   "Hard",
                   "Candy (LC 135)",
                   "Two-pass left-to-right and right-to-left",
                   "30 min"
+                ],
+                [
+                  "Medium",
+                  "Partition Labels (LC 763)",
+                  "Extend the end to the farthest last occurrence",
+                  "20 min"
+                ],
+                [
+                  "Medium",
+                  "Task Scheduler (LC 621)",
+                  "Idle slots set by the max frequency",
+                  "25 min"
+                ],
+                [
+                  "Medium",
+                  "Minimum Number of Arrows to Burst Balloons (LC 452)",
+                  "Sort by end, count non-overlapping groups",
+                  "20 min"
                 ]
+              ]
+            },
+            {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-c5-bullet-7",
+                  "text": "Prove your greedy rule with a one-sentence exchange argument rather than intuition (\"it seems best\").",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c5-bullet-8",
+                  "text": "In Gas Station, why does `sum(gas) >= sum(cost)` guarantee a valid starting station exists at all?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c5-bullet-9",
+                  "text": "In Task Scheduler, what happens when the number of distinct tasks exceeds `n + 1` (why the answer is `max(len(tasks), frame)`)?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c5-bullet-10",
+                  "text": "In Minimum Arrows to Burst Balloons, how do touching endpoints (`[1, 2]` and `[2, 3]`) differ from Non-overlapping Intervals?",
+                  "kind": "bullet"
+                }
               ]
             },
             {
               "type": "callout",
               "variant": "gate",
-              "text": "**Gate C5.** You can state an exchange argument for one greedy problem out loud in under 30 seconds. All five bit tricks reproduced from memory. You can name a greedy problem that requires DP instead, and say why.",
+              "text": "**Gate C5.** You can state an exchange argument for one greedy problem out loud in under 30 seconds. You can name a greedy problem that requires DP instead, and construct the counterexample cold.",
               "checkId": "block-c5-gate-11"
             }
           ],
@@ -10590,10 +11238,6 @@
             "block-c5-chk-4",
             "block-c5-chk-5",
             "block-c5-chk-6",
-            "block-c5-chk-7",
-            "block-c5-chk-8",
-            "block-c5-chk-9",
-            "block-c5-chk-10",
             "block-c5-ladder-1",
             "block-c5-ladder-2",
             "block-c5-ladder-3",
@@ -10607,9 +11251,663 @@
             "block-c5-ladder-11",
             "block-c5-ladder-12",
             "block-c5-ladder-13",
-            "block-c5-ladder-14",
-            "block-c5-ladder-15",
             "block-c5-gate"
+          ]
+        },
+        {
+          "id": "block-c6",
+          "code": "C6",
+          "phaseId": "phase-c",
+          "phaseName": "GRAPHS, GREEDY, BITS",
+          "title": "Bit manipulation, number theory, and randomisation",
+          "days": "Days 60–61",
+          "objective": "Own the bit tricks, the number-theory basics that appear in online tests, and the two randomised techniques interviewers ask for.",
+          "patternCards": [
+            {
+              "title": "bit tricks",
+              "table": {
+                "headers": [
+                  "Bit trick",
+                  "Expression"
+                ],
+                "rows": [
+                  [
+                    "Isolate lowest set bit",
+                    "`x & -x`"
+                  ],
+                  [
+                    "Clear lowest set bit",
+                    "`x & (x - 1)`"
+                  ],
+                  [
+                    "Is power of two",
+                    "`x > 0 and x & (x - 1) == 0`"
+                  ],
+                  [
+                    "Count set bits",
+                    "loop on `x &= x - 1`, or `bin(x).count('1')`"
+                  ],
+                  [
+                    "Swap two values",
+                    "`a ^= b; b ^= a; a ^= b`"
+                  ],
+                  [
+                    "Single number",
+                    "XOR everything"
+                  ],
+                  [
+                    "Missing number",
+                    "XOR of indices and values"
+                  ]
+                ]
+              }
+            },
+            {
+              "title": "number theory and randomisation",
+              "table": {
+                "headers": [
+                  "Need",
+                  "Tool",
+                  "Complexity"
+                ],
+                "rows": [
+                  [
+                    "GCD / LCM",
+                    "Euclid: `gcd(a, b) = gcd(b, a % b)`; `lcm = a // gcd * b`",
+                    "O(log min(a, b))"
+                  ],
+                  [
+                    "All primes ≤ n",
+                    "Sieve of Eratosthenes",
+                    "O(n log log n)"
+                  ],
+                  [
+                    "aᵇ mod m",
+                    "Binary exponentiation",
+                    "O(log b)"
+                  ],
+                  [
+                    "Division under a prime modulus",
+                    "Modular inverse `a^(m−2) mod m`",
+                    "O(log m)"
+                  ],
+                  [
+                    "Uniform sample from a stream of unknown length",
+                    "Reservoir sampling: keep item `i` with probability `1/i`",
+                    "O(n), O(1) space"
+                  ],
+                  [
+                    "Unbiased shuffle",
+                    "Fisher–Yates",
+                    "O(n)"
+                  ]
+                ]
+              }
+            }
+          ],
+          "checklist": [
+            {
+              "id": "block-c6-chk-1",
+              "text": "Bit properties: XOR is associative and self-inverse; two's complement and `x & -x`."
+            },
+            {
+              "id": "block-c6-chk-2",
+              "text": "Single Number II (every element appears three times) — bitwise counting mod 3."
+            },
+            {
+              "id": "block-c6-chk-3",
+              "text": "Single Number III — partition by a set bit of the XOR."
+            },
+            {
+              "id": "block-c6-chk-4",
+              "text": "Bitmask enumeration: `for mask in range(1 << n)` and why it is `O(2^n · n)` when you iterate the bits."
+            },
+            {
+              "id": "block-c6-chk-5",
+              "text": "Python ints are unbounded: mask with `& 0xFFFFFFFF` and convert back to simulate 32-bit behaviour (Sum of Two Integers, Reverse Bits)."
+            },
+            {
+              "id": "block-c6-chk-6",
+              "text": "Shifts: `x << k` multiplies by `2^k`; `x >> 1` halves; test bit `k` with `(x >> k) & 1`."
+            },
+            {
+              "id": "block-c6-chk-7",
+              "text": "Euclid's GCD and why it terminates in `O(log n)` steps."
+            },
+            {
+              "id": "block-c6-chk-8",
+              "text": "Sieve of Eratosthenes: start crossing out at `p*p`."
+            },
+            {
+              "id": "block-c6-chk-9",
+              "text": "Modular arithmetic rules: `(a+b)%m`, `(a*b)%m`, and why division needs an inverse."
+            },
+            {
+              "id": "block-c6-chk-10",
+              "text": "Reservoir sampling: state the `1/i` rule and prove each item survives with probability `1/n`."
+            },
+            {
+              "id": "block-c6-chk-11",
+              "text": "Fisher–Yates shuffle, and why \"swap with any index\" is biased."
+            }
+          ],
+          "conceptDrill": [
+            {
+              "question": "Why does `x & (x - 1)` clear the lowest set bit?",
+              "answer": "Subtracting 1 flips the lowest 1-bit to 0 and all trailing 0-bits to 1, so ANDing clears that bit and everything below"
+            },
+            {
+              "question": "How does Single Number III separate the two unique numbers?",
+              "answer": "Any set bit in the total XOR differs between them and partitions the array into two groups, each with one unique number"
+            },
+            {
+              "question": "Why does the Sieve of Eratosthenes start crossing out at `p²`?",
+              "answer": "Every smaller multiple `k·p` (`k < p`) was already crossed out by a prime factor ≤ `k`"
+            },
+            {
+              "question": "Why is `a^(p−2) mod p` the modular inverse when `p` is prime?",
+              "answer": "By Fermat's little theorem `a^(p−1) ≡ 1 (mod p)`, so `a · a^(p−2) ≡ 1 (mod p)`"
+            },
+            {
+              "question": "State the reservoir sampling proof in one line",
+              "answer": "Item `i` is picked with prob `1/i` and survives each later step `j` with prob `(j−1)/j`, telescoping to `(1/i)·(i/(i+1))·…·((n−1)/n) = 1/n`"
+            },
+            {
+              "question": "Why is naive shuffle (\"swap `i` with random `[0, n-1]`\") biased?",
+              "answer": "It generates `nⁿ` equally likely outcomes, which is not divisible by `n!` for `n ≥ 3`"
+            }
+          ],
+          "practiceLadder": [
+            {
+              "id": "block-c6-ladder-1",
+              "tier": "Easy",
+              "problem": "Single Number (LC 136)",
+              "cue": "XOR cancellation: a ^ a = 0",
+              "target": "20 min",
+              "maxTime": "30 min",
+              "striver180": false
+            },
+            {
+              "id": "block-c6-ladder-2",
+              "tier": "Easy",
+              "problem": "Number of 1 Bits (LC 191)",
+              "cue": "Brian Kernighan bit trick: x & (x - 1)",
+              "target": "20 min",
+              "maxTime": "30 min",
+              "striver180": false
+            },
+            {
+              "id": "block-c6-ladder-3",
+              "tier": "Easy",
+              "problem": "Counting Bits (LC 338)",
+              "cue": "Bit manipulation DP: dp[i] = dp[i >> 1] + (i & 1)",
+              "target": "20 min",
+              "maxTime": "30 min",
+              "striver180": false
+            },
+            {
+              "id": "block-c6-ladder-4",
+              "tier": "Medium",
+              "problem": "Single Number II (LC 137)",
+              "cue": "Bit-level counting mod 3",
+              "target": "35 min",
+              "maxTime": "45 min",
+              "striver180": false
+            },
+            {
+              "id": "block-c6-ladder-5",
+              "tier": "Medium",
+              "problem": "Single Number III (LC 260)",
+              "cue": "Total XOR + lowest set bit partition",
+              "target": "35 min",
+              "maxTime": "45 min",
+              "striver180": false
+            },
+            {
+              "id": "block-c6-ladder-6",
+              "tier": "Easy",
+              "problem": "Missing Number (LC 268)",
+              "cue": "XOR of indices and values, or a sum formula",
+              "target": "20 min",
+              "maxTime": "30 min",
+              "striver180": false
+            },
+            {
+              "id": "block-c6-ladder-7",
+              "tier": "Easy",
+              "problem": "Reverse Bits (LC 190)",
+              "cue": "Shift out and shift in 32 times",
+              "target": "20 min",
+              "maxTime": "30 min",
+              "striver180": false
+            },
+            {
+              "id": "block-c6-ladder-8",
+              "tier": "Medium",
+              "problem": "Sum of Two Integers (LC 371)",
+              "cue": "XOR for sum, AND<<1 for carry, 32-bit mask",
+              "target": "35 min",
+              "maxTime": "45 min",
+              "striver180": false
+            },
+            {
+              "id": "block-c6-ladder-9",
+              "tier": "Medium",
+              "problem": "Count Primes (LC 204)",
+              "cue": "Sieve of Eratosthenes",
+              "target": "35 min",
+              "maxTime": "45 min",
+              "striver180": true
+            },
+            {
+              "id": "block-c6-ladder-10",
+              "tier": "Medium",
+              "problem": "Minimum Flips to Make a OR b Equal to c (LC 1318)",
+              "cue": "Check bit by bit",
+              "target": "35 min",
+              "maxTime": "45 min",
+              "striver180": false
+            },
+            {
+              "id": "block-c6-ladder-11",
+              "tier": "Medium",
+              "problem": "Linked List Random Node (LC 382)",
+              "cue": "Reservoir sampling with k = 1",
+              "target": "35 min",
+              "maxTime": "45 min",
+              "striver180": false
+            },
+            {
+              "id": "block-c6-ladder-12",
+              "tier": "Medium",
+              "problem": "Random Pick Index (LC 398)",
+              "cue": "Reservoir over matching indices",
+              "target": "35 min",
+              "maxTime": "45 min",
+              "striver180": false
+            },
+            {
+              "id": "block-c6-ladder-13",
+              "tier": "Medium",
+              "problem": "Shuffle an Array (LC 384)",
+              "cue": "Fisher–Yates",
+              "target": "35 min",
+              "maxTime": "45 min",
+              "striver180": false
+            }
+          ],
+          "practiceTasks": [],
+          "interviewProbes": [
+            "Why does Sum of Two Integers (LC 371) loop forever on negative numbers in Python unless you mask with `0xFFFFFFFF`?",
+            "How do you generalise reservoir sampling from `k = 1` to selecting `k` items uniformly from a stream?",
+            "Why is `lcm(a, b)` computed as `(a // gcd(a, b)) * b` instead of `(a * b) // gcd(a, b)` in fixed-width languages?",
+            "What is the complexity of the Sieve of Eratosthenes (`O(n log log n)`) and how can segmented sieve handle ranges up to `10¹²`?"
+          ],
+          "gate": {
+            "id": "block-c6-gate",
+            "title": "Gate C6",
+            "text": "All bit tricks from memory; GCD, sieve and fast power written in under 5 minutes each; reservoir sampling explained with its proof."
+          },
+          "elements": [
+            {
+              "type": "paragraph",
+              "text": "**Objective.** Own the bit tricks, the number-theory basics that appear in online tests, and the two randomised techniques interviewers ask for."
+            },
+            {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "Pattern card — bit tricks",
+              "subtitle": null
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Bit trick",
+                "Expression"
+              ],
+              "rows": [
+                [
+                  "Isolate lowest set bit",
+                  "`x & -x`"
+                ],
+                [
+                  "Clear lowest set bit",
+                  "`x & (x - 1)`"
+                ],
+                [
+                  "Is power of two",
+                  "`x > 0 and x & (x - 1) == 0`"
+                ],
+                [
+                  "Count set bits",
+                  "loop on `x &= x - 1`, or `bin(x).count('1')`"
+                ],
+                [
+                  "Swap two values",
+                  "`a ^= b; b ^= a; a ^= b`"
+                ],
+                [
+                  "Single number",
+                  "XOR everything"
+                ],
+                [
+                  "Missing number",
+                  "XOR of indices and values"
+                ]
+              ]
+            },
+            {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "Pattern card — number theory and randomisation",
+              "subtitle": null
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Need",
+                "Tool",
+                "Complexity"
+              ],
+              "rows": [
+                [
+                  "GCD / LCM",
+                  "Euclid: `gcd(a, b) = gcd(b, a % b)`; `lcm = a // gcd * b`",
+                  "O(log min(a, b))"
+                ],
+                [
+                  "All primes ≤ n",
+                  "Sieve of Eratosthenes",
+                  "O(n log log n)"
+                ],
+                [
+                  "aᵇ mod m",
+                  "Binary exponentiation",
+                  "O(log b)"
+                ],
+                [
+                  "Division under a prime modulus",
+                  "Modular inverse `a^(m−2) mod m`",
+                  "O(log m)"
+                ],
+                [
+                  "Uniform sample from a stream of unknown length",
+                  "Reservoir sampling: keep item `i` with probability `1/i`",
+                  "O(n), O(1) space"
+                ],
+                [
+                  "Unbiased shuffle",
+                  "Fisher–Yates",
+                  "O(n)"
+                ]
+              ]
+            },
+            {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "Learn — checklist",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-c6-chk-1",
+                  "text": "Bit properties: XOR is associative and self-inverse; two's complement and `x & -x`.",
+                  "kind": "checklist"
+                },
+                {
+                  "id": "block-c6-chk-2",
+                  "text": "Single Number II (every element appears three times) — bitwise counting mod 3.",
+                  "kind": "checklist"
+                },
+                {
+                  "id": "block-c6-chk-3",
+                  "text": "Single Number III — partition by a set bit of the XOR.",
+                  "kind": "checklist"
+                },
+                {
+                  "id": "block-c6-chk-4",
+                  "text": "Bitmask enumeration: `for mask in range(1 << n)` and why it is `O(2^n · n)` when you iterate the bits.",
+                  "kind": "checklist"
+                },
+                {
+                  "id": "block-c6-chk-5",
+                  "text": "Python ints are unbounded: mask with `& 0xFFFFFFFF` and convert back to simulate 32-bit behaviour (Sum of Two Integers, Reverse Bits).",
+                  "kind": "checklist"
+                },
+                {
+                  "id": "block-c6-chk-6",
+                  "text": "Shifts: `x << k` multiplies by `2^k`; `x >> 1` halves; test bit `k` with `(x >> k) & 1`.",
+                  "kind": "checklist"
+                },
+                {
+                  "id": "block-c6-chk-7",
+                  "text": "Euclid's GCD and why it terminates in `O(log n)` steps.",
+                  "kind": "checklist"
+                },
+                {
+                  "id": "block-c6-chk-8",
+                  "text": "Sieve of Eratosthenes: start crossing out at `p*p`.",
+                  "kind": "checklist"
+                },
+                {
+                  "id": "block-c6-chk-9",
+                  "text": "Modular arithmetic rules: `(a+b)%m`, `(a*b)%m`, and why division needs an inverse.",
+                  "kind": "checklist"
+                },
+                {
+                  "id": "block-c6-chk-10",
+                  "text": "Reservoir sampling: state the `1/i` rule and prove each item survives with probability `1/n`.",
+                  "kind": "checklist"
+                },
+                {
+                  "id": "block-c6-chk-11",
+                  "text": "Fisher–Yates shuffle, and why \"swap with any index\" is biased.",
+                  "kind": "checklist"
+                }
+              ]
+            },
+            {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "Concept drill",
+              "subtitle": null
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Question",
+                "Answer"
+              ],
+              "rows": [
+                [
+                  "Why does `x & (x - 1)` clear the lowest set bit?",
+                  "Subtracting 1 flips the lowest 1-bit to 0 and all trailing 0-bits to 1, so ANDing clears that bit and everything below"
+                ],
+                [
+                  "How does Single Number III separate the two unique numbers?",
+                  "Any set bit in the total XOR differs between them and partitions the array into two groups, each with one unique number"
+                ],
+                [
+                  "Why does the Sieve of Eratosthenes start crossing out at `p²`?",
+                  "Every smaller multiple `k·p` (`k < p`) was already crossed out by a prime factor ≤ `k`"
+                ],
+                [
+                  "Why is `a^(p−2) mod p` the modular inverse when `p` is prime?",
+                  "By Fermat's little theorem `a^(p−1) ≡ 1 (mod p)`, so `a · a^(p−2) ≡ 1 (mod p)`"
+                ],
+                [
+                  "State the reservoir sampling proof in one line",
+                  "Item `i` is picked with prob `1/i` and survives each later step `j` with prob `(j−1)/j`, telescoping to `(1/i)·(i/(i+1))·…·((n−1)/n) = 1/n`"
+                ],
+                [
+                  "Why is naive shuffle (\"swap `i` with random `[0, n-1]`\") biased?",
+                  "It generates `nⁿ` equally likely outcomes, which is not divisible by `n!` for `n ≥ 3`"
+                ]
+              ]
+            },
+            {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "Practice ladder",
+              "subtitle": null
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Tier",
+                "Problem",
+                "Cue",
+                "Target"
+              ],
+              "rows": [
+                [
+                  "Easy",
+                  "Single Number (LC 136)",
+                  "XOR cancellation: a ^ a = 0",
+                  "10 min"
+                ],
+                [
+                  "Easy",
+                  "Number of 1 Bits (LC 191)",
+                  "Brian Kernighan bit trick: x & (x - 1)",
+                  "8 min"
+                ],
+                [
+                  "Easy",
+                  "Counting Bits (LC 338)",
+                  "Bit manipulation DP: dp[i] = dp[i >> 1] + (i & 1)",
+                  "15 min"
+                ],
+                [
+                  "Medium",
+                  "Single Number II (LC 137)",
+                  "Bit-level counting mod 3",
+                  "25 min"
+                ],
+                [
+                  "Medium",
+                  "Single Number III (LC 260)",
+                  "Total XOR + lowest set bit partition",
+                  "25 min"
+                ],
+                [
+                  "Easy",
+                  "Missing Number (LC 268)",
+                  "XOR of indices and values, or a sum formula",
+                  "10 min"
+                ],
+                [
+                  "Easy",
+                  "Reverse Bits (LC 190)",
+                  "Shift out and shift in 32 times",
+                  "15 min"
+                ],
+                [
+                  "Medium",
+                  "Sum of Two Integers (LC 371)",
+                  "XOR for sum, AND<<1 for carry, 32-bit mask",
+                  "25 min"
+                ],
+                [
+                  "Medium",
+                  "Count Primes (LC 204)",
+                  "Sieve of Eratosthenes",
+                  "20 min"
+                ],
+                [
+                  "Medium",
+                  "Minimum Flips to Make a OR b Equal to c (LC 1318)",
+                  "Check bit by bit",
+                  "20 min"
+                ],
+                [
+                  "Medium",
+                  "Linked List Random Node (LC 382)",
+                  "Reservoir sampling with k = 1",
+                  "15 min"
+                ],
+                [
+                  "Medium",
+                  "Random Pick Index (LC 398)",
+                  "Reservoir over matching indices",
+                  "15 min"
+                ],
+                [
+                  "Medium",
+                  "Shuffle an Array (LC 384)",
+                  "Fisher–Yates",
+                  "15 min"
+                ]
+              ]
+            },
+            {
+              "type": "subheading",
+              "variant": "practice",
+              "title": "What interviewers probe",
+              "subtitle": null
+            },
+            {
+              "type": "checklist",
+              "groupType": "study",
+              "items": [
+                {
+                  "id": "block-c6-bullet-12",
+                  "text": "Why does Sum of Two Integers (LC 371) loop forever on negative numbers in Python unless you mask with `0xFFFFFFFF`?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c6-bullet-13",
+                  "text": "How do you generalise reservoir sampling from `k = 1` to selecting `k` items uniformly from a stream?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c6-bullet-14",
+                  "text": "Why is `lcm(a, b)` computed as `(a // gcd(a, b)) * b` instead of `(a * b) // gcd(a, b)` in fixed-width languages?",
+                  "kind": "bullet"
+                },
+                {
+                  "id": "block-c6-bullet-15",
+                  "text": "What is the complexity of the Sieve of Eratosthenes (`O(n log log n)`) and how can segmented sieve handle ranges up to `10¹²`?",
+                  "kind": "bullet"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "gate",
+              "text": "**Gate C6.** All bit tricks from memory; GCD, sieve and fast power written in under 5 minutes each; reservoir sampling explained with its proof.",
+              "checkId": "block-c6-gate-16"
+            }
+          ],
+          "checkableIds": [
+            "block-c6-chk-1",
+            "block-c6-chk-2",
+            "block-c6-chk-3",
+            "block-c6-chk-4",
+            "block-c6-chk-5",
+            "block-c6-chk-6",
+            "block-c6-chk-7",
+            "block-c6-chk-8",
+            "block-c6-chk-9",
+            "block-c6-chk-10",
+            "block-c6-chk-11",
+            "block-c6-ladder-1",
+            "block-c6-ladder-2",
+            "block-c6-ladder-3",
+            "block-c6-ladder-4",
+            "block-c6-ladder-5",
+            "block-c6-ladder-6",
+            "block-c6-ladder-7",
+            "block-c6-ladder-8",
+            "block-c6-ladder-9",
+            "block-c6-ladder-10",
+            "block-c6-ladder-11",
+            "block-c6-ladder-12",
+            "block-c6-ladder-13",
+            "block-c6-gate"
           ]
         }
       ],
@@ -10625,11 +11923,11 @@
             "rows": [
               [
                 "1 · Blank page",
-                "BFS template, DFS three-colour, Kahn's, DSU, Dijkstra, bit tricks. All from memory."
+                "BFS template, DFS three-colour, Kahn's, DSU, Dijkstra, bit tricks, GCD, sieve, fast power, and reservoir sampling. All from memory."
               ],
               [
                 "2 · Ledger replay",
-                "Every `open` row from C1–C5."
+                "Every `open` row from C1–C6."
               ],
               [
                 "3 · Algorithm-choice drill",
@@ -10651,12 +11949,12 @@
             "items": [
               {
                 "id": "phase-c-review-chk-1",
-                "text": "≥ 42 of the ~60 Phase C problems attempted, ≥ 25 at T2 or better.",
+                "text": "≥ 46 of the ~66 Phase C problems attempted, ≥ 26 at T2 or better.",
                 "kind": "checklist"
               },
               {
                 "id": "phase-c-review-chk-2",
-                "text": "BFS, DFS, Kahn's, DSU, and Dijkstra all written from memory.",
+                "text": "BFS, DFS, Kahn's, DSU, Dijkstra, sieve, and reservoir sampling all written from memory.",
                 "kind": "checklist"
               },
               {
@@ -10771,10 +12069,6 @@
         "block-c5-chk-4",
         "block-c5-chk-5",
         "block-c5-chk-6",
-        "block-c5-chk-7",
-        "block-c5-chk-8",
-        "block-c5-chk-9",
-        "block-c5-chk-10",
         "block-c5-ladder-1",
         "block-c5-ladder-2",
         "block-c5-ladder-3",
@@ -10788,9 +12082,32 @@
         "block-c5-ladder-11",
         "block-c5-ladder-12",
         "block-c5-ladder-13",
-        "block-c5-ladder-14",
-        "block-c5-ladder-15",
         "block-c5-gate",
+        "block-c6-chk-1",
+        "block-c6-chk-2",
+        "block-c6-chk-3",
+        "block-c6-chk-4",
+        "block-c6-chk-5",
+        "block-c6-chk-6",
+        "block-c6-chk-7",
+        "block-c6-chk-8",
+        "block-c6-chk-9",
+        "block-c6-chk-10",
+        "block-c6-chk-11",
+        "block-c6-ladder-1",
+        "block-c6-ladder-2",
+        "block-c6-ladder-3",
+        "block-c6-ladder-4",
+        "block-c6-ladder-5",
+        "block-c6-ladder-6",
+        "block-c6-ladder-7",
+        "block-c6-ladder-8",
+        "block-c6-ladder-9",
+        "block-c6-ladder-10",
+        "block-c6-ladder-11",
+        "block-c6-ladder-12",
+        "block-c6-ladder-13",
+        "block-c6-gate",
         "phase-c-review-chk-1",
         "phase-c-review-chk-2",
         "phase-c-review-chk-3",

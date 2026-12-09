@@ -13,8 +13,8 @@
 | **Phase** | A — Foundations and linear structures |
 | **Days** | 1–24 |
 | **Blocks** | A1 Python floor · A2 arrays and strings · A3 hashing · A4 sliding window · A5 prefix sums · A6 binary search · A7 sorting and intervals · A8 string algorithms |
-| **New problems** | ~55 |
-| **Checkpoint** | Day 25 — 90 minutes, 3 problems |
+| **New problems** | 83 |
+| **Checkpoint** | Day 24 — 90 minutes, 3 problems |
 | **Outcome** | Recognise and execute the four linear patterns; write the binary-search template and the window template from memory, correctly, first time. |
 
 **Prerequisites.** None. If you have written any Python before, A1 collapses to a two-hour skim — but do not skip the gotchas table.
@@ -124,6 +124,13 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 | Medium | Repeat and Missing Number (InterviewBit / GFG) | Math equations (sum & sum of squares) or XOR | 20 min |
 | Hard | Trapping Rain Water (LC 42) | Opposite ends with running max | 35 min |
 
+### What interviewers probe
+
+- Why is moving the shorter pointer in Container With Most Water guaranteed never to skip the optimal pair?
+- How do you handle duplicate triplets in 3Sum without putting tuples into a set?
+- In Trapping Rain Water, compare the O(n) space prefix-max solution against the O(1) space two-pointer invariant.
+- What breaks in Find the Duplicate Number if you are not allowed to modify the input array?
+
 > **Gate A2.** 3Sum and Trapping Rain Water solved unaided in the target time, with duplicate handling correct on the first run. You can explain why the pointer move is safe in Container With Most Water without hand-waving. You have written Rotate Array using O(1) extra space.
 
 ---
@@ -153,6 +160,7 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 - [ ] Bijective mapping needs two maps or a set, otherwise `ab` → `cc` passes incorrectly.
 - [ ] `Counter` arithmetic: `+`, `-`, `&`, `|` and `Counter() == Counter()`.
 - [ ] Hash collisions: why worst case is O(n) and what an interviewer wants to hear ("average O(1), worst case O(n) with chaining").
+- [ ] Cyclic sort / index-as-hash: when values lie in 1..n, place each value at index value−1 (or mark by negating) for O(1) extra space.
 
 ### Concept drill
 
@@ -179,6 +187,16 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 | Medium | Largest Subarray with 0 Sum (GFG / LC 525) | Earliest prefix sum index map | 20 min |
 | Medium | Count Subarrays with Given XOR K (InterviewBit / GFG) | Prefix XOR running count hashmap | 25 min |
 | Medium | Continuous Subarray Sum (LC 523) | Prefix mod k + earliest index | 25 min |
+| Medium | Find All Duplicates in an Array (LC 442) | Negate the value at index \|x\|−1 | 15 min |
+| Medium | Find All Numbers Disappeared in an Array (LC 448) | Same marking; collect positives | 15 min |
+| Hard | First Missing Positive (LC 41) | Cyclic sort into place, then scan | 30 min |
+
+### What interviewers probe
+
+- Why is Longest Consecutive Sequence O(n) even though there is a `while` loop nested inside the `for` loop?
+- What fails in First Missing Positive if the array contains zeros, negatives, or values greater than `n`?
+- How do you handle `k = 0` or negative numbers in Continuous Subarray Sum (`prefix % k`)?
+- When does a hash map degrade to O(n) per lookup, and when should you switch to sorting or a trie?
 
 > **Gate A3.** Subarray Sum Equals K and Longest Consecutive Sequence written in O(n) without hints. You can state the `{0: -1}` initialisation trick and explain why it exists. You can name three different "canonical key" strategies.
 
@@ -236,6 +254,13 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 | Hard | Minimum Window Substring (LC 76) | Need/have, shortest | 40 min |
 | Hard | Subarrays with K Different Integers (LC 992) | atMost(k) - atMost(k-1) | 40 min |
 
+### What interviewers probe
+
+- Why is this O(n) when there is a nested `while` loop inside the `for` loop?
+- What changes if the array contains negative numbers, and which pattern replaces sliding window?
+- In Longest Repeating Character Replacement, why do we never need to recompute `max_freq` when shrinking the window?
+- Can you solve this with a fixed window instead, or does the condition require variable width?
+
 > **Gate A4.** The template reproduced from memory in under 3 minutes. Minimum Window Substring solved in 40 with correctness on duplicates. You can explain in one sentence why negative numbers break the pattern and what to use instead.
 
 ---
@@ -292,6 +317,13 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 | Medium | Contiguous Array (LC 525) | Map 0 to -1, prefix sum index map | 25 min |
 | Hard | Reverse Pairs (LC 493) | Modified merge sort split counting | 35 min |
 | Hard | Count Inversions in Array (GFG / LC 493 Var) | Merge sort inversion counting | 35 min |
+
+### What interviewers probe
+
+- What happens to Boyer–Moore voting (Majority Element II) if no element actually appears more than ⌊n/3⌋ times?
+- In Maximum Product Subarray, how do zeros and odd counts of negative numbers affect your running state?
+- In Reverse Pairs (LC 493), why must the counting step be separated from the merge step instead of folded into one loop?
+- How would you support point updates alongside range-sum queries (prefix sum vs Fenwick tree)?
 
 > **Gate A5.** 2D prefix written correctly on the first attempt, including boundary clamping. Kadane reproduced from memory. You can explain why the prefix-hashmap approach subsumes the sliding window when negatives appear.
 
@@ -353,6 +385,13 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 | Hard | K-th Element of Two Sorted Arrays (GFG / LC 4 Var) | Partition invariant on two sorted arrays | 40 min |
 | Hard | Median of Two Sorted Arrays (LC 4) | Partition cut balance condition | 45 min |
 
+### What interviewers probe
+
+- How do you prove that your binary search loop always terminates (especially when `lo` and `hi` differ by 1)?
+- What changes in Search in Rotated Sorted Array when duplicates are allowed, and why does worst-case time become O(n)?
+- In Binary Search on the Answer (Koko / Book Allocation), how do you pick safe `lo` and `hi` bounds and verify monotonicity?
+- Why is Median of Two Sorted Arrays O(log min(m, n)) and what happens if you binary search on the larger array instead?
+
 > **Gate A6.** Lower-bound template written from memory in 2 minutes. Two "search on the answer" problems solved where you wrote the predicate before the search. One rotated-array problem with duplicates handled. You can state why Median of Two Sorted Arrays is O(log min(m,n)) rather than O(log(m+n)).
 
 ---
@@ -408,11 +447,18 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 | Medium | Largest Number (LC 179) | Custom comparator: a+b vs b+a | 25 min |
 | Hard | Meeting Rooms III (LC 2402) | Heaps + assignment simulation | 40 min |
 
+### What interviewers probe
+
+- Why is Quickselect O(n) on average (geometric series) yet O(n²) worst case, and how do you defend against adversarial input?
+- In Meeting Rooms II, if a meeting ends at `t = 5` and another starts at `t = 5`, which event must be processed first?
+- Why does sorting intervals by start time work for Merge Intervals but fail for Non-overlapping Intervals?
+- In Largest Number (LC 179), how do you handle the all-zeros edge case (`[0, 0]` → `"0"`) and prove comparator transitivity?
+
 > **Gate A7.** Merge sort written from memory and passing on a 10-element array. Kth largest via quickselect with an average-O(n) justification. All four interval variants classified correctly by their sort key without hesitation.
 
 ---
 
-## Block A8 — String algorithms · Days 22–24
+## Block A8 — String algorithms · Days 22–23
 
 **Objective.** Handle the string problems that are not hashing or windows: palindromes, pattern matching, and parsing.
 
@@ -464,6 +510,13 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 | Medium | Compare Version Numbers (LC 165) | Two-pointer chunk numerical comparison | 20 min |
 | Hard | Minimum Characters to Make Palindromic (GFG / LC 214) | KMP LPS on s + '#' + rev(s) | 35 min |
 
+### What interviewers probe
+
+- Why does building KMP's `lps` array take O(m) time despite the inner `while` loop?
+- How do you handle hash collisions in Rabin–Karp, and what is its worst-case complexity if every window collides?
+- In Longest Palindromic Substring, why is expand-around-centre O(1) space while DP is O(n²), and when would you mention Manacher's?
+- What edge cases break naive `atoi` parsers (leading whitespace, multiple signs, overflow clamping, trailing non-digits)?
+
 > **Gate A8.** Expand-around-centre and KMP both written from memory on the same day, and you can say which you would choose under time pressure and why. `atoi` passes the overflow cases. You can encode and decode a list containing delimiters.
 
 ---
@@ -479,9 +532,9 @@ No new material. Four hours, structured:
 | 3 · Speed set | 4 easy problems in 60 minutes, exactly 15 each. |
 | 4 · Explain out loud | Record yourself answering: "when do you use a sliding window versus prefix sums?" and "why is binary search on the answer valid?" |
 
-**Phase A gate — all must be true before Day 25's checkpoint:**
+**Phase A gate — all must be true before Day 25:**
 
 - [ ] Templates from memory: binary search (lower bound), variable sliding window, Kadane, interval merge.
-- [ ] ≥ 40 of the ~55 Phase A problems attempted, ≥ 25 at T2 or better.
-- [ ] Ledger is current, every row has scheduled re-solve dates.
-- [ ] Checkpoint 1 passed (Day 25).
+- [ ] ≥ 58 of the ~83 Phase A problems attempted, ≥ 33 at T2 or better.
+- [ ] Ledger is current, every row has scheduled re-solve dates (D+2, D+7, D+21).
+- [ ] Checkpoint 1 passed (Day 24).
