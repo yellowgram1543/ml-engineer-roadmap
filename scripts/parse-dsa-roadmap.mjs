@@ -936,7 +936,7 @@ function parseCheatSheets(allCheckableIds) {
 
   return {
     title: 'Banks, Templates and Cheatsheets',
-    subtitle: '16 Pattern Cards · Core Templates · Complexity Reference · Python Gotchas',
+    subtitle: '37 Pattern Cards · Core Templates · Complexity Reference · Python Gotchas',
     patterns,
     templates,
     complexityTable,
@@ -992,7 +992,7 @@ function buildDsaRoadmap() {
       totalCheckables: uniqueCheckables.length,
       totalProblems,
       totalDrills,
-      totalPatterns: cheatSheets.patterns.length || 16,
+      totalPatterns: cheatSheets.patterns.length || 37,
     },
     dailyLoop: readme.dailyLoop,
     tenRules: readme.tenRules,

@@ -8,7 +8,7 @@
     "totalCheckables": 769,
     "totalProblems": 363,
     "totalDrills": 169,
-    "totalPatterns": 22
+    "totalPatterns": 37
   },
   "dailyLoop": [
     {
@@ -20558,7 +20558,7 @@
   },
   "cheatSheets": {
     "title": "Banks, Templates and Cheatsheets",
-    "subtitle": "16 Pattern Cards · Core Templates · Complexity Reference · Python Gotchas",
+    "subtitle": "37 Pattern Cards · Core Templates · Complexity Reference · Python Gotchas",
     "patterns": [
       {
         "number": 1,
@@ -20732,9 +20732,129 @@
         "number": 22,
         "name": "Dynamic programming (1D & 2D)",
         "trigger": "\"count ways\", \"min/max cost\", \"longest common subsequence\", \"edit\"",
-        "template": "table / memoization: define state in 1 sentence, transition",
+        "template": "table / memoisation: define state in 1 sentence, transition",
         "complexity": "states × transitions",
         "templateRef": "§2.22"
+      },
+      {
+        "number": 23,
+        "name": "Greedy with exchange argument",
+        "trigger": "\"minimum jumps\", \"gas station start\", \"maximum meetings/arrows\"",
+        "template": "pick locally optimal boundary; prove swap never worsens optimum",
+        "complexity": "O(n) or O(n log n)",
+        "templateRef": "§2.30"
+      },
+      {
+        "number": 24,
+        "name": "Intervals and sweep line",
+        "trigger": "\"merge overlapping intervals\", \"minimum meeting rooms / platforms\"",
+        "template": "sort by start (merge) or sort `(t, ±1)` events (sweep line)",
+        "complexity": "O(n log n)",
+        "templateRef": "§2.30"
+      },
+      {
+        "number": 25,
+        "name": "Bit manipulation",
+        "trigger": "\"single unique number\", \"count 1 bits\", \"sum without +\"",
+        "template": "XOR cancellation, `x & (x-1)` clear lowest bit, `x & -x` isolate",
+        "complexity": "O(n) / O(32)",
+        "templateRef": "§2.35"
+      },
+      {
+        "number": 26,
+        "name": "Two heaps (streaming median)",
+        "trigger": "\"median from data stream\", \"sliding window median\", \"maximize capital (IPO)\"",
+        "template": "max-heap `low` + min-heap `high`; rebalance `len` gap ≤ 1",
+        "complexity": "O(log n) / insert",
+        "templateRef": "§2.10"
+      },
+      {
+        "number": 27,
+        "name": "K-way merge",
+        "trigger": "\"merge k sorted lists\", \"kth smallest in sorted matrix\", \"smallest range\"",
+        "template": "min-heap of `(val, list_id, idx)`; pop min, push next from same list",
+        "complexity": "O(N log k)",
+        "templateRef": "§2.10"
+      },
+      {
+        "number": 28,
+        "name": "Cyclic sort / index-as-hash",
+        "trigger": "\"values in 1..n\", \"first missing positive\", \"find all duplicates in O(1) space\"",
+        "template": "swap `nums[i]` to index `nums[i]-1` or negate `nums[abs(x)-1]`",
+        "complexity": "O(n) time, O(1) space",
+        "templateRef": "§2.18"
+      },
+      {
+        "number": 29,
+        "name": "Minimum spanning tree (Kruskal / Prim)",
+        "trigger": "\"min cost to connect all points\", \"minimum total cable/water cost\"",
+        "template": "Kruskal: sort edges + DSU; Prim: min-heap growing from seed",
+        "complexity": "O(E log E)",
+        "templateRef": "§2.32"
+      },
+      {
+        "number": 30,
+        "name": "Shortest-path variants (0-1 BFS, Bellman-Ford, Floyd-Warshall)",
+        "trigger": "\"0/1 edge weights\", \"negative edges / K stops\", \"all-pairs small V\"",
+        "template": "deque (`appendleft` for 0), `V-1` relaxations, or `k`-outer triple loop",
+        "complexity": "O(V+E) / O(VE) / O(V³)",
+        "templateRef": "§2.33"
+      },
+      {
+        "number": 31,
+        "name": "Knapsack DP (0/1 and unbounded)",
+        "trigger": "\"partition equal subset sum\", \"target sum\", \"coin change ways/min\"",
+        "template": "1D `dp[W]`: backwards loop for 0/1, forwards loop for unbounded",
+        "complexity": "O(n · W)",
+        "templateRef": "§2.25"
+      },
+      {
+        "number": 32,
+        "name": "String DP (LCS, edit distance, palindromes)",
+        "trigger": "\"minimum edits to convert s1→s2\", \"longest palindromic subsequence\"",
+        "template": "2D table `dp[i][j]` over prefixes or substrings, rolling 1D row",
+        "complexity": "O(m · n)",
+        "templateRef": "§2.27"
+      },
+      {
+        "number": 33,
+        "name": "Interval DP",
+        "trigger": "\"burst balloons\", \"matrix chain multiplication\", \"min cost to cut stick\"",
+        "template": "loop by interval `length = 2..n`, split at last-chosen `k`",
+        "complexity": "O(n³)",
+        "templateRef": "§2.29"
+      },
+      {
+        "number": 34,
+        "name": "Tree DP",
+        "trigger": "\"house robber III\", \"binary tree cameras\", \"maximum path sum\"",
+        "template": "post-order DFS returning a tuple of subtree states, combine at parent",
+        "complexity": "O(n)",
+        "templateRef": "§2.24"
+      },
+      {
+        "number": 35,
+        "name": "Bitmask DP",
+        "trigger": "\"n ≤ 20\", \"visit all nodes / assign tasks / cover all skills\"",
+        "template": "`dp[mask][last]` over subsets; iterate submasks with `(sub-1)&mask`",
+        "complexity": "O(n² · 2ⁿ)",
+        "templateRef": "§2.35"
+      },
+      {
+        "number": 36,
+        "name": "State-machine DP (stocks)",
+        "trigger": "\"buy and sell stock with cooldown / fee / at most k transactions\"",
+        "template": "finite states (`hold`, `sold`, `rest`) updated per day in O(1)",
+        "complexity": "O(n) or O(n·k)",
+        "templateRef": "§2.22"
+      },
+      {
+        "number": 37,
+        "name": "Reservoir sampling and randomised algorithms",
+        "trigger": "\"uniform random node from unknown-length stream\", \"unbiased shuffle\"",
+        "template": "keep item `i` with probability `1/i`; Fisher–Yates reverse swap",
+        "complexity": "O(n) time, O(1) space",
+        "templateRef": "§2.37"
       }
     ],
     "templates": [
@@ -21015,6 +21135,234 @@
             "lang": "python",
             "code": "def lcs(text1, text2):\n    m, n = len(text1), len(text2)\n    # Space-optimized 1D rolling array: O(min(m, n)) space\n    if m < n:\n        text1, text2 = text2, text1\n        m, n = n, m\n    dp = [0] * (n + 1)\n    for i in range(1, m + 1):\n        prev = 0                           # represents dp[i-1][j-1]\n        for j in range(1, n + 1):\n            temp = dp[j]\n            if text1[i - 1] == text2[j - 1]:\n                dp[j] = prev + 1\n            else:\n                dp[j] = max(dp[j], dp[j - 1])\n            prev = temp\n    return dp[n]"
           }
+        ]
+      },
+      {
+        "id": "template-2-23-binary-search-on-the-answer-monotonic-predicate",
+        "title": "2.23 Binary search on the answer (monotonic predicate)",
+        "lang": "python",
+        "code": "def min_feasible(lo: int, hi: int, feasible) -> int:\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if feasible(mid):\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo",
+        "snippets": [
+          {
+            "lang": "python",
+            "code": "def min_feasible(lo: int, hi: int, feasible) -> int:\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if feasible(mid):\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo"
+          }
+        ]
+      },
+      {
+        "id": "template-2-24-memoised-dfs-with-lru-cache",
+        "title": "2.24 Memoised DFS with `@lru_cache`",
+        "lang": "python",
+        "code": "from functools import lru_cache\nimport sys\n\ndef count_grid_paths(m: int, n: int) -> int:\n    sys.setrecursionlimit(max(sys.getrecursionlimit(), m + n + 100))\n\n    @lru_cache(None)\n    def dfs(r: int, c: int) -> int:\n        if r == m - 1 and c == n - 1:\n            return 1\n        if r >= m or c >= n:\n            return 0\n        return dfs(r + 1, c) + dfs(r, c + 1)\n\n    return dfs(0, 0)",
+        "snippets": [
+          {
+            "lang": "python",
+            "code": "from functools import lru_cache\nimport sys\n\ndef count_grid_paths(m: int, n: int) -> int:\n    sys.setrecursionlimit(max(sys.getrecursionlimit(), m + n + 100))\n\n    @lru_cache(None)\n    def dfs(r: int, c: int) -> int:\n        if r == m - 1 and c == n - 1:\n            return 1\n        if r >= m or c >= n:\n            return 0\n        return dfs(r + 1, c) + dfs(r, c + 1)\n\n    return dfs(0, 0)"
+          }
+        ]
+      },
+      {
+        "id": "template-2-25-0-1-knapsack-1-d-backwards-loop",
+        "title": "2.25 0/1 knapsack, 1-D, backwards loop",
+        "lang": "python",
+        "code": "def knapsack_01(weights: list[int], values: list[int], capacity: int) -> int:\n    dp = [0] * (capacity + 1)\n    for w, v in zip(weights, values):\n        for cap in range(capacity, w - 1, -1):  # backwards: use each item at most once\n            if dp[cap - w] + v > dp[cap]:\n                dp[cap] = dp[cap - w] + v\n    return dp[capacity]",
+        "snippets": [
+          {
+            "lang": "python",
+            "code": "def knapsack_01(weights: list[int], values: list[int], capacity: int) -> int:\n    dp = [0] * (capacity + 1)\n    for w, v in zip(weights, values):\n        for cap in range(capacity, w - 1, -1):  # backwards: use each item at most once\n            if dp[cap - w] + v > dp[cap]:\n                dp[cap] = dp[cap - w] + v\n    return dp[capacity]"
+          }
+        ]
+      },
+      {
+        "id": "template-2-26-unbounded-knapsack-coin-change-combinations-and-permutation",
+        "title": "2.26 Unbounded knapsack / coin change (combinations and permutations variants)",
+        "lang": "python",
+        "code": "# Variant — combinations (coins outer loop):\ndef coin_change_combinations(coins: list[int], amount: int) -> int:\n    dp = [0] * (amount + 1)\n    dp[0] = 1\n    for c in coins:                     # coins outer -> combinations\n        for a in range(c, amount + 1):  # forwards: unlimited reuse\n            dp[a] += dp[a - c]\n    return dp[amount]\n\n# Variant — permutations (amount outer loop):\ndef coin_change_permutations(coins: list[int], amount: int) -> int:\n    dp = [0] * (amount + 1)\n    dp[0] = 1\n    for a in range(1, amount + 1):      # amount outer -> permutations\n        for c in coins:\n            if a >= c:\n                dp[a] += dp[a - c]\n    return dp[amount]",
+        "snippets": [
+          {
+            "label": "Variant — combinations (coins outer loop):",
+            "lang": "python",
+            "code": "def coin_change_combinations(coins: list[int], amount: int) -> int:\n    dp = [0] * (amount + 1)\n    dp[0] = 1\n    for c in coins:                     # coins outer -> combinations\n        for a in range(c, amount + 1):  # forwards: unlimited reuse\n            dp[a] += dp[a - c]\n    return dp[amount]"
+          },
+          {
+            "label": "Variant — permutations (amount outer loop):",
+            "lang": "python",
+            "code": "def coin_change_permutations(coins: list[int], amount: int) -> int:\n    dp = [0] * (amount + 1)\n    dp[0] = 1\n    for a in range(1, amount + 1):      # amount outer -> permutations\n        for c in coins:\n            if a >= c:\n                dp[a] += dp[a - c]\n    return dp[amount]"
+          }
+        ]
+      },
+      {
+        "id": "template-2-27-edit-distance",
+        "title": "2.27 Edit distance",
+        "lang": "python",
+        "code": "def edit_distance(word1: str, word2: str) -> int:\n    m, n = len(word1), len(word2)\n    dp = list(range(n + 1))\n    for i in range(1, m + 1):\n        prev_diag = dp[0]\n        dp[0] = i\n        for j in range(1, n + 1):\n            temp = dp[j]\n            if word1[i - 1] == word2[j - 1]:\n                dp[j] = prev_diag\n            else:\n                dp[j] = 1 + min(dp[j], dp[j - 1], prev_diag)\n            prev_diag = temp\n    return dp[n]",
+        "snippets": [
+          {
+            "lang": "python",
+            "code": "def edit_distance(word1: str, word2: str) -> int:\n    m, n = len(word1), len(word2)\n    dp = list(range(n + 1))\n    for i in range(1, m + 1):\n        prev_diag = dp[0]\n        dp[0] = i\n        for j in range(1, n + 1):\n            temp = dp[j]\n            if word1[i - 1] == word2[j - 1]:\n                dp[j] = prev_diag\n            else:\n                dp[j] = 1 + min(dp[j], dp[j - 1], prev_diag)\n            prev_diag = temp\n    return dp[n]"
+          }
+        ]
+      },
+      {
+        "id": "template-2-28-lis-in-o-n-log-n",
+        "title": "2.28 LIS in O(n log n)",
+        "lang": "python",
+        "code": "from bisect import bisect_left\n\ndef lis_length(nums: list[int]) -> int:\n    tails: list[int] = []\n    for x in nums:\n        idx = bisect_left(tails, x)\n        if idx == len(tails):\n            tails.append(x)\n        else:\n            tails[idx] = x\n    return len(tails)",
+        "snippets": [
+          {
+            "lang": "python",
+            "code": "from bisect import bisect_left\n\ndef lis_length(nums: list[int]) -> int:\n    tails: list[int] = []\n    for x in nums:\n        idx = bisect_left(tails, x)\n        if idx == len(tails):\n            tails.append(x)\n        else:\n            tails[idx] = x\n    return len(tails)"
+          }
+        ]
+      },
+      {
+        "id": "template-2-29-interval-dp-skeleton",
+        "title": "2.29 Interval DP skeleton",
+        "lang": "python",
+        "code": "def matrix_chain_min_cost(dims: list[int]) -> int:\n    n = len(dims) - 1\n    dp = [[0] * n for _ in range(n)]\n    for length in range(2, n + 1):\n        for i in range(n - length + 1):\n            j = i + length - 1\n            dp[i][j] = min(\n                dp[i][k] + dp[k + 1][j] + dims[i] * dims[k + 1] * dims[j + 1]\n                for k in range(i, j)\n            )\n    return dp[0][n - 1] if n > 0 else 0",
+        "snippets": [
+          {
+            "lang": "python",
+            "code": "def matrix_chain_min_cost(dims: list[int]) -> int:\n    n = len(dims) - 1\n    dp = [[0] * n for _ in range(n)]\n    for length in range(2, n + 1):\n        for i in range(n - length + 1):\n            j = i + length - 1\n            dp[i][j] = min(\n                dp[i][k] + dp[k + 1][j] + dims[i] * dims[k + 1] * dims[j + 1]\n                for k in range(i, j)\n            )\n    return dp[0][n - 1] if n > 0 else 0"
+          }
+        ]
+      },
+      {
+        "id": "template-2-30-interval-merge-and-sweep-line-min-meeting-rooms",
+        "title": "2.30 Interval merge and sweep line (min meeting rooms)",
+        "lang": "python",
+        "code": "# Variant — merge overlapping intervals:\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    intervals.sort(key=lambda x: x[0])\n    merged: list[list[int]] = []\n    for s, e in intervals:\n        if not merged or s > merged[-1][1]:\n            merged.append([s, e])\n        else:\n            merged[-1][1] = max(merged[-1][1], e)\n    return merged\n\n# Variant — sweep line (minimum meeting rooms):\ndef min_meeting_rooms(intervals: list[list[int]]) -> int:\n    events = []\n    for s, e in intervals:\n        events.append((s, 1))\n        events.append((e, -1))\n    events.sort()  # ties: -1 (end) processed before +1 (start)\n    cur = best = 0\n    for _, delta in events:\n        cur += delta\n        if cur > best:\n            best = cur\n    return best",
+        "snippets": [
+          {
+            "label": "Variant — merge overlapping intervals:",
+            "lang": "python",
+            "code": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    intervals.sort(key=lambda x: x[0])\n    merged: list[list[int]] = []\n    for s, e in intervals:\n        if not merged or s > merged[-1][1]:\n            merged.append([s, e])\n        else:\n            merged[-1][1] = max(merged[-1][1], e)\n    return merged"
+          },
+          {
+            "label": "Variant — sweep line (minimum meeting rooms):",
+            "lang": "python",
+            "code": "def min_meeting_rooms(intervals: list[list[int]]) -> int:\n    events = []\n    for s, e in intervals:\n        events.append((s, 1))\n        events.append((e, -1))\n    events.sort()  # ties: -1 (end) processed before +1 (start)\n    cur = best = 0\n    for _, delta in events:\n        cur += delta\n        if cur > best:\n            best = cur\n    return best"
+          }
+        ]
+      },
+      {
+        "id": "template-2-31-topological-sort-by-dfs-with-three-colours-cycle-detection",
+        "title": "2.31 Topological sort by DFS with three colours (cycle detection)",
+        "lang": "python",
+        "code": "def topo_sort_dfs(n: int, edges: list[tuple[int, int]]) -> list[int]:\n    adj: list[list[int]] = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n    colour = [0] * n  # 0 = unvisited, 1 = visiting (in stack), 2 = done\n    order: list[int] = []\n\n    def dfs(u: int) -> bool:\n        colour[u] = 1\n        for v in adj[u]:\n            if colour[v] == 1:\n                return False  # back-edge -> cycle\n            if colour[v] == 0 and not dfs(v):\n                return False\n        colour[u] = 2\n        order.append(u)\n        return True\n\n    for i in range(n):\n        if colour[i] == 0 and not dfs(i):\n            return []\n    order.reverse()\n    return order",
+        "snippets": [
+          {
+            "lang": "python",
+            "code": "def topo_sort_dfs(n: int, edges: list[tuple[int, int]]) -> list[int]:\n    adj: list[list[int]] = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n    colour = [0] * n  # 0 = unvisited, 1 = visiting (in stack), 2 = done\n    order: list[int] = []\n\n    def dfs(u: int) -> bool:\n        colour[u] = 1\n        for v in adj[u]:\n            if colour[v] == 1:\n                return False  # back-edge -> cycle\n            if colour[v] == 0 and not dfs(v):\n                return False\n        colour[u] = 2\n        order.append(u)\n        return True\n\n    for i in range(n):\n        if colour[i] == 0 and not dfs(i):\n            return []\n    order.reverse()\n    return order"
+          }
+        ]
+      },
+      {
+        "id": "template-2-32-kruskal-with-dsu",
+        "title": "2.32 Kruskal with DSU",
+        "lang": "python",
+        "code": "def kruskal_mst(n: int, edges: list[tuple[int, int, int]]) -> int:\n    parent = list(range(n))\n    size = [1] * n\n\n    def find(x: int) -> int:\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n\n    def union(a: int, b: int) -> bool:\n        ra, rb = find(a), find(b)\n        if ra == rb:\n            return False\n        if size[ra] < size[rb]:\n            ra, rb = rb, ra\n        parent[rb] = ra\n        size[ra] += size[rb]\n        return True\n\n    total = used = 0\n    for w, u, v in sorted(edges):\n        if union(u, v):\n            total += w\n            used += 1\n            if used == n - 1:\n                break\n    return total if used == n - 1 else -1",
+        "snippets": [
+          {
+            "lang": "python",
+            "code": "def kruskal_mst(n: int, edges: list[tuple[int, int, int]]) -> int:\n    parent = list(range(n))\n    size = [1] * n\n\n    def find(x: int) -> int:\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n\n    def union(a: int, b: int) -> bool:\n        ra, rb = find(a), find(b)\n        if ra == rb:\n            return False\n        if size[ra] < size[rb]:\n            ra, rb = rb, ra\n        parent[rb] = ra\n        size[ra] += size[rb]\n        return True\n\n    total = used = 0\n    for w, u, v in sorted(edges):\n        if union(u, v):\n            total += w\n            used += 1\n            if used == n - 1:\n                break\n    return total if used == n - 1 else -1"
+          }
+        ]
+      },
+      {
+        "id": "template-2-33-bellman-ford-with-negative-cycle-check",
+        "title": "2.33 Bellman-Ford with negative-cycle check",
+        "lang": "python",
+        "code": "def bellman_ford(n: int, edges: list[tuple[int, int, int]], src: int):\n    inf = float('inf')\n    dist = [inf] * n\n    dist[src] = 0\n    for _ in range(n - 1):\n        updated = False\n        for u, v, w in edges:\n            if dist[u] != inf and dist[u] + w < dist[v]:\n                dist[v] = dist[u] + w\n                updated = True\n        if not updated:\n            break\n    for u, v, w in edges:\n        if dist[u] != inf and dist[u] + w < dist[v]:\n            return None  # negative cycle reachable from src\n    return dist",
+        "snippets": [
+          {
+            "lang": "python",
+            "code": "def bellman_ford(n: int, edges: list[tuple[int, int, int]], src: int):\n    inf = float('inf')\n    dist = [inf] * n\n    dist[src] = 0\n    for _ in range(n - 1):\n        updated = False\n        for u, v, w in edges:\n            if dist[u] != inf and dist[u] + w < dist[v]:\n                dist[v] = dist[u] + w\n                updated = True\n        if not updated:\n            break\n    for u, v, w in edges:\n        if dist[u] != inf and dist[u] + w < dist[v]:\n            return None  # negative cycle reachable from src\n    return dist"
+          }
+        ]
+      },
+      {
+        "id": "template-2-34-0-1-bfs-with-a-deque",
+        "title": "2.34 0-1 BFS with a deque",
+        "lang": "python",
+        "code": "from collections import deque\n\ndef zero_one_bfs(n: int, adj: list[list[tuple[int, int]]], src: int) -> list[int]:\n    inf = 10**18\n    dist = [inf] * n\n    dist[src] = 0\n    dq = deque([src])\n    while dq:\n        u = dq.popleft()\n        for v, w in adj[u]:  # w in {0, 1}\n            nd = dist[u] + w\n            if nd < dist[v]:\n                dist[v] = nd\n                if w == 0:\n                    dq.appendleft(v)\n                else:\n                    dq.append(v)\n    return dist",
+        "snippets": [
+          {
+            "lang": "python",
+            "code": "from collections import deque\n\ndef zero_one_bfs(n: int, adj: list[list[tuple[int, int]]], src: int) -> list[int]:\n    inf = 10**18\n    dist = [inf] * n\n    dist[src] = 0\n    dq = deque([src])\n    while dq:\n        u = dq.popleft()\n        for v, w in adj[u]:  # w in {0, 1}\n            nd = dist[u] + w\n            if nd < dist[v]:\n                dist[v] = nd\n                if w == 0:\n                    dq.appendleft(v)\n                else:\n                    dq.append(v)\n    return dist"
+          }
+        ]
+      },
+      {
+        "id": "template-2-35-bit-tricks-block",
+        "title": "2.35 Bit tricks block",
+        "lang": "python",
+        "code": "def lowest_set_bit(x: int) -> int:\n    return x & -x\n\ndef clear_lowest_set_bit(x: int) -> int:\n    return x & (x - 1)\n\ndef is_power_of_two(x: int) -> bool:\n    return x > 0 and (x & (x - 1)) == 0\n\ndef popcount(x: int) -> int:\n    cnt = 0\n    while x:\n        x &= x - 1\n        cnt += 1\n    return cnt\n\ndef add_32bit(a: int, b: int) -> int:\n    mask, max_int = 0xFFFFFFFF, 0x7FFFFFFF\n    while b != 0:\n        a, b = (a ^ b) & mask, ((a & b) << 1) & mask\n    return a if a <= max_int else ~(a ^ mask)",
+        "snippets": [
+          {
+            "lang": "python",
+            "code": "def lowest_set_bit(x: int) -> int:\n    return x & -x\n\ndef clear_lowest_set_bit(x: int) -> int:\n    return x & (x - 1)\n\ndef is_power_of_two(x: int) -> bool:\n    return x > 0 and (x & (x - 1)) == 0\n\ndef popcount(x: int) -> int:\n    cnt = 0\n    while x:\n        x &= x - 1\n        cnt += 1\n    return cnt\n\ndef add_32bit(a: int, b: int) -> int:\n    mask, max_int = 0xFFFFFFFF, 0x7FFFFFFF\n    while b != 0:\n        a, b = (a ^ b) & mask, ((a & b) << 1) & mask\n    return a if a <= max_int else ~(a ^ mask)"
+          }
+        ]
+      },
+      {
+        "id": "template-2-36-sieve-gcd-and-fast-power-mod",
+        "title": "2.36 Sieve, GCD and fast power mod",
+        "lang": "python",
+        "code": "def gcd(a: int, b: int) -> int:\n    while b:\n        a, b = b, a % b\n    return a\n\ndef sieve(n: int) -> list[int]:\n    if n < 2:\n        return []\n    is_prime = bytearray(b'\\x01') * (n + 1)\n    is_prime[0] = is_prime[1] = 0\n    p = 2\n    while p * p <= n:\n        if is_prime[p]:\n            is_prime[p * p : n + 1 : p] = bytearray(len(range(p * p, n + 1, p)))\n        p += 1\n    return [i for i in range(2, n + 1) if is_prime[i]]\n\ndef mod_pow(base: int, exp: int, mod: int) -> int:\n    res = 1\n    base %= mod\n    while exp > 0:\n        if exp & 1:\n            res = (res * base) % mod\n        base = (base * base) % mod\n        exp >>= 1\n    return res\n\ndef mod_inv(a: int, p: int) -> int:\n    return mod_pow(a, p - 2, p)  # p prime",
+        "snippets": [
+          {
+            "lang": "python",
+            "code": "def gcd(a: int, b: int) -> int:\n    while b:\n        a, b = b, a % b\n    return a\n\ndef sieve(n: int) -> list[int]:\n    if n < 2:\n        return []\n    is_prime = bytearray(b'\\x01') * (n + 1)\n    is_prime[0] = is_prime[1] = 0\n    p = 2\n    while p * p <= n:\n        if is_prime[p]:\n            is_prime[p * p : n + 1 : p] = bytearray(len(range(p * p, n + 1, p)))\n        p += 1\n    return [i for i in range(2, n + 1) if is_prime[i]]\n\ndef mod_pow(base: int, exp: int, mod: int) -> int:\n    res = 1\n    base %= mod\n    while exp > 0:\n        if exp & 1:\n            res = (res * base) % mod\n        base = (base * base) % mod\n        exp >>= 1\n    return res\n\ndef mod_inv(a: int, p: int) -> int:\n    return mod_pow(a, p - 2, p)  # p prime"
+          }
+        ]
+      },
+      {
+        "id": "template-2-37-reservoir-sampling-and-fisher-yates",
+        "title": "2.37 Reservoir sampling and Fisher–Yates",
+        "lang": "python",
+        "code": "import random\n\ndef reservoir_sample(stream, rng=random):\n    chosen = None\n    for i, item in enumerate(stream, 1):\n        if rng.randrange(i) == 0:  # keep with probability 1/i\n            chosen = item\n    return chosen\n\ndef fisher_yates_shuffle(nums: list[int], rng=random) -> list[int]:\n    a = nums[:]\n    for i in range(len(a) - 1, 0, -1):\n        j = rng.randrange(i + 1)\n        a[i], a[j] = a[j], a[i]\n    return a",
+        "snippets": [
+          {
+            "lang": "python",
+            "code": "import random\n\ndef reservoir_sample(stream, rng=random):\n    chosen = None\n    for i, item in enumerate(stream, 1):\n        if rng.randrange(i) == 0:  # keep with probability 1/i\n            chosen = item\n    return chosen\n\ndef fisher_yates_shuffle(nums: list[int], rng=random) -> list[int]:\n    a = nums[:]\n    for i in range(len(a) - 1, 0, -1):\n        j = rng.randrange(i + 1)\n        a[i], a[j] = a[j], a[i]\n    return a"
+          }
+        ]
+      },
+      {
+        "id": "template-2-38-fast-stdin-reader-for-online-tests-multiple-test-cases",
+        "title": "2.38 Fast stdin reader for online tests (multiple test cases)",
+        "lang": "python",
+        "code": "import sys\n\ndef solve_stream(raw_bytes: bytes) -> str:\n    data = raw_bytes.split()\n    if not data:\n        return ''\n    it = iter(data)\n    t = int(next(it))\n    out = []\n    for _ in range(t):\n        n = int(next(it))\n        total = 0\n        for _ in range(n):\n            total += int(next(it))\n        out.append(str(total))\n    return '\\n'.join(out) + '\\n'\n\n# Entry point on OA platforms:\n# sys.stdout.write(solve_stream(sys.stdin.buffer.read()))",
+        "snippets": [
+          {
+            "lang": "python",
+            "code": "import sys\n\ndef solve_stream(raw_bytes: bytes) -> str:\n    data = raw_bytes.split()\n    if not data:\n        return ''\n    it = iter(data)\n    t = int(next(it))\n    out = []\n    for _ in range(t):\n        n = int(next(it))\n        total = 0\n        for _ in range(n):\n            total += int(next(it))\n        out.append(str(total))\n    return '\\n'.join(out) + '\\n'\n\n# Entry point on OA platforms:\n# sys.stdout.write(solve_stream(sys.stdin.buffer.read()))"
+          }
+        ]
+      },
+      {
+        "id": "template-2-39-fenwick-tree-optional-oa-extra",
+        "title": "2.39 Fenwick tree (optional, OA extra)",
+        "lang": "python",
+        "code": "class FenwickTree:\n    def __init__(self, n: int):\n        self.n = n\n        self.bit = [0] * (n + 1)  # 1-indexed\n\n    def add(self, idx: int, delta: int) -> None:\n        i = idx + 1\n        while i <= self.n:\n            self.bit[i] += delta\n            i += i & -i\n\n    def prefix_sum(self, idx: int) -> int:\n        s, i = 0, idx + 1\n        while i > 0:\n            s += self.bit[i]\n            i -= i & -i\n        return s\n\n    def range_sum(self, left: int, right: int) -> int:\n        return self.prefix_sum(right) - (self.prefix_sum(left - 1) if left > 0 else 0)",
+        "snippets": [
+          {
+            "lang": "python",
+            "code": "class FenwickTree:\n    def __init__(self, n: int):\n        self.n = n\n        self.bit = [0] * (n + 1)  # 1-indexed\n\n    def add(self, idx: int, delta: int) -> None:\n        i = idx + 1\n        while i <= self.n:\n            self.bit[i] += delta\n            i += i & -i\n\n    def prefix_sum(self, idx: int) -> int:\n        s, i = 0, idx + 1\n        while i > 0:\n            s += self.bit[i]\n            i -= i & -i\n        return s\n\n    def range_sum(self, left: int, right: int) -> int:\n        return self.prefix_sum(right) - (self.prefix_sum(left - 1) if left > 0 else 0)"
+          }
+        ]
+      },
+      {
+        "id": "template-2-40-tarjan-bridges-and-articulation-points-optional-oa-extra",
+        "title": "2.40 Tarjan bridges and articulation points (optional, OA extra)",
+        "lang": "python",
+        "code": "def find_bridges_and_articulation(n: int, edges: list[tuple[int, int]]):\n    adj: list[list[int]] = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    disc = [-1] * n\n    low = [0] * n\n    timer = [0]\n    bridges: list[tuple[int, int]] = []\n    art_points: set[int] = set()\n\n    def dfs(u: int, parent: int) -> None:\n        disc[u] = low[u] = timer[0]\n        timer[0] += 1\n        children = 0\n        for v in adj[u]:\n            if v == parent:\n                continue\n            if disc[v] == -1:\n                children += 1\n                dfs(v, u)\n                low[u] = min(low[u], low[v])\n                if low[v] > disc[u]:\n                    bridges.append((min(u, v), max(u, v)))\n                if parent != -1 and low[v] >= disc[u]:\n                    art_points.add(u)\n            else:\n                low[u] = min(low[u], disc[v])\n        if parent == -1 and children > 1:\n            art_points.add(u)\n\n    for i in range(n):\n        if disc[i] == -1:\n            dfs(i, -1)\n    return sorted(bridges), sorted(art_points)",
+        "snippets": [
+          {
+            "lang": "python",
+            "code": "def find_bridges_and_articulation(n: int, edges: list[tuple[int, int]]):\n    adj: list[list[int]] = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    disc = [-1] * n\n    low = [0] * n\n    timer = [0]\n    bridges: list[tuple[int, int]] = []\n    art_points: set[int] = set()\n\n    def dfs(u: int, parent: int) -> None:\n        disc[u] = low[u] = timer[0]\n        timer[0] += 1\n        children = 0\n        for v in adj[u]:\n            if v == parent:\n                continue\n            if disc[v] == -1:\n                children += 1\n                dfs(v, u)\n                low[u] = min(low[u], low[v])\n                if low[v] > disc[u]:\n                    bridges.append((min(u, v), max(u, v)))\n                if parent != -1 and low[v] >= disc[u]:\n                    art_points.add(u)\n            else:\n                low[u] = min(low[u], disc[v])\n        if parent == -1 and children > 1:\n            art_points.add(u)\n\n    for i in range(n):\n        if disc[i] == -1:\n            dfs(i, -1)\n    return sorted(bridges), sorted(art_points)"
+          }
         ],
         "notes": "---"
       }
@@ -21233,6 +21581,36 @@
           "≥ 10⁷",
           "O(n) with a small constant",
           "streaming, array-only"
+        ],
+        [
+          "Case",
+          "Condition",
+          "Solution",
+          "Classic example"
+        ],
+        [
+          "---",
+          "---",
+          "---",
+          "---"
+        ],
+        [
+          "**Case 1 (leaf-heavy)**",
+          "$f(n) = O(n^{c_{\\text{crit}} - \\epsilon})$",
+          "$T(n) = \\Theta(n^{\\log_b a})$",
+          "Strassen matrix multiply: $T(n) = 7T(n/2) + O(n^2) \\Rightarrow \\Theta(n^{\\log_2 7})$"
+        ],
+        [
+          "**Case 2 (balanced)**",
+          "$f(n) = \\Theta(n^{c_{\\text{crit}}} \\log^k n)$",
+          "$T(n) = \\Theta(n^{\\log_b a} \\log^{k+1} n)$",
+          "Binary search $T(n) = T(n/2) + O(1) \\Rightarrow \\Theta(\\log n)$; Merge sort $T(n) = 2T(n/2) + O(n) \\Rightarrow \\Theta(n \\log n)$"
+        ],
+        [
+          "**Case 3 (root-heavy)**",
+          "$f(n) = \\Omega(n^{c_{\\text{crit}} + \\epsilon})$ and regularity $a\\,f(n/b) \\le c\\,f(n)$",
+          "$T(n) = \\Theta(f(n))$",
+          "Quickselect average $T(n) = T(n/2) + O(n) \\Rightarrow \\Theta(n)$"
         ]
       ]
     },
@@ -21327,6 +21705,21 @@
           "`dict` insertion order",
           "guaranteed since 3.7",
           "safe to rely on"
+        ],
+        [
+          "`input()` in loops on OAs",
+          "TLE on $N \\ge 10^5$ lines due to flush/overhead",
+          "use `sys.stdin.readline` or `sys.stdin.buffer.read().split()`"
+        ],
+        [
+          "`[[0]*n]*m` 2D grid aliasing",
+          "mutating `grid[0][0]` mutates every row",
+          "always use `[[0] * n for _ in range(m)]`"
+        ],
+        [
+          "recursion limit on OA judges",
+          "`RecursionError` on trees/graphs of depth $10^5$",
+          "`sys.setrecursionlimit(300_000)` or write iterative DFS/BFS"
         ],
         [
           "Python",
