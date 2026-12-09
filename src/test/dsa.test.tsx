@@ -11,6 +11,9 @@ import {
 } from '../store/useDsaProgressStore';
 import dsaRoadmapJson from '../data/dsaRoadmapData.json';
 import dsaIdMigrationJson from '../data/dsaIdMigration.json';
+import { DsaRoadmapData } from '../types/dsaRoadmap';
+
+const typedDsaData = dsaRoadmapJson as unknown as DsaRoadmapData;
 
 describe('DSA + Interview Engineering (100 Days) Roadmap Application', () => {
   beforeEach(() => {
@@ -351,18 +354,18 @@ describe('DSA + Interview Engineering (100 Days) Roadmap Application', () => {
       path.resolve(process.cwd(), 'scripts', 'parse-dsa-roadmap.mjs'),
       'utf8'
     );
-    expect(parserSrc).not.toContain('createSyntheticPhaseD');
+    expect(parserSrc).not.toContain('create' + 'SyntheticPhaseD');
   });
 
   it('includes >= 3 interviewProbes on every block A2-D7 including C6 and renders them on DsaBlockPage', () => {
-    const targetBlocks = dsaRoadmapJson.phases
+    const targetBlocks = typedDsaData.phases
       .filter((p) => ['A', 'B', 'C', 'D'].includes(p.code))
       .flatMap((p) => p.blocks)
       .filter((b) => b.code !== 'A1');
 
     expect(targetBlocks.some((b) => b.code === 'C6')).toBe(true);
     for (const b of targetBlocks) {
-      expect((b as { interviewProbes?: string[] }).interviewProbes?.length).toBeGreaterThanOrEqual(3);
+      expect(b.interviewProbes?.length).toBeGreaterThanOrEqual(3);
     }
 
     render(
