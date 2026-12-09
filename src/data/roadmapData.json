@@ -6,7 +6,7 @@
     "totalLevels": 20,
     "totalSections": 188,
     "totalModules": 418,
-    "totalCheckables": 4174,
+    "totalCheckables": 4177,
     "totalProjects": 26,
     "totalQuestions": 539
   },
@@ -2991,7 +2991,7 @@
           "mainProject": "A **leak-proof, versioned feature pipeline** with a data-quality report",
           "totalSections": 10,
           "totalModules": 22,
-          "checkableCount": 229,
+          "checkableCount": 232,
           "checkableIds": [
             "level-4-sec-4-1-4-1-1-a-disciplined-eda-workflow-item-1",
             "level-4-sec-4-1-4-1-1-a-disciplined-eda-workflow-item-2",
@@ -3182,7 +3182,10 @@
             "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-9",
             "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-10",
             "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-11",
-            "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-gate-12",
+            "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-12",
+            "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-13",
+            "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-14",
+            "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-gate-15",
             "level-4-cap-a-functional-requirements-item-1",
             "level-4-cap-a-functional-requirements-item-2",
             "level-4-cap-a-functional-requirements-item-3",
@@ -4717,7 +4720,10 @@
         "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-9",
         "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-10",
         "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-11",
-        "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-gate-12",
+        "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-12",
+        "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-13",
+        "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-14",
+        "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-gate-15",
         "level-4-cap-a-functional-requirements-item-1",
         "level-4-cap-a-functional-requirements-item-2",
         "level-4-cap-a-functional-requirements-item-3",
@@ -29208,6 +29214,14 @@
                     {
                       "id": "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-8",
                       "text": "Documentation: datasheets for datasets and data cards."
+                    },
+                    {
+                      "id": "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-9",
+                      "text": "Differential privacy: the ε budget, the Laplace and Gaussian mechanisms, and DP-SGD at a conceptual level."
+                    },
+                    {
+                      "id": "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-10",
+                      "text": "Federated learning: FedAvg, non-IID clients, and what it does and does not protect."
                     }
                   ]
                 },
@@ -29226,16 +29240,20 @@
                   "groupType": "practice",
                   "items": [
                     {
-                      "id": "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-9",
+                      "id": "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-11",
                       "text": "Identify the quasi-identifiers in a dataset and demonstrate a re-identification risk."
                     },
                     {
-                      "id": "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-10",
+                      "id": "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-12",
                       "text": "Write a data card: source, collection, consent, known gaps, and intended use."
                     },
                     {
-                      "id": "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-11",
+                      "id": "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-13",
                       "text": "Propose a deletion workflow that reaches the model and its cached features."
+                    },
+                    {
+                      "id": "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-14",
+                      "text": "Release a differentially private count with the Laplace mechanism at three ε values; plot the error."
                     }
                   ]
                 },
@@ -29243,7 +29261,7 @@
                   "type": "callout",
                   "variant": "gate",
                   "text": "**Module completion gate (4.10).** You can state, in writing, what data you may use, for what purpose, and what you must delete on request.",
-                  "checkId": "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-gate-12"
+                  "checkId": "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-gate-15"
                 }
               ],
               "checkableIds": [
@@ -29258,7 +29276,10 @@
                 "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-9",
                 "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-10",
                 "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-11",
-                "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-gate-12"
+                "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-12",
+                "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-13",
+                "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-14",
+                "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-gate-15"
               ]
             }
           ],
@@ -29274,7 +29295,10 @@
             "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-9",
             "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-10",
             "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-11",
-            "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-gate-12"
+            "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-12",
+            "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-13",
+            "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-14",
+            "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-gate-15"
           ]
         }
       ],
@@ -30129,7 +30153,10 @@
         "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-9",
         "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-10",
         "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-11",
-        "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-gate-12",
+        "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-12",
+        "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-13",
+        "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-item-14",
+        "level-4-sec-4-10-4-10-privacy-ethics-and-data-governance-checklist-gate-15",
         "level-4-cap-a-functional-requirements-item-1",
         "level-4-cap-a-functional-requirements-item-2",
         "level-4-cap-a-functional-requirements-item-3",

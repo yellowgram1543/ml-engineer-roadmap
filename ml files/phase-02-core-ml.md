@@ -530,6 +530,8 @@ $$
 - Sampling bias and who is missing from the data.
 - Proxy variables that encode protected attributes.
 - Documentation: datasheets for datasets and data cards.
+- Differential privacy: the ε budget, the Laplace and Gaussian mechanisms, and DP-SGD at a conceptual level.
+- Federated learning: FedAvg, non-IID clients, and what it does and does not protect.
 
 $$
 k\text{-anonymity: every record indistinguishable from at least }k-1\text{ others on quasi-identifiers}
@@ -540,6 +542,7 @@ $$
 - Identify the quasi-identifiers in a dataset and demonstrate a re-identification risk.
 - Write a data card: source, collection, consent, known gaps, and intended use.
 - Propose a deletion workflow that reaches the model and its cached features.
+- Release a differentially private count with the Laplace mechanism at three ε values; plot the error.
 
 > **Module completion gate (4.10).** You can state, in writing, what data you may use, for what purpose, and what you must delete on request.
 
