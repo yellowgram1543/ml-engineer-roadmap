@@ -1137,12 +1137,15 @@ $$
 - Understand partitioning (by date or category) and file-size trade-offs.
 - Stream data in chunks and aggregate incrementally.
 - Decide honestly when Spark is required and when it is overkill.
+- PySpark basics: DataFrames, lazy evaluation, partitions, shuffles, and why wide transformations are expensive.
+- When to move from DuckDB/Polars to Spark: data size, cluster availability, and team stack.
 
 ### Practice tasks
 
 - Load a 2 GB Parquet dataset on a laptop with Polars, compute grouped aggregates, and measure peak memory.
 - Answer the same question in DuckDB SQL and compare runtime.
 - Repartition a dataset by date and show the improvement in query time for a single-date filter.
+- Run the same aggregation in pandas, Polars, DuckDB and local-mode PySpark on a 5 GB dataset; report time and memory.
 
 > **Module completion gate (1.3).** You can complete a real aggregation on a multi-GB dataset on a laptop, and explain the memory profile of your approach.
 
