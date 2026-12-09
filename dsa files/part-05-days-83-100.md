@@ -12,10 +12,10 @@
 |---|---|
 | **Phase** | E — Interview simulation |
 | **Days** | 83–100 |
-| **Blocks** | E1 timed sets · E2 mocks and low-level design · E3 specialist rounds · E4 final loop |
-| **New problems** | ~20 (all in mock conditions) |
-| **Deliverable** | A scored 4-round simulated loop, a story bank, and a written weakness report |
-| **Outcome** | Perform at or near T3 under observation, in an unfamiliar room, with someone watching you think. |
+| **Blocks** | E1 timed sets & OA simulation · E2 mocks, LLD, HLD primer & behavioural · E3 specialist rounds · E4 final loop |
+| **New problems** | 34 (timed sets, LLD/HLD & mock conditions) |
+| **Deliverable** | A scored 4-round simulated loop, 2 full OA simulations, 2 HLD designs, a story bank, and a written weakness report |
+| **Outcome** | Perform at or near T3 under observation, clear proctored OAs cleanly, present fresher HLD/LLD designs, and pass a 4-round mock loop cold. |
 
 **Prerequisites.** Phase D gate passed and checkpoint 4 cleared. If your ledger still has more than ten `open` rows, spend three days closing them first — mocks built on an open ledger just produce more open rows.
 
@@ -73,12 +73,15 @@ Use this sequence every single time, out loud, until it is automatic. It is wort
 - [ ] Record four sets with screen + voice. Watch them at 1.5×. You are looking for: filler silence longer than 10 seconds, unstated assumptions, and any moment you typed without saying why.
 - [ ] For each set, write the one sentence you *should* have said at minute 6.
 - [ ] Time-box strictly. If a set overruns, that is data, not failure.
+- [ ] OA Simulation #7 (Part 08 §1 format): 90 minutes, 3 problems, closed-book under strict per-problem clock; log results in your OA score log.
+- [ ] OA Simulation #8 (Part 08 §1 format): 90 minutes, 3 problems, submit brute force early if stuck at 15 min, then optimise and upsolve all missed cases.
+- [ ] Aptitude mixed mock (Part 08 §2, campus candidates): 60 questions in 60 minutes, target ≥ 75%.
 
 > **Gate E1.** Four sets completed, all recorded. You complete the nine-step script without a checklist. You can state the complexity of your solution before running it and be right.
 
 ---
 
-## Block E2 — Mocks, low-level design, and behavioural · Days 87–90
+## Block E2 — Mocks, low-level design, HLD primer, and behavioural · Days 87–90
 
 **Objective.** Get observed. Self-practice hides the habits that only appear when someone is watching.
 
@@ -96,6 +99,8 @@ Use this sequence every single time, out loud, until it is automatic. It is wort
 | Hard | Mock Round 2 — Coding with Follow-up Twist | Medium problem + invariant-breaking twist | 45 min |
 | Hard | Mock Round 3 — Solo Camera-On Hard | Hard problem under camera with continuous narration | 45 min |
 | Hard | Mock Round 4 — Senior Engineer Deep-Dive | System architecture + project STAR deep-dive | 60 min |
+| Medium | HLD 1 — URL Shortener (Part 08 §5) | Requirements → estimates → API → data → diagram → trade-offs | 45 min |
+| Medium | HLD 2 — Distributed Rate Limiter (Part 08 §5) | Token bucket, Redis counter, consistency trade-off | 45 min |
 
 ### Mock schedule
 
@@ -334,18 +339,22 @@ class Board:
         return False
 ```
 
-### Behavioural — six stories, eight lines each
+For every design above, state which operations need a lock and why (one sentence each).
 
-Prepare exactly six stories in STAR form. They cover ~90% of behavioural questions.
+### Behavioural — eight stories, eight lines each
+
+Prepare eight stories in **STAR** form (**Situation** → **Task** → **Action** → **Result**): 2 lines context, 1 line goal, 4–5 lines of *your* specific decisions, 1 line with a concrete metric. They cover ~95% of behavioural questions.
 
 | Story | Question it answers |
 |---|---|
 | The hard technical problem | "Tell me about the most challenging thing you built" |
 | The failure | "Tell me about a time you were wrong" |
-| The disagreement | "Tell me about a conflict with a teammate" |
+| The disagreement | "Tell me about a technical disagreement with a teammate" |
 | The ambiguity | "Tell me about a project with unclear requirements" |
 | The ownership | "Tell me about something you did beyond your scope" |
 | The impact | "What are you most proud of?" |
+| The conflict resolution | "Tell me about a conflict with a peer or stakeholder and how you resolved it" |
+| Learning fast under pressure | "Tell me about a time you had to learn an unfamiliar technology or codebase quickly to ship" |
 
 **Each story:** Situation (2 lines) · Task (1) · Action (4–5, first person, specific) · Result (1 line with a number). 90 seconds when spoken. If you cannot fit it in 90 seconds, it is not rehearsed.
 
@@ -377,11 +386,13 @@ Prepare exactly six stories in STAR form. They cover ~90% of behavioural questio
 | 94 | **ML system design** — one end-to-end design in 45 minutes | Part 06, §6 |
 | 95 | **Statistics and experimentation** — power, CUPED, metric choice, an A/B-testing case | Part 06, §5 |
 
+**SDE track:** Day 91 CS fundamentals rapid-fire (Part 06 §7), Day 92 SQL, Day 93 HLD (Part 08 §5), Day 94 LLD mock, Day 95 OA simulation.
+
 > **Gate E3.** Each of the five rounds practised once, scored against Part 06's own rubric. Any round scoring below 3 gets a repeat on Day 97 in place of a coding mock.
 
 ---
 
-## Block E4 — The final loop · Days 96–100
+## Block E4 — The final loop · Days 96–99
 
 **Objective.** Simulate the real thing once, fully, then close the gaps it exposes.
 

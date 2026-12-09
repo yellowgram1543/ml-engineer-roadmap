@@ -338,7 +338,7 @@ function parseReadme(allCheckableIds) {
           }
         }
       }
-    } else if (h.includes('14-week schedule')) {
+    } else if (h.includes('week-by-week schedule')) {
       const tbl = parseTable(sec.lines);
       if (tbl) {
         for (const row of tbl.rows) {

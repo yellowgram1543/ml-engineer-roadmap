@@ -5,8 +5,8 @@
     "targets": "SDE (Generalist) · ML Engineer · Applied Scientist",
     "totalPhases": 5,
     "totalBlocks": 32,
-    "totalCheckables": 769,
-    "totalProblems": 363,
+    "totalCheckables": 771,
+    "totalProblems": 365,
     "totalDrills": 169,
     "totalPatterns": 37
   },
@@ -50,7 +50,7 @@
     },
     {
       "number": 4,
-      "title": "Re-solve every failed problem at D+2 and D+7.",
+      "title": "Re-solve every failed problem at D+2, D+7 and D+21.",
       "rule": "Failure without repetition is entertainment."
     },
     {
@@ -61,7 +61,7 @@
     {
       "number": 6,
       "title": "20% of total time is revision.",
-      "rule": "Days 14, 24, 35, 45, 62, 82, 100 are review, not new material."
+      "rule": "Days 24, 45, 62, 82 and 100 are phase-review and checkpoint days, and the seventh day of every week is review only (ledger replay, recall, plus an OA or contest from Week 8)."
     },
     {
       "number": 7,
@@ -76,7 +76,7 @@
     {
       "number": 9,
       "title": "One language.",
-      "rule": "Python for all 250 problems. Syntax switching mid-plan costs more than it saves."
+      "rule": "Python for all 355 problems. Syntax switching mid-plan costs more than it saves."
     },
     {
       "number": 10,
@@ -114,114 +114,135 @@
   "schedule": [
     {
       "week": 1,
-      "days": "1–7",
+      "days": "1–6",
       "phase": "A",
-      "blocks": "A1 Python floor · A2 arrays and strings",
-      "checkpoint": "—"
+      "blocks": "A1 · A2 · A3 (starts)",
+      "checkpoint": "Review day"
     },
     {
       "week": 2,
-      "days": "8–14",
+      "days": "7–12",
       "phase": "A",
-      "blocks": "A3 hashing · A4 sliding window",
-      "checkpoint": "**D14 review**"
+      "blocks": "A3 · A4 · A5 (starts)",
+      "checkpoint": "Review day"
     },
     {
       "week": 3,
-      "days": "15–21",
+      "days": "13–18",
       "phase": "A",
-      "blocks": "A5 prefix sums · A6 binary search",
-      "checkpoint": "—"
+      "blocks": "A5 · A6",
+      "checkpoint": "Review day"
     },
     {
       "week": 4,
-      "days": "22–28",
-      "phase": "A→B",
-      "blocks": "A7 sorting · A8 strings · B1 linked lists",
-      "checkpoint": "**D25 checkpoint 1**"
+      "days": "19–24",
+      "phase": "A",
+      "blocks": "A7 · A8 · Phase A review",
+      "checkpoint": "**D24 Checkpoint 1**"
     },
     {
       "week": 5,
-      "days": "29–35",
+      "days": "25–30",
       "phase": "B",
-      "blocks": "B2 stacks · B3 queues",
-      "checkpoint": "**D35 review**"
+      "blocks": "B1 · B2",
+      "checkpoint": "Review day"
     },
     {
       "week": 6,
-      "days": "36–42",
+      "days": "31–36",
       "phase": "B",
-      "blocks": "B4 heaps · B5 trees",
-      "checkpoint": "—"
+      "blocks": "B3 · B4",
+      "checkpoint": "Review day"
     },
     {
       "week": 7,
-      "days": "43–49",
-      "phase": "B→C",
-      "blocks": "B6 BST · B7 backtracking I",
-      "checkpoint": "**D45 checkpoint 2**"
+      "days": "37–42",
+      "phase": "B",
+      "blocks": "B5 · B6",
+      "checkpoint": "Review day"
     },
     {
       "week": 8,
-      "days": "50–56",
-      "phase": "C",
-      "blocks": "C1 tries · C2 graphs",
-      "checkpoint": "—"
+      "days": "43–48",
+      "phase": "B→C",
+      "blocks": "B7 · Phase B review · C1",
+      "checkpoint": "**D45 Checkpoint 2** · OA #1"
     },
     {
       "week": 9,
-      "days": "57–63",
+      "days": "49–54",
       "phase": "C",
-      "blocks": "C3 union-find · C4 shortest paths",
-      "checkpoint": "**D62 checkpoint 3**"
+      "blocks": "C2 · C3",
+      "checkpoint": "Contest"
     },
     {
       "week": 10,
-      "days": "64–70",
-      "phase": "C→D",
-      "blocks": "C5 greedy and bits · D1 DP foundations",
-      "checkpoint": "—"
+      "days": "55–60",
+      "phase": "C",
+      "blocks": "C4 · C5 · C6 (starts)",
+      "checkpoint": "OA #2"
     },
     {
       "week": 11,
-      "days": "71–77",
-      "phase": "D",
-      "blocks": "D2 knapsack · D3 2D DP",
-      "checkpoint": "—"
+      "days": "61–66",
+      "phase": "C→D",
+      "blocks": "C6 · Phase C review · D1 · D2 (starts)",
+      "checkpoint": "**D62 Checkpoint 3** · Contest"
     },
     {
       "week": 12,
-      "days": "78–84",
+      "days": "67–72",
       "phase": "D",
-      "blocks": "D4 advanced DP · D5 math · D6 design",
-      "checkpoint": "**D82 checkpoint 4**"
+      "blocks": "D2 · D3 · D4 (starts)",
+      "checkpoint": "OA #3"
     },
     {
       "week": 13,
-      "days": "85–91",
-      "phase": "D→E",
-      "blocks": "D7 hard immersion · E1 timed sets",
-      "checkpoint": "—"
+      "days": "73–78",
+      "phase": "D",
+      "blocks": "D4 · D5 · D6 (starts)",
+      "checkpoint": "Contest"
     },
     {
       "week": 14,
-      "days": "92–98",
-      "phase": "E",
-      "blocks": "E2 mocks · E3 specialist rounds · E4 final loop",
-      "checkpoint": "—"
+      "days": "79–84",
+      "phase": "D→E",
+      "blocks": "D6 · D7 · Phase D review · E1 (starts)",
+      "checkpoint": "**D82 Checkpoint 4** · OA #4"
     },
     {
       "week": 15,
-      "days": "99–100 (+ buffer)",
+      "days": "85–90",
       "phase": "E",
-      "blocks": "Ledger replay, full mock loops, stories",
-      "checkpoint": "**D100 graduation**"
+      "blocks": "E1 · E2",
+      "checkpoint": "Contest"
+    },
+    {
+      "week": 16,
+      "days": "91–96",
+      "phase": "E",
+      "blocks": "E3 · E4 (starts)",
+      "checkpoint": "OA #5"
+    },
+    {
+      "week": 17,
+      "days": "97–100",
+      "phase": "E",
+      "blocks": "E4 · Graduation",
+      "checkpoint": "**D100 Checkpoint 5**"
+    },
+    {
+      "week": 18,
+      "days": "—",
+      "phase": "—",
+      "blocks": "Buffer: ledger replay, extra mocks, OA #6",
+      "checkpoint": "—"
     }
   ],
   "checkpoints": [
     {
       "checkpoint": "1",
-      "day": 25,
+      "day": 24,
       "format": "90 min, 3 problems",
       "content": "1 easy + 2 medium across arrays, hashing, windows, binary search. Plus a 10-minute written complexity quiz."
     },
@@ -235,12 +256,12 @@
       "checkpoint": "3",
       "day": 62,
       "format": "120 min, 3 problems",
-      "content": "Graph BFS/DFS/DSU/topological + 1 greedy. Plus \"write Dijkstra and DSU from memory\"."
+      "content": "Graph BFS/DFS/DSU/topological + 1 greedy + 1 bit/number-theory question."
     },
     {
       "checkpoint": "4",
       "day": 82,
-      "format": "150 min, 3 problems",
+      "format": "180 min, 4 problems",
       "content": "1 medium + 2 DP (one 1D, one 2D) + 1 design problem."
     },
     {
@@ -15898,10 +15919,10 @@
       "dashboard": {
         "Phase": "E — Interview simulation",
         "Days": "83–100",
-        "Blocks": "E1 timed sets · E2 mocks and low-level design · E3 specialist rounds · E4 final loop",
-        "New problems": "~20 (all in mock conditions)",
-        "Deliverable": "A scored 4-round simulated loop, a story bank, and a written weakness report",
-        "Outcome": "Perform at or near T3 under observation, in an unfamiliar room, with someone watching you think."
+        "Blocks": "E1 timed sets & OA simulation · E2 mocks, LLD, HLD primer & behavioural · E3 specialist rounds · E4 final loop",
+        "New problems": "34 (timed sets, LLD/HLD & mock conditions)",
+        "Deliverable": "A scored 4-round simulated loop, 2 full OA simulations, 2 HLD designs, a story bank, and a written weakness report",
+        "Outcome": "Perform at or near T3 under observation, clear proctored OAs cleanly, present fresher HLD/LLD designs, and pass a 4-round mock loop cold."
       },
       "blocks": [
         {
@@ -16221,6 +16242,21 @@
                   "id": "block-e1-chk-3",
                   "text": "Time-box strictly. If a set overruns, that is data, not failure.",
                   "kind": "checklist"
+                },
+                {
+                  "id": "block-e1-chk-4",
+                  "text": "OA Simulation #7 (Part 08 §1 format): 90 minutes, 3 problems, closed-book under strict per-problem clock; log results in your OA score log.",
+                  "kind": "checklist"
+                },
+                {
+                  "id": "block-e1-chk-5",
+                  "text": "OA Simulation #8 (Part 08 §1 format): 90 minutes, 3 problems, submit brute force early if stuck at 15 min, then optimise and upsolve all missed cases.",
+                  "kind": "checklist"
+                },
+                {
+                  "id": "block-e1-chk-6",
+                  "text": "Aptitude mixed mock (Part 08 §2, campus candidates): 60 questions in 60 minutes, target ≥ 75%.",
+                  "kind": "checklist"
                 }
               ]
             },
@@ -16228,7 +16264,7 @@
               "type": "callout",
               "variant": "gate",
               "text": "**Gate E1.** Four sets completed, all recorded. You complete the nine-step script without a checklist. You can state the complexity of your solution before running it and be right.",
-              "checkId": "block-e1-gate-4"
+              "checkId": "block-e1-gate-7"
             }
           ],
           "checkableIds": [
@@ -16249,7 +16285,7 @@
           "code": "E2",
           "phaseId": "phase-e",
           "phaseName": "INTERVIEW SIMULATION",
-          "title": "Mocks, low-level design, and behavioural",
+          "title": "Mocks, low-level design, HLD primer, and behavioural",
           "days": "Days 87–90",
           "objective": "Get observed. Self-practice hides the habits that only appear when someone is watching.",
           "patternCards": [],
@@ -16345,6 +16381,24 @@
               "target": "50 min",
               "maxTime": "65 min",
               "striver180": false
+            },
+            {
+              "id": "block-e2-ladder-11",
+              "tier": "Medium",
+              "problem": "HLD 1 — URL Shortener (Part 08 §5)",
+              "cue": "Requirements → estimates → API → data → diagram → trade-offs",
+              "target": "35 min",
+              "maxTime": "45 min",
+              "striver180": false
+            },
+            {
+              "id": "block-e2-ladder-12",
+              "tier": "Medium",
+              "problem": "HLD 2 — Distributed Rate Limiter (Part 08 §5)",
+              "cue": "Token bucket, Redis counter, consistency trade-off",
+              "target": "35 min",
+              "maxTime": "45 min",
+              "striver180": false
             }
           ],
           "practiceTasks": [],
@@ -16433,6 +16487,18 @@
                   "Mock Round 4 — Senior Engineer Deep-Dive",
                   "System architecture + project STAR deep-dive",
                   "60 min"
+                ],
+                [
+                  "Medium",
+                  "HLD 1 — URL Shortener (Part 08 §5)",
+                  "Requirements → estimates → API → data → diagram → trade-offs",
+                  "45 min"
+                ],
+                [
+                  "Medium",
+                  "HLD 2 — Distributed Rate Limiter (Part 08 §5)",
+                  "Token bucket, Redis counter, consistency trade-off",
+                  "45 min"
                 ]
               ]
             },
@@ -16794,14 +16860,18 @@
               "code": "class Piece:\n    def __init__(self, color: str):\n        self.color = color  # 'white' or 'black'\n\n    def is_valid_move(self, board, start, end) -> bool:\n        raise NotImplementedError\n\nclass Board:\n    def __init__(self):\n        self.grid = [[None for _ in range(8)] for _ in range(8)]\n        self._initialize_pieces()\n\n    def _initialize_pieces(self):\n        # Place standard 32 pieces\n        pass\n\n    def move_piece(self, start: tuple, end: tuple) -> bool:\n        sr, sc = start\n        piece = self.grid[sr][sc]\n        if piece and piece.is_valid_move(self, start, end):\n            self.grid[end[0]][end[1]] = piece\n            self.grid[sr][sc] = None\n            return True\n        return False"
             },
             {
+              "type": "paragraph",
+              "text": "For every design above, state which operations need a lock and why (one sentence each)."
+            },
+            {
               "type": "subheading",
               "variant": "practice",
-              "title": "Behavioural — six stories, eight lines each",
+              "title": "Behavioural — eight stories, eight lines each",
               "subtitle": null
             },
             {
               "type": "paragraph",
-              "text": "Prepare exactly six stories in STAR form. They cover ~90% of behavioural questions."
+              "text": "Prepare eight stories in **STAR** form (**Situation** → **Task** → **Action** → **Result**): 2 lines context, 1 line goal, 4–5 lines of *your* specific decisions, 1 line with a concrete metric. They cover ~95% of behavioural questions."
             },
             {
               "type": "table",
@@ -16820,7 +16890,7 @@
                 ],
                 [
                   "The disagreement",
-                  "\"Tell me about a conflict with a teammate\""
+                  "\"Tell me about a technical disagreement with a teammate\""
                 ],
                 [
                   "The ambiguity",
@@ -16833,6 +16903,14 @@
                 [
                   "The impact",
                   "\"What are you most proud of?\""
+                ],
+                [
+                  "The conflict resolution",
+                  "\"Tell me about a conflict with a peer or stakeholder and how you resolved it\""
+                ],
+                [
+                  "Learning fast under pressure",
+                  "\"Tell me about a time you had to learn an unfamiliar technology or codebase quickly to ship\""
                 ]
               ]
             },
@@ -16858,6 +16936,8 @@
             "block-e2-ladder-8",
             "block-e2-ladder-9",
             "block-e2-ladder-10",
+            "block-e2-ladder-11",
+            "block-e2-ladder-12",
             "block-e2-gate"
           ]
         },
@@ -17020,6 +17100,10 @@
               ]
             },
             {
+              "type": "paragraph",
+              "text": "**SDE track:** Day 91 CS fundamentals rapid-fire (Part 06 §7), Day 92 SQL, Day 93 HLD (Part 08 §5), Day 94 LLD mock, Day 95 OA simulation."
+            },
+            {
               "type": "callout",
               "variant": "gate",
               "text": "**Gate E3.** Each of the five rounds practised once, scored against Part 06's own rubric. Any round scoring below 3 gets a repeat on Day 97 in place of a coding mock.",
@@ -17041,7 +17125,7 @@
           "phaseId": "phase-e",
           "phaseName": "INTERVIEW SIMULATION",
           "title": "The final loop",
-          "days": "Days 96–100",
+          "days": "Days 96–99",
           "objective": "Simulate the real thing once, fully, then close the gaps it exposes.",
           "patternCards": [],
           "checklist": [],
@@ -17429,6 +17513,8 @@
         "block-e2-ladder-8",
         "block-e2-ladder-9",
         "block-e2-ladder-10",
+        "block-e2-ladder-11",
+        "block-e2-ladder-12",
         "block-e2-gate",
         "block-e3-ladder-1",
         "block-e3-ladder-2",
