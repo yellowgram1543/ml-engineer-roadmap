@@ -48,7 +48,7 @@ Every level in this phase follows the same shape, so you always know where you a
 
 | Level | Title | Sections | Duration | Capstone |
 |---|---|---|---|---|
-| [L0](#level-0--software-engineering-fundamentals) | Software Engineering Fundamentals | 0.1 – 0.10 | 4–6 weeks | ML Data Quality Toolkit |
+| [L0](#level-0--software-engineering-fundamentals) | Software Engineering Fundamentals | 0.1 – 0.11 | 4–5 weeks | ML Data Quality Toolkit |
 | [L1](#level-1--python-and-scientific-computing) | Python and Scientific Computing | 1.1 – 1.10 | 3–4 weeks | Vectorised Scientific Computing Library |
 | [L2](#level-2--mathematics-for-machine-learning) | Mathematics for Machine Learning | 2.1 – 2.9 | 3–4 weeks | Maths Engine from Scratch |
 | [L3](#level-3--probability-and-statistics) | Probability and Statistics | 3.1 – 3.9 | 3–5 weeks | Statistical Inference Toolkit |
@@ -66,10 +66,10 @@ Every level in this phase follows the same shape, so you always know where you a
 |---|---|
 | **Level** | 0 — Software Engineering Fundamentals |
 | **Difficulty** | Beginner → Intermediate |
-| **Suggested duration** | 4–6 weeks |
+| **Suggested duration** | 4–5 weeks |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Main language** | Python |
-| **Core tools** | VS Code, Git, GitHub, terminal, `pytest` |
+| **Core tools** | VS Code, Git, GitHub, terminal, `pytest`, Docker, GitHub Actions |
 | **Main project** | A tested, reusable **ML Data Quality Toolkit** |
 | **Final outcome** | Write reliable Python software that is ready to support future ML projects. |
 
@@ -604,7 +604,45 @@ Create a small API using **FastAPI**:
 
 ---
 
-## 0.10 — Level 0 Capstone: ML Data Quality Toolkit
+## 0.10 — Containers and Continuous Integration
+
+**Objective.** Make any project run the same way on any machine, and have every change tested automatically.
+
+### Module 0.10.1 — Docker fundamentals
+
+- Images versus containers; layers and the build cache.
+- Writing a Dockerfile: base image choice, slim images, `.dockerignore`, non-root user.
+- Multi-stage builds to keep runtime images small.
+- Ports, volumes, environment variables, and why secrets never go into images.
+- `docker compose` for an app plus a database.
+
+**Practice tasks**
+
+- Containerise the 0.8 dataset-summary API; the image must be under 300 MB and start with one command.
+- Add a `docker-compose.yml` that runs the API plus Postgres, and prove data survives a restart.
+
+---
+
+### Module 0.10.2 — Continuous integration with GitHub Actions
+
+- Workflows, jobs, steps, and triggers (`push`, `pull_request`).
+- Running lint, type-check and `pytest` on every pull request.
+- Caching dependencies; matrix builds across Python versions.
+- Repository secrets and why CI logs must never print them.
+- Branch protection: merging only when CI is green.
+
+**Practice tasks**
+
+- Add a CI workflow to a Level 0 repo that fails on a lint error, then fix it.
+- Build the Docker image in CI and run a smoke test against the running container.
+
+---
+
+> **Module completion gate (0.10).** You can ship any repo as a container that runs anywhere, with CI blocking broken changes.
+
+---
+
+## 0.11 — Level 0 Capstone: ML Data Quality Toolkit
 
 ### Project: ML Data Quality Toolkit
 
@@ -729,6 +767,7 @@ Attempt these only after the main requirements work.
 | **Maintainability** | Type hints, documentation, and formatting are present. |
 | **Professional practice** | Git history, README, and automated tests are available. |
 | **Demonstration** | A sample dataset produces a useful report. |
+| **Runs anywhere** | `docker compose up` starts the toolkit; CI is green on main |
 
 > Level 0 is complete when the **core requirements** pass. Stretch goals are optional.
 
@@ -788,6 +827,9 @@ Prepare for questions in four groups: Python and coding, software engineering, d
 - What is continuous integration?
 - Why should credentials never be committed to Git?
 - What makes a good README?
+- What is the difference between a Docker image and a container, and why do multi-stage builds matter?
+- Why should secrets never be baked into a Docker image or printed in CI logs?
+- How does a GitHub Actions workflow with dependency caching and branch protection prevent broken code from reaching main?
 
 ### D. Debugging scenarios
 
@@ -840,6 +882,7 @@ For every question, aim to:
 - I understand Git, testing, logging, and debugging.
 - I can work with virtual environments and dependencies.
 - I understand basic HTTP and JSON.
+- I can containerise an application with Docker and configure a GitHub Actions CI pipeline.
 
 ### Practical skills
 
@@ -3096,18 +3139,18 @@ Answer these out loud, without notes. If any answer takes more than 60 seconds, 
 |---|---|---|
 | 1–2 | L0: Python core, data structures, functions | 15 small programs complete |
 | 3 | L0: modules, OOP, Git | Data validation package merged |
-| 4 | L0: testing, debugging, terminal, environments | Break-and-repair project done |
-| 5 | L0: APIs, code quality **+ L0 capstone** | ML Data Quality Toolkit shipped |
+| 4 | L0: testing, debugging, terminal, environments, APIs | Break-and-repair project done |
+| 5 | L0: code quality, Docker & GitHub Actions **+ L0 capstone** | ML Data Quality Toolkit shipped in Docker with green CI |
 | 6 | L1: NumPy, array thinking, broadcasting | Vectorisation exercises done |
-| 7 | L1: Pandas, joins, reshaping **+ L1 capstone** | `sci-core` benchmarks green |
+| 7 | L1: Pandas, Polars, DuckDB, Spark **+ L1 capstone** | `sci-core` benchmarks green |
 | 8 | L2: linear algebra I–II | PCA derived and implemented |
 | 9 | L2: calculus, matrix calculus, autodiff, probability & CLT | Autodiff engine passes gradient checks |
 | 10 | L2: optimisation, information theory **+ L2 capstone** | `maths-engine` complete |
 | 11 | L3: distributions, sampling, CLT | Distribution and CLT study done |
 | 12 | L3: estimation, hypothesis testing, power | Power calculator validated |
 | 13 | L3: regression inference, causality | Regression diagnostics report |
-| 14 | L3: simulation **+ L3 capstone** | `stats-infer` coverage verified |
-| 15 | Phase capstone and defence | `foundations-lab` passes rubric |
+| 14 | L3: Bayesian modelling, simulation **+ L3 capstone** | `stats-infer` coverage verified |
+| 15–16 | Phase capstone and defence | `foundations-lab` passes rubric |
 
 > If you are working and studying, stretch this to 20–24 weeks. The ordering matters; the calendar does not.
 

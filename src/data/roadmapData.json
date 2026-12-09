@@ -4,11 +4,11 @@
     "subtitle": "19 levels across 7 phases — from software fundamentals to research & production",
     "totalPhases": 7,
     "totalLevels": 20,
-    "totalSections": 187,
-    "totalModules": 413,
-    "totalCheckables": 4125,
+    "totalSections": 188,
+    "totalModules": 415,
+    "totalCheckables": 4141,
     "totalProjects": 26,
-    "totalQuestions": 531
+    "totalQuestions": 534
   },
   "phases": [
     {
@@ -39,9 +39,9 @@
           "duration": "3–4 weeks",
           "difficulty": "Beginner → Intermediate",
           "mainProject": "A tested, reusable **ML Data Quality Toolkit**",
-          "totalSections": 9,
-          "totalModules": 28,
-          "checkableCount": 354,
+          "totalSections": 10,
+          "totalModules": 30,
+          "checkableCount": 370,
           "checkableIds": [
             "level-0-sec-0-1-0-1-1-python-syntax-and-fundamentals-item-1",
             "level-0-sec-0-1-0-1-1-python-syntax-and-fundamentals-item-2",
@@ -338,6 +338,21 @@
             "level-0-sec-0-9-0-9-final-quality-check-item-6",
             "level-0-sec-0-9-0-9-final-quality-check-item-7",
             "level-0-sec-0-9-0-9-final-quality-check-item-8",
+            "level-0-sec-0-10-0-10-1-docker-fundamentals-item-1",
+            "level-0-sec-0-10-0-10-1-docker-fundamentals-item-2",
+            "level-0-sec-0-10-0-10-1-docker-fundamentals-item-3",
+            "level-0-sec-0-10-0-10-1-docker-fundamentals-item-4",
+            "level-0-sec-0-10-0-10-1-docker-fundamentals-item-5",
+            "level-0-sec-0-10-0-10-1-docker-fundamentals-item-6",
+            "level-0-sec-0-10-0-10-1-docker-fundamentals-item-7",
+            "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-1",
+            "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-2",
+            "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-3",
+            "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-4",
+            "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-5",
+            "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-6",
+            "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-7",
+            "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-gate-8",
             "level-0-cap-a-functional-requirements-item-1",
             "level-0-cap-a-functional-requirements-item-2",
             "level-0-cap-a-functional-requirements-item-3",
@@ -383,6 +398,7 @@
             "level-0-assess-knowledge-item-5",
             "level-0-assess-knowledge-item-6",
             "level-0-assess-knowledge-item-7",
+            "level-0-assess-knowledge-item-8",
             "level-0-assess-practical-skills-item-1",
             "level-0-assess-practical-skills-item-2",
             "level-0-assess-practical-skills-item-3",
@@ -1719,13 +1735,13 @@
                     ],
                     [
                       "4",
-                      "L0: testing, debugging, terminal, environments",
+                      "L0: testing, debugging, terminal, environments, APIs",
                       "Break-and-repair project done"
                     ],
                     [
                       "5",
-                      "L0: APIs, code quality **+ L0 capstone**",
-                      "ML Data Quality Toolkit shipped"
+                      "L0: code quality, Docker & GitHub Actions **+ L0 capstone**",
+                      "ML Data Quality Toolkit shipped in Docker with green CI"
                     ],
                     [
                       "6",
@@ -1734,7 +1750,7 @@
                     ],
                     [
                       "7",
-                      "L1: Pandas, joins, reshaping **+ L1 capstone**",
+                      "L1: Pandas, Polars, DuckDB, Spark **+ L1 capstone**",
                       "`sci-core` benchmarks green"
                     ],
                     [
@@ -1769,11 +1785,11 @@
                     ],
                     [
                       "14",
-                      "L3: simulation **+ L3 capstone**",
+                      "L3: Bayesian modelling, simulation **+ L3 capstone**",
                       "`stats-infer` coverage verified"
                     ],
                     [
-                      "15",
+                      "15–16",
                       "Phase capstone and defence",
                       "`foundations-lab` passes rubric"
                     ]
@@ -2152,6 +2168,21 @@
         "level-0-sec-0-9-0-9-final-quality-check-item-6",
         "level-0-sec-0-9-0-9-final-quality-check-item-7",
         "level-0-sec-0-9-0-9-final-quality-check-item-8",
+        "level-0-sec-0-10-0-10-1-docker-fundamentals-item-1",
+        "level-0-sec-0-10-0-10-1-docker-fundamentals-item-2",
+        "level-0-sec-0-10-0-10-1-docker-fundamentals-item-3",
+        "level-0-sec-0-10-0-10-1-docker-fundamentals-item-4",
+        "level-0-sec-0-10-0-10-1-docker-fundamentals-item-5",
+        "level-0-sec-0-10-0-10-1-docker-fundamentals-item-6",
+        "level-0-sec-0-10-0-10-1-docker-fundamentals-item-7",
+        "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-1",
+        "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-2",
+        "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-3",
+        "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-4",
+        "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-5",
+        "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-6",
+        "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-7",
+        "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-gate-8",
         "level-0-cap-a-functional-requirements-item-1",
         "level-0-cap-a-functional-requirements-item-2",
         "level-0-cap-a-functional-requirements-item-3",
@@ -2197,6 +2228,7 @@
         "level-0-assess-knowledge-item-5",
         "level-0-assess-knowledge-item-6",
         "level-0-assess-knowledge-item-7",
+        "level-0-assess-knowledge-item-8",
         "level-0-assess-practical-skills-item-1",
         "level-0-assess-practical-skills-item-2",
         "level-0-assess-practical-skills-item-3",
@@ -14638,7 +14670,7 @@
         "suggested duration": "3–4 weeks",
         "study commitment": "15–18 hrs/wk (2.5 hrs/day) part-time · ~2× faster full-time (30–35 hrs/wk)",
         "main language": "Python",
-        "core tools": "VS Code, Git, GitHub, terminal, `pytest`",
+        "core tools": "VS Code, Git, GitHub, terminal, `pytest`, Docker, GitHub Actions",
         "main project": "A tested, reusable **ML Data Quality Toolkit**",
         "final outcome": "Write reliable Python software that is ready to support future ML projects."
       },
@@ -17087,12 +17119,170 @@
             "level-0-sec-0-9-0-9-final-quality-check-item-7",
             "level-0-sec-0-9-0-9-final-quality-check-item-8"
           ]
+        },
+        {
+          "id": "level-0-sec-0-10",
+          "code": "0.10",
+          "title": "Containers and Continuous Integration",
+          "objective": "Make any project run the same way on any machine, and have every change tested automatically.",
+          "modules": [
+            {
+              "id": "level-0-sec-0-10-0-10-1-docker-fundamentals",
+              "code": "0.10.1",
+              "title": "Docker fundamentals",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-0-sec-0-10-0-10-1-docker-fundamentals-item-1",
+                      "text": "Images versus containers; layers and the build cache."
+                    },
+                    {
+                      "id": "level-0-sec-0-10-0-10-1-docker-fundamentals-item-2",
+                      "text": "Writing a Dockerfile: base image choice, slim images, `.dockerignore`, non-root user."
+                    },
+                    {
+                      "id": "level-0-sec-0-10-0-10-1-docker-fundamentals-item-3",
+                      "text": "Multi-stage builds to keep runtime images small."
+                    },
+                    {
+                      "id": "level-0-sec-0-10-0-10-1-docker-fundamentals-item-4",
+                      "text": "Ports, volumes, environment variables, and why secrets never go into images."
+                    },
+                    {
+                      "id": "level-0-sec-0-10-0-10-1-docker-fundamentals-item-5",
+                      "text": "`docker compose` for an app plus a database."
+                    }
+                  ]
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-0-sec-0-10-0-10-1-docker-fundamentals-item-6",
+                      "text": "Containerise the 0.8 dataset-summary API; the image must be under 300 MB and start with one command."
+                    },
+                    {
+                      "id": "level-0-sec-0-10-0-10-1-docker-fundamentals-item-7",
+                      "text": "Add a `docker-compose.yml` that runs the API plus Postgres, and prove data survives a restart."
+                    }
+                  ]
+                }
+              ],
+              "checkableIds": [
+                "level-0-sec-0-10-0-10-1-docker-fundamentals-item-1",
+                "level-0-sec-0-10-0-10-1-docker-fundamentals-item-2",
+                "level-0-sec-0-10-0-10-1-docker-fundamentals-item-3",
+                "level-0-sec-0-10-0-10-1-docker-fundamentals-item-4",
+                "level-0-sec-0-10-0-10-1-docker-fundamentals-item-5",
+                "level-0-sec-0-10-0-10-1-docker-fundamentals-item-6",
+                "level-0-sec-0-10-0-10-1-docker-fundamentals-item-7"
+              ]
+            },
+            {
+              "id": "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions",
+              "code": "0.10.2",
+              "title": "Continuous integration with GitHub Actions",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-1",
+                      "text": "Workflows, jobs, steps, and triggers (`push`, `pull_request`)."
+                    },
+                    {
+                      "id": "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-2",
+                      "text": "Running lint, type-check and `pytest` on every pull request."
+                    },
+                    {
+                      "id": "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-3",
+                      "text": "Caching dependencies; matrix builds across Python versions."
+                    },
+                    {
+                      "id": "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-4",
+                      "text": "Repository secrets and why CI logs must never print them."
+                    },
+                    {
+                      "id": "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-5",
+                      "text": "Branch protection: merging only when CI is green."
+                    }
+                  ]
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-6",
+                      "text": "Add a CI workflow to a Level 0 repo that fails on a lint error, then fix it."
+                    },
+                    {
+                      "id": "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-7",
+                      "text": "Build the Docker image in CI and run a smoke test against the running container."
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "gate",
+                  "text": "**Module completion gate (0.10).** You can ship any repo as a container that runs anywhere, with CI blocking broken changes.",
+                  "checkId": "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-gate-8"
+                }
+              ],
+              "checkableIds": [
+                "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-1",
+                "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-2",
+                "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-3",
+                "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-4",
+                "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-5",
+                "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-6",
+                "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-7",
+                "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-gate-8"
+              ]
+            }
+          ],
+          "checkableIds": [
+            "level-0-sec-0-10-0-10-1-docker-fundamentals-item-1",
+            "level-0-sec-0-10-0-10-1-docker-fundamentals-item-2",
+            "level-0-sec-0-10-0-10-1-docker-fundamentals-item-3",
+            "level-0-sec-0-10-0-10-1-docker-fundamentals-item-4",
+            "level-0-sec-0-10-0-10-1-docker-fundamentals-item-5",
+            "level-0-sec-0-10-0-10-1-docker-fundamentals-item-6",
+            "level-0-sec-0-10-0-10-1-docker-fundamentals-item-7",
+            "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-1",
+            "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-2",
+            "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-3",
+            "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-4",
+            "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-5",
+            "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-6",
+            "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-7",
+            "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-gate-8"
+          ]
         }
       ],
       "capstone": {
         "id": "level-0-capstone",
         "title": "Level 0 Capstone: ML Data Quality Toolkit",
-        "rawHeading": "0.10 — Level 0 Capstone: ML Data Quality Toolkit",
+        "rawHeading": "0.11 — Level 0 Capstone: ML Data Quality Toolkit",
         "subBlocks": [
           {
             "title": "Project: ML Data Quality Toolkit",
@@ -17386,6 +17576,10 @@
                   [
                     "**Demonstration**",
                     "A sample dataset produces a useful report."
+                  ],
+                  [
+                    "**Runs anywhere**",
+                    "`docker compose up` starts the toolkit; CI is green on main"
                   ]
                 ]
               },
@@ -17751,6 +17945,27 @@
                 "question": "What makes a good README?",
                 "category": "Software engineering",
                 "type": "Concept"
+              },
+              {
+                "id": "level-0-q-43",
+                "number": 43,
+                "question": "What is the difference between a Docker image and a container, and why do multi-stage builds matter?",
+                "category": "Software engineering",
+                "type": "Coding"
+              },
+              {
+                "id": "level-0-q-44",
+                "number": 44,
+                "question": "Why should secrets never be baked into a Docker image or printed in CI logs?",
+                "category": "Software engineering",
+                "type": "Concept"
+              },
+              {
+                "id": "level-0-q-45",
+                "number": 45,
+                "question": "How does a GitHub Actions workflow with dependency caching and branch protection prevent broken code from reaching main?",
+                "category": "Software engineering",
+                "type": "Concept"
               }
             ]
           },
@@ -17759,57 +17974,57 @@
             "rawHeading": "D. Debugging scenarios",
             "questions": [
               {
-                "id": "level-0-q-43",
-                "number": 43,
-                "question": "A function returns the wrong result for an empty list. How would you investigate it?",
-                "category": "Debugging scenarios",
-                "type": "Debugging"
-              },
-              {
-                "id": "level-0-q-44",
-                "number": 44,
-                "question": "Your tests pass locally but fail in continuous integration. What would you check?",
-                "category": "Debugging scenarios",
-                "type": "Debugging"
-              },
-              {
-                "id": "level-0-q-45",
-                "number": 45,
-                "question": "A package works in your notebook but fails when imported from a script. Why might that happen?",
-                "category": "Debugging scenarios",
-                "type": "Debugging"
-              },
-              {
                 "id": "level-0-q-46",
                 "number": 46,
-                "question": "A program uses too much memory when reading a large CSV file. How would you investigate it?",
+                "question": "A function returns the wrong result for an empty list. How would you investigate it?",
                 "category": "Debugging scenarios",
                 "type": "Debugging"
               },
               {
                 "id": "level-0-q-47",
                 "number": 47,
-                "question": "A dependency upgrade breaks the project. How would you identify and resolve the issue?",
+                "question": "Your tests pass locally but fail in continuous integration. What would you check?",
                 "category": "Debugging scenarios",
                 "type": "Debugging"
               },
               {
                 "id": "level-0-q-48",
                 "number": 48,
-                "question": "Your program catches every exception and continues. Why could this be dangerous?",
+                "question": "A package works in your notebook but fails when imported from a script. Why might that happen?",
                 "category": "Debugging scenarios",
-                "type": "Concept"
+                "type": "Debugging"
               },
               {
                 "id": "level-0-q-49",
                 "number": 49,
-                "question": "Two developers modify the same file on different Git branches. How would you resolve the conflict?",
+                "question": "A program uses too much memory when reading a large CSV file. How would you investigate it?",
                 "category": "Debugging scenarios",
                 "type": "Debugging"
               },
               {
                 "id": "level-0-q-50",
                 "number": 50,
+                "question": "A dependency upgrade breaks the project. How would you identify and resolve the issue?",
+                "category": "Debugging scenarios",
+                "type": "Debugging"
+              },
+              {
+                "id": "level-0-q-51",
+                "number": 51,
+                "question": "Your program catches every exception and continues. Why could this be dangerous?",
+                "category": "Debugging scenarios",
+                "type": "Concept"
+              },
+              {
+                "id": "level-0-q-52",
+                "number": 52,
+                "question": "Two developers modify the same file on different Git branches. How would you resolve the conflict?",
+                "category": "Debugging scenarios",
+                "type": "Debugging"
+              },
+              {
+                "id": "level-0-q-53",
+                "number": 53,
                 "question": "A test passes on your machine but fails on another computer. What sources of nondeterminism or environment differences would you investigate?",
                 "category": "Debugging scenarios",
                 "type": "Debugging"
@@ -17821,85 +18036,85 @@
             "rawHeading": "E. Coding interview exercises",
             "questions": [
               {
-                "id": "level-0-q-51",
-                "number": 51,
-                "question": "Reverse a string without using a built-in reverse method.",
-                "category": "Coding interview exercises",
-                "type": "Coding"
-              },
-              {
-                "id": "level-0-q-52",
-                "number": 52,
-                "question": "Count the frequency of each word in a paragraph.",
-                "category": "Coding interview exercises",
-                "type": "Coding"
-              },
-              {
-                "id": "level-0-q-53",
-                "number": 53,
-                "question": "Find the first non-repeating character in a string.",
-                "category": "Coding interview exercises",
-                "type": "Coding"
-              },
-              {
                 "id": "level-0-q-54",
                 "number": 54,
-                "question": "Merge two sorted lists.",
+                "question": "Reverse a string without using a built-in reverse method.",
                 "category": "Coding interview exercises",
                 "type": "Coding"
               },
               {
                 "id": "level-0-q-55",
                 "number": 55,
-                "question": "Find duplicate elements in a list.",
+                "question": "Count the frequency of each word in a paragraph.",
                 "category": "Coding interview exercises",
                 "type": "Coding"
               },
               {
                 "id": "level-0-q-56",
                 "number": 56,
-                "question": "Implement binary search.",
+                "question": "Find the first non-repeating character in a string.",
                 "category": "Coding interview exercises",
                 "type": "Coding"
               },
               {
                 "id": "level-0-q-57",
                 "number": 57,
-                "question": "Check whether brackets are balanced.",
+                "question": "Merge two sorted lists.",
                 "category": "Coding interview exercises",
                 "type": "Coding"
               },
               {
                 "id": "level-0-q-58",
                 "number": 58,
-                "question": "Find the top $k$ most frequent values.",
+                "question": "Find duplicate elements in a list.",
                 "category": "Coding interview exercises",
                 "type": "Coding"
               },
               {
                 "id": "level-0-q-59",
                 "number": 59,
-                "question": "Write a function that validates a list of records against a schema.",
+                "question": "Implement binary search.",
                 "category": "Coding interview exercises",
                 "type": "Coding"
               },
               {
                 "id": "level-0-q-60",
                 "number": 60,
-                "question": "Read a large CSV file in chunks and compute summary statistics.",
+                "question": "Check whether brackets are balanced.",
                 "category": "Coding interview exercises",
                 "type": "Coding"
               },
               {
                 "id": "level-0-q-61",
                 "number": 61,
-                "question": "Write unit tests for a function that removes missing values.",
+                "question": "Find the top $k$ most frequent values.",
                 "category": "Coding interview exercises",
                 "type": "Coding"
               },
               {
                 "id": "level-0-q-62",
                 "number": 62,
+                "question": "Write a function that validates a list of records against a schema.",
+                "category": "Coding interview exercises",
+                "type": "Coding"
+              },
+              {
+                "id": "level-0-q-63",
+                "number": 63,
+                "question": "Read a large CSV file in chunks and compute summary statistics.",
+                "category": "Coding interview exercises",
+                "type": "Coding"
+              },
+              {
+                "id": "level-0-q-64",
+                "number": 64,
+                "question": "Write unit tests for a function that removes missing values.",
+                "category": "Coding interview exercises",
+                "type": "Coding"
+              },
+              {
+                "id": "level-0-q-65",
+                "number": 65,
                 "question": "Debug a function with an incorrect boundary condition.",
                 "category": "Coding interview exercises",
                 "type": "Debugging"
@@ -17969,7 +18184,10 @@
           "level-0-q-59",
           "level-0-q-60",
           "level-0-q-61",
-          "level-0-q-62"
+          "level-0-q-62",
+          "level-0-q-63",
+          "level-0-q-64",
+          "level-0-q-65"
         ]
       },
       "assessment": {
@@ -18009,6 +18227,10 @@
                   {
                     "id": "level-0-assess-knowledge-item-7",
                     "text": "I understand basic HTTP and JSON."
+                  },
+                  {
+                    "id": "level-0-assess-knowledge-item-8",
+                    "text": "I can containerise an application with Docker and configure a GitHub Actions CI pipeline."
                   }
                 ]
               }
@@ -18103,6 +18325,7 @@
           "level-0-assess-knowledge-item-5",
           "level-0-assess-knowledge-item-6",
           "level-0-assess-knowledge-item-7",
+          "level-0-assess-knowledge-item-8",
           "level-0-assess-practical-skills-item-1",
           "level-0-assess-practical-skills-item-2",
           "level-0-assess-practical-skills-item-3",
@@ -18415,6 +18638,21 @@
         "level-0-sec-0-9-0-9-final-quality-check-item-6",
         "level-0-sec-0-9-0-9-final-quality-check-item-7",
         "level-0-sec-0-9-0-9-final-quality-check-item-8",
+        "level-0-sec-0-10-0-10-1-docker-fundamentals-item-1",
+        "level-0-sec-0-10-0-10-1-docker-fundamentals-item-2",
+        "level-0-sec-0-10-0-10-1-docker-fundamentals-item-3",
+        "level-0-sec-0-10-0-10-1-docker-fundamentals-item-4",
+        "level-0-sec-0-10-0-10-1-docker-fundamentals-item-5",
+        "level-0-sec-0-10-0-10-1-docker-fundamentals-item-6",
+        "level-0-sec-0-10-0-10-1-docker-fundamentals-item-7",
+        "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-1",
+        "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-2",
+        "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-3",
+        "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-4",
+        "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-5",
+        "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-6",
+        "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-item-7",
+        "level-0-sec-0-10-0-10-2-continuous-integration-with-github-actions-gate-8",
         "level-0-cap-a-functional-requirements-item-1",
         "level-0-cap-a-functional-requirements-item-2",
         "level-0-cap-a-functional-requirements-item-3",
@@ -18460,6 +18698,7 @@
         "level-0-assess-knowledge-item-5",
         "level-0-assess-knowledge-item-6",
         "level-0-assess-knowledge-item-7",
+        "level-0-assess-knowledge-item-8",
         "level-0-assess-practical-skills-item-1",
         "level-0-assess-practical-skills-item-2",
         "level-0-assess-practical-skills-item-3",
@@ -18475,8 +18714,8 @@
         "level-0-assess-project-item-6",
         "level-0-assess-project-gate-7"
       ],
-      "totalModules": 28,
-      "totalSections": 9
+      "totalModules": 30,
+      "totalSections": 10
     },
     {
       "id": "level-1",
@@ -67028,7 +67267,7 @@
       "phaseName": "Foundations",
       "difficulty": "Beginner → Intermediate",
       "duration": "4–5 days (Capstone Build)",
-      "tools": "VS Code, Git, GitHub, terminal, `pytest`",
+      "tools": "VS Code, Git, GitHub, terminal, `pytest`, Docker, GitHub Actions",
       "subBlocks": [
         {
           "title": "Project: ML Data Quality Toolkit",
@@ -67322,6 +67561,10 @@
                 [
                   "**Demonstration**",
                   "A sample dataset produces a useful report."
+                ],
+                [
+                  "**Runs anywhere**",
+                  "`docker compose up` starts the toolkit; CI is green on main"
                 ]
               ]
             },
@@ -74940,6 +75183,27 @@
               "question": "What makes a good README?",
               "category": "Software engineering",
               "type": "Concept"
+            },
+            {
+              "id": "level-0-q-43",
+              "number": 43,
+              "question": "What is the difference between a Docker image and a container, and why do multi-stage builds matter?",
+              "category": "Software engineering",
+              "type": "Coding"
+            },
+            {
+              "id": "level-0-q-44",
+              "number": 44,
+              "question": "Why should secrets never be baked into a Docker image or printed in CI logs?",
+              "category": "Software engineering",
+              "type": "Concept"
+            },
+            {
+              "id": "level-0-q-45",
+              "number": 45,
+              "question": "How does a GitHub Actions workflow with dependency caching and branch protection prevent broken code from reaching main?",
+              "category": "Software engineering",
+              "type": "Concept"
             }
           ]
         },
@@ -74948,57 +75212,57 @@
           "rawHeading": "D. Debugging scenarios",
           "questions": [
             {
-              "id": "level-0-q-43",
-              "number": 43,
-              "question": "A function returns the wrong result for an empty list. How would you investigate it?",
-              "category": "Debugging scenarios",
-              "type": "Debugging"
-            },
-            {
-              "id": "level-0-q-44",
-              "number": 44,
-              "question": "Your tests pass locally but fail in continuous integration. What would you check?",
-              "category": "Debugging scenarios",
-              "type": "Debugging"
-            },
-            {
-              "id": "level-0-q-45",
-              "number": 45,
-              "question": "A package works in your notebook but fails when imported from a script. Why might that happen?",
-              "category": "Debugging scenarios",
-              "type": "Debugging"
-            },
-            {
               "id": "level-0-q-46",
               "number": 46,
-              "question": "A program uses too much memory when reading a large CSV file. How would you investigate it?",
+              "question": "A function returns the wrong result for an empty list. How would you investigate it?",
               "category": "Debugging scenarios",
               "type": "Debugging"
             },
             {
               "id": "level-0-q-47",
               "number": 47,
-              "question": "A dependency upgrade breaks the project. How would you identify and resolve the issue?",
+              "question": "Your tests pass locally but fail in continuous integration. What would you check?",
               "category": "Debugging scenarios",
               "type": "Debugging"
             },
             {
               "id": "level-0-q-48",
               "number": 48,
-              "question": "Your program catches every exception and continues. Why could this be dangerous?",
+              "question": "A package works in your notebook but fails when imported from a script. Why might that happen?",
               "category": "Debugging scenarios",
-              "type": "Concept"
+              "type": "Debugging"
             },
             {
               "id": "level-0-q-49",
               "number": 49,
-              "question": "Two developers modify the same file on different Git branches. How would you resolve the conflict?",
+              "question": "A program uses too much memory when reading a large CSV file. How would you investigate it?",
               "category": "Debugging scenarios",
               "type": "Debugging"
             },
             {
               "id": "level-0-q-50",
               "number": 50,
+              "question": "A dependency upgrade breaks the project. How would you identify and resolve the issue?",
+              "category": "Debugging scenarios",
+              "type": "Debugging"
+            },
+            {
+              "id": "level-0-q-51",
+              "number": 51,
+              "question": "Your program catches every exception and continues. Why could this be dangerous?",
+              "category": "Debugging scenarios",
+              "type": "Concept"
+            },
+            {
+              "id": "level-0-q-52",
+              "number": 52,
+              "question": "Two developers modify the same file on different Git branches. How would you resolve the conflict?",
+              "category": "Debugging scenarios",
+              "type": "Debugging"
+            },
+            {
+              "id": "level-0-q-53",
+              "number": 53,
               "question": "A test passes on your machine but fails on another computer. What sources of nondeterminism or environment differences would you investigate?",
               "category": "Debugging scenarios",
               "type": "Debugging"
@@ -75010,85 +75274,85 @@
           "rawHeading": "E. Coding interview exercises",
           "questions": [
             {
-              "id": "level-0-q-51",
-              "number": 51,
-              "question": "Reverse a string without using a built-in reverse method.",
-              "category": "Coding interview exercises",
-              "type": "Coding"
-            },
-            {
-              "id": "level-0-q-52",
-              "number": 52,
-              "question": "Count the frequency of each word in a paragraph.",
-              "category": "Coding interview exercises",
-              "type": "Coding"
-            },
-            {
-              "id": "level-0-q-53",
-              "number": 53,
-              "question": "Find the first non-repeating character in a string.",
-              "category": "Coding interview exercises",
-              "type": "Coding"
-            },
-            {
               "id": "level-0-q-54",
               "number": 54,
-              "question": "Merge two sorted lists.",
+              "question": "Reverse a string without using a built-in reverse method.",
               "category": "Coding interview exercises",
               "type": "Coding"
             },
             {
               "id": "level-0-q-55",
               "number": 55,
-              "question": "Find duplicate elements in a list.",
+              "question": "Count the frequency of each word in a paragraph.",
               "category": "Coding interview exercises",
               "type": "Coding"
             },
             {
               "id": "level-0-q-56",
               "number": 56,
-              "question": "Implement binary search.",
+              "question": "Find the first non-repeating character in a string.",
               "category": "Coding interview exercises",
               "type": "Coding"
             },
             {
               "id": "level-0-q-57",
               "number": 57,
-              "question": "Check whether brackets are balanced.",
+              "question": "Merge two sorted lists.",
               "category": "Coding interview exercises",
               "type": "Coding"
             },
             {
               "id": "level-0-q-58",
               "number": 58,
-              "question": "Find the top $k$ most frequent values.",
+              "question": "Find duplicate elements in a list.",
               "category": "Coding interview exercises",
               "type": "Coding"
             },
             {
               "id": "level-0-q-59",
               "number": 59,
-              "question": "Write a function that validates a list of records against a schema.",
+              "question": "Implement binary search.",
               "category": "Coding interview exercises",
               "type": "Coding"
             },
             {
               "id": "level-0-q-60",
               "number": 60,
-              "question": "Read a large CSV file in chunks and compute summary statistics.",
+              "question": "Check whether brackets are balanced.",
               "category": "Coding interview exercises",
               "type": "Coding"
             },
             {
               "id": "level-0-q-61",
               "number": 61,
-              "question": "Write unit tests for a function that removes missing values.",
+              "question": "Find the top $k$ most frequent values.",
               "category": "Coding interview exercises",
               "type": "Coding"
             },
             {
               "id": "level-0-q-62",
               "number": 62,
+              "question": "Write a function that validates a list of records against a schema.",
+              "category": "Coding interview exercises",
+              "type": "Coding"
+            },
+            {
+              "id": "level-0-q-63",
+              "number": 63,
+              "question": "Read a large CSV file in chunks and compute summary statistics.",
+              "category": "Coding interview exercises",
+              "type": "Coding"
+            },
+            {
+              "id": "level-0-q-64",
+              "number": 64,
+              "question": "Write unit tests for a function that removes missing values.",
+              "category": "Coding interview exercises",
+              "type": "Coding"
+            },
+            {
+              "id": "level-0-q-65",
+              "number": 65,
               "question": "Debug a function with an incorrect boundary condition.",
               "category": "Coding interview exercises",
               "type": "Debugging"
@@ -75158,7 +75422,10 @@
         "level-0-q-59",
         "level-0-q-60",
         "level-0-q-61",
-        "level-0-q-62"
+        "level-0-q-62",
+        "level-0-q-63",
+        "level-0-q-64",
+        "level-0-q-65"
       ]
     },
     {
