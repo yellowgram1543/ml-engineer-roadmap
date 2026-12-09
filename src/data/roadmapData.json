@@ -6,7 +6,7 @@
     "totalLevels": 20,
     "totalSections": 188,
     "totalModules": 417,
-    "totalCheckables": 4165,
+    "totalCheckables": 4166,
     "totalProjects": 26,
     "totalQuestions": 537
   },
@@ -3234,7 +3234,7 @@
           "mainProject": "A **tuned, calibrated, interpreted tabular model** that beats a strong baseline",
           "totalSections": 10,
           "totalModules": 28,
-          "checkableCount": 255,
+          "checkableCount": 256,
           "checkableIds": [
             "level-5-sec-5-1-5-1-1-from-decision-to-prediction-item-1",
             "level-5-sec-5-1-5-1-1-from-decision-to-prediction-item-2",
@@ -3411,7 +3411,8 @@
             "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-4",
             "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-5",
             "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-6",
-            "level-5-sec-5-7-5-7-3-practical-tuning-discipline-gate-7",
+            "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-7",
+            "level-5-sec-5-7-5-7-3-practical-tuning-discipline-gate-8",
             "level-5-sec-5-8-5-8-model-selection-and-comparison-checklist-item-1",
             "level-5-sec-5-8-5-8-model-selection-and-comparison-checklist-item-2",
             "level-5-sec-5-8-5-8-model-selection-and-comparison-checklist-item-3",
@@ -4919,7 +4920,8 @@
         "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-4",
         "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-5",
         "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-6",
-        "level-5-sec-5-7-5-7-3-practical-tuning-discipline-gate-7",
+        "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-7",
+        "level-5-sec-5-7-5-7-3-practical-tuning-discipline-gate-8",
         "level-5-sec-5-8-5-8-model-selection-and-comparison-checklist-item-1",
         "level-5-sec-5-8-5-8-model-selection-and-comparison-checklist-item-2",
         "level-5-sec-5-8-5-8-model-selection-and-comparison-checklist-item-3",
@@ -31981,6 +31983,10 @@
                     {
                       "id": "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-6",
                       "text": "Log every trial with config, score, and runtime."
+                    },
+                    {
+                      "id": "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-7",
+                      "text": "AutoML tools (AutoGluon, FLAML): use them as a strong baseline to beat, not as a substitute for understanding the problem."
                     }
                   ]
                 },
@@ -31988,7 +31994,7 @@
                   "type": "callout",
                   "variant": "gate",
                   "text": "**Module completion gate (5.7).** You can run a search with a documented protocol and report an unbiased score from nested validation.",
-                  "checkId": "level-5-sec-5-7-5-7-3-practical-tuning-discipline-gate-7"
+                  "checkId": "level-5-sec-5-7-5-7-3-practical-tuning-discipline-gate-8"
                 }
               ],
               "checkableIds": [
@@ -31998,7 +32004,8 @@
                 "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-4",
                 "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-5",
                 "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-6",
-                "level-5-sec-5-7-5-7-3-practical-tuning-discipline-gate-7"
+                "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-7",
+                "level-5-sec-5-7-5-7-3-practical-tuning-discipline-gate-8"
               ]
             }
           ],
@@ -32024,7 +32031,8 @@
             "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-4",
             "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-5",
             "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-6",
-            "level-5-sec-5-7-5-7-3-practical-tuning-discipline-gate-7"
+            "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-7",
+            "level-5-sec-5-7-5-7-3-practical-tuning-discipline-gate-8"
           ]
         },
         {
@@ -33335,7 +33343,8 @@
         "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-4",
         "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-5",
         "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-6",
-        "level-5-sec-5-7-5-7-3-practical-tuning-discipline-gate-7",
+        "level-5-sec-5-7-5-7-3-practical-tuning-discipline-item-7",
+        "level-5-sec-5-7-5-7-3-practical-tuning-discipline-gate-8",
         "level-5-sec-5-8-5-8-model-selection-and-comparison-checklist-item-1",
         "level-5-sec-5-8-5-8-model-selection-and-comparison-checklist-item-2",
         "level-5-sec-5-8-5-8-model-selection-and-comparison-checklist-item-3",

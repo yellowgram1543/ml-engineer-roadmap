@@ -1230,6 +1230,7 @@ $$
 - Watch the interaction between learning rate and tree count.
 - Know when tuning has hit diminishing returns.
 - Log every trial with config, score, and runtime.
+- AutoML tools (AutoGluon, FLAML): use them as a strong baseline to beat, not as a substitute for understanding the problem.
 
 > **Module completion gate (5.7).** You can run a search with a documented protocol and report an unbiased score from nested validation.
 
