@@ -13,3 +13,11 @@
 11. **What Interviewers Probe (Task 13):** Added 4 real follow-up probes to every block A2–D7 (including C6), parsed into `interviewProbes` without creating checkables, and rendered on `DsaBlockPage`.
 12. **Pacing Overrides & Consistency (Tasks 14–15):** Removed all stale pattern-count, legacy-schedule, and synthetic Phase D references, recounted every phase dashboard, and added 55/75 min pacing overrides for heavy hard problems (`LC 879`, `LC 1434`, `LC 1463`, `LC 315`).
 13. **Progress-ID Migration & Tests (Tasks 16–17):** Added `scripts/build-dsa-id-migration.mjs` (`npm run migrate-dsa-ids`), `src/data/dsaIdMigration.json`, and Zustand v2 migration (keeping `dsa-roadmap-progress-v1`) so existing ticks move seamlessly from C5 → C6 and D7 → D4 on load or v1 import.
+
+## Iteration 2 — Structured "Learn — checklist" Skeleton
+
+1. **Fixed 6-Group Curriculum Skeleton (A1–D7 incl. C6):** Rebuilt all 28 block checklists (326 items total, 10–16 per block, ≥ 1 item in every group) in strict order: `Concept`, `Operations`, `Templates`, `Variants`, `Pitfalls`, `Proof`, written with testable verbs and no internal markers.
+2. **Problem-Specific Tips Moved Out:** Appended problem-specific tips to matching ladder `Cue` cells across A4, A7, A8, B1, B2, B7, C1, C2, C3, and C5, and generalised tips for problems outside the current ladders (`len#payload`, `leading zeros`, `two stacks`, `longest course`, `0–255`) into `Variants` checklist items.
+3. **Grouped Checklist Parsing & UI:** Updated `scripts/parse-dsa-roadmap.mjs` to extract `group` and strip the bold prefix, added `DsaChecklistGroup` typing, and updated `DsaBlockPage.tsx` to render six captioned sub-headings with per-group completion counts.
+4. **v1/v2 → v3 Progress Migration (`dsa-roadmap-progress-v1`):** Added `scripts/checklist-remap.json`, extended `scripts/build-dsa-id-migration.mjs` to compose v1 → v2 → v3 single-hop mappings (210 iter2 migrated, 10 moved-to-cue items dropped), and bumped Zustand persist & JSON export version to `3` with strict position-clash protection.
+5. **Verification & Tests:** Added automated tests for skeleton invariants, moved cues/variants, remap/migration integrity, v1 & v2 → v3 migration without position-clash leaks, and 6-group rendering on Block A4.

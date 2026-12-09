@@ -61,7 +61,7 @@ describe('DSA + Interview Engineering (100 Days) Roadmap Application', () => {
     ).toBeInTheDocument();
 
     expect(
-      screen.getByText(/Opposite-ends two pointers/i)
+      screen.getByRole('heading', { name: /Opposite-ends two pointers/i })
     ).toBeInTheDocument();
 
     // Check concept drills exist
@@ -416,33 +416,54 @@ describe('DSA + Interview Engineering (100 Days) Roadmap Application', () => {
     expect(dsaRoadmapJson.checkpoints.map((c) => c.day)).toEqual([24, 45, 62, 82, 100]);
   });
 
-  it('validates DSA ID migration map integrity and migrates C5->C6 and D7 ticks cleanly', () => {
+  it('validates DSA ID migration map integrity and migrates v1 and v2 states cleanly to v3', () => {
     const allNewIds = new Set<string>();
-    for (const p of dsaRoadmapJson.phases) {
+    for (const p of typedDsaData.phases) {
       for (const id of p.checkableIds) allNewIds.add(id);
     }
-    for (const id of dsaRoadmapJson.appliedTrack.checkableIds) allNewIds.add(id);
-    const placement = (dsaRoadmapJson as { placementTrack?: { checkableIds: string[] } })
-      .placementTrack;
-    if (placement) {
-      for (const id of placement.checkableIds) allNewIds.add(id);
+    for (const id of typedDsaData.appliedTrack.checkableIds) allNewIds.add(id);
+    if (typedDsaData.placementTrack) {
+      for (const id of typedDsaData.placementTrack.checkableIds) allNewIds.add(id);
     }
 
-    const migration = dsaIdMigrationJson as { migrate: Record<string, string>; drop: string[] };
+    const migration = dsaIdMigrationJson as {
+      migrate: Record<string, string>;
+      drop: string[];
+      iter2?: { migrate: Record<string, string>; keep?: string[]; drop: string[] };
+    };
     expect(Object.keys(migration.migrate).length).toBeGreaterThan(0);
 
+    // Every value in dsaIdMigration.json -> migrate exists as a checkable ID in the new data
     for (const targetId of Object.values(migration.migrate)) {
       expect(allNewIds.has(targetId)).toBe(true);
     }
-
-    for (const droppedId of migration.drop) {
-      expect(allNewIds.has(droppedId)).toBe(false);
+    if (migration.iter2) {
+      for (const targetId of Object.values(migration.iter2.migrate)) {
+        expect(allNewIds.has(targetId)).toBe(true);
+      }
     }
 
-    // Verify C5->C6 shift and D7 replacement migrate without collision
-    const migrated = migrateDsaProgressRecords(
+    // Every target in scripts/checklist-remap.json exists in the new data
+    const remapPath = path.resolve(process.cwd(), 'scripts', 'checklist-remap.json');
+    const checklistRemap = JSON.parse(fs.readFileSync(remapPath, 'utf8')) as Record<
+      string,
+      Record<string, number>
+    >;
+    for (const [blockId, posMap] of Object.entries(checklistRemap)) {
+      for (const newPos of Object.values(posMap)) {
+        expect(allNewIds.has(`${blockId}-chk-${newPos}`)).toBe(true);
+      }
+    }
+
+    // Fake persisted v1 state -> v3 (composed C5->C6 + checklist restructure + no position clash leak)
+    const v1Migrated = migrateDsaProgressRecords(
       {
-        'block-c5-chk-7': true,
+        'block-a4-chk-1': true, // -> block-a4-chk-4 (variable window for longest)
+        'block-a4-chk-4': true, // dropped (moved to ladder cue); must not leak on its own
+        'block-b1-chk-7': true, // dropped (moved to ladder cue); new #7 has NO mapping -> must stay unset!
+        'block-c5-chk-1': true, // -> block-c5-chk-9 (exchange argument)
+        'block-c5-chk-4': true, // dropped (moved to ladder cue); new #4 is mapped from old #3, not #4
+        'block-c5-chk-7': true, // v1 -> c6-chk-1 -> v3 c6-chk-11 (XOR cancels pairs)
         'block-c5-ladder-1': true,
         'block-c5-ladder-4': true,
         'block-d7-ladder-2': true,
@@ -451,28 +472,182 @@ describe('DSA + Interview Engineering (100 Days) Roadmap Application', () => {
       },
       {
         'block-c5-ladder-1': 'XOR note',
-      }
+      },
+      1
     );
 
-    expect(migrated.checked['block-c6-chk-1']).toBe(true);
-    expect(migrated.checked['block-c6-ladder-1']).toBe(true);
-    expect(migrated.checked['block-c5-ladder-1']).toBe(true);
-    expect(migrated.checked['block-d4-ladder-4']).toBe(true);
-    expect(migrated.checked['block-d7-ladder-2']).toBeUndefined();
-    expect(migrated.checked['applied-sec-7-gate-1']).toBeUndefined();
-    expect(migrated.checked['block-a2-ladder-1']).toBe(true);
-    expect(migrated.notes['block-c6-ladder-1']).toBe('XOR note');
+    expect(v1Migrated.checked['block-a4-chk-4']).toBe(true);
+    expect(v1Migrated.checked['block-a4-chk-1']).toBeUndefined();
+    expect(v1Migrated.checked['block-b1-chk-7']).toBeUndefined();
+    expect(v1Migrated.checked['block-c5-chk-9']).toBe(true);
+    expect(v1Migrated.checked['block-c5-chk-1']).toBeUndefined();
+    expect(v1Migrated.checked['block-c5-chk-4']).toBeUndefined();
+    expect(v1Migrated.checked['block-c6-chk-11']).toBe(true);
+    expect(v1Migrated.checked['block-c6-chk-1']).toBeUndefined();
+    expect(v1Migrated.checked['block-c6-ladder-1']).toBe(true);
+    expect(v1Migrated.checked['block-c5-ladder-1']).toBe(true);
+    expect(v1Migrated.checked['block-d4-ladder-4']).toBe(true);
+    expect(v1Migrated.checked['block-d7-ladder-2']).toBeUndefined();
+    expect(v1Migrated.checked['applied-sec-7-gate-1']).toBeUndefined();
+    expect(v1Migrated.checked['block-a2-ladder-1']).toBe(true);
+    expect(v1Migrated.notes['block-c6-ladder-1']).toBe('XOR note');
 
-    // Verify importProgress migrates v1 exports and does not double-migrate v2 exports
+    // Position clash check in isolation: ticking ONLY dropped old #4 in A4 must NOT tick new #4
+    const clashCheck = migrateDsaProgressRecords(
+      { 'block-a4-chk-4': true, 'block-b1-chk-7': true, 'block-c5-chk-4': true },
+      {},
+      2
+    );
+    expect(clashCheck.checked['block-a4-chk-4']).toBeUndefined();
+    expect(clashCheck.checked['block-b1-chk-7']).toBeUndefined();
+    expect(clashCheck.checked['block-c5-chk-4']).toBeUndefined();
+    expect(Object.keys(clashCheck.checked)).toEqual([]);
+
+    // Fake persisted v2 state -> v3 (runs iter2 only, preserves v2 ladder IDs & remaps checklists)
+    const v2Migrated = migrateDsaProgressRecords(
+      {
+        'block-a4-chk-1': true,
+        'block-a4-chk-2': true,
+        'block-a4-chk-7': true,
+        'block-c5-chk-1': true,
+        'block-c5-chk-6': true,
+        'block-c6-chk-4': true, // unchanged position 4 -> 4
+        'block-d1-chk-6': true, // Iter1 item (LIS) -> new #9
+        'block-c5-ladder-1': true, // v2 C5 ladder #1 stays C5 ladder #1
+      },
+      {},
+      2
+    );
+
+    expect(v2Migrated.checked['block-a4-chk-4']).toBe(true);
+    expect(v2Migrated.checked['block-a4-chk-5']).toBe(true);
+    expect(v2Migrated.checked['block-a4-chk-13']).toBe(true);
+    expect(v2Migrated.checked['block-a4-chk-1']).toBeUndefined();
+    expect(v2Migrated.checked['block-c5-chk-9']).toBe(true);
+    expect(v2Migrated.checked['block-c5-chk-5']).toBe(true);
+    expect(v2Migrated.checked['block-c6-chk-4']).toBe(true);
+    expect(v2Migrated.checked['block-d1-chk-9']).toBe(true);
+    expect(v2Migrated.checked['block-c5-ladder-1']).toBe(true);
+    expect(v2Migrated.checked['block-c6-ladder-1']).toBeUndefined();
+
+    // Verify importProgress migrates v1 & v2 exports and does not double-migrate v3 exports
     useDsaProgressStore
       .getState()
-      .importProgress({ 'block-c5-ladder-1': true }, {}, [], 1);
+      .importProgress({ 'block-c5-ladder-1': true, 'block-a4-chk-1': true }, {}, [], 1);
     expect(useDsaProgressStore.getState().checked['block-c6-ladder-1']).toBe(true);
+    expect(useDsaProgressStore.getState().checked['block-a4-chk-4']).toBe(true);
 
     useDsaProgressStore
       .getState()
-      .importProgress({ 'block-c5-ladder-1': true }, {}, [], 2);
+      .importProgress({ 'block-c5-ladder-1': true, 'block-a4-chk-1': true }, {}, [], 2);
     expect(useDsaProgressStore.getState().checked['block-c5-ladder-1']).toBe(true);
     expect(useDsaProgressStore.getState().checked['block-c6-ladder-1']).toBeUndefined();
+    expect(useDsaProgressStore.getState().checked['block-a4-chk-4']).toBe(true);
+
+    useDsaProgressStore
+      .getState()
+      .importProgress({ 'block-a4-chk-1': true }, {}, [], 3);
+    expect(useDsaProgressStore.getState().checked['block-a4-chk-1']).toBe(true);
+    expect(useDsaProgressStore.getState().checked['block-a4-chk-4']).toBeUndefined();
+  });
+
+  it('enforces the 6-group checklist skeleton across all blocks A1-D7 including C6', () => {
+    const SKELETON_ORDER = ['Concept', 'Operations', 'Templates', 'Variants', 'Pitfalls', 'Proof'];
+    const blocksAtoD = typedDsaData.phases
+      .filter((p) => ['A', 'B', 'C', 'D'].includes(p.code))
+      .flatMap((p) => p.blocks);
+
+    expect(blocksAtoD.length).toBe(28);
+    expect(blocksAtoD.some((b) => b.code === 'C6')).toBe(true);
+
+    for (const block of blocksAtoD) {
+      expect(block.checklist.length).toBeGreaterThanOrEqual(10);
+      expect(block.checklist.length).toBeLessThanOrEqual(16);
+
+      const seenGroups = new Set<string>();
+      let prevOrderIndex = -1;
+
+      for (const item of block.checklist) {
+        expect(item.group).toBeDefined();
+        expect(item.group).not.toBe('Other');
+        const idx = SKELETON_ORDER.indexOf(item.group!);
+        expect(idx).toBeGreaterThanOrEqual(0);
+        expect(idx).toBeGreaterThanOrEqual(prevOrderIndex);
+        prevOrderIndex = idx;
+        seenGroups.add(item.group!);
+
+        expect(item.text).not.toContain('(was #');
+        expect(item.text).not.toContain('(new)');
+      }
+
+      for (const group of SKELETON_ORDER) {
+        expect(seenGroups.has(group)).toBe(true);
+      }
+    }
+  });
+
+  it('preserves moved problem-specific tips in matching ladder cues or Variants checklist items', () => {
+    const blockByCode = new Map(
+      typedDsaData.phases.flatMap((p) => p.blocks).map((b) => [b.code, b])
+    );
+
+    const expectedInLadderCues: [string, string][] = [
+      ['A4', 'formed == required'],
+      ['A7', 'a+b'],
+      ['A8', 'subtractive pairs'],
+      ['B1', 'old→new'],
+      ['B2', 'sentinel 0'],
+      ['B7', 'close > open'],
+      ['C1', 'skip equal failures'],
+      ['C2', 'old→new'],
+      ['C3', 'group by root'],
+      ['C5', 'restart'],
+    ];
+
+    for (const [code, phrase] of expectedInLadderCues) {
+      const block = blockByCode.get(code)!;
+      const allCues = block.practiceLadder.map((p) => p.cue || '').join(' | ').toLowerCase();
+      expect(allCues).toContain(phrase.toLowerCase());
+    }
+
+    // Problems not in their block's ladder are kept as general Variants items
+    const expectedInVariants: [string, string][] = [
+      ['A8', 'len#'],
+      ['B2', 'leading zeros'],
+      ['B2', 'two stacks'],
+      ['B4', 'longest course'],
+      ['C1', '0–255'],
+    ];
+
+    for (const [code, phrase] of expectedInVariants) {
+      const block = blockByCode.get(code)!;
+      const variantsText = block.checklist
+        .filter((c) => c.group === 'Variants')
+        .map((c) => c.text)
+        .join(' | ')
+        .toLowerCase();
+      expect(variantsText).toContain(phrase.toLowerCase());
+    }
+  });
+
+  it('renders the six checklist group headings and captions on DsaBlockPage for block A4', () => {
+    render(
+      <MemoryRouter initialEntries={['/dsa/block/block-a4']}>
+        <AppRoutes />
+      </MemoryRouter>
+    );
+
+    for (const groupName of ['Concept', 'Operations', 'Templates', 'Variants', 'Pitfalls', 'Proof']) {
+      expect(
+        screen.getByRole('heading', { level: 3, name: new RegExp(`^${groupName}$`) })
+      ).toBeInTheDocument();
+    }
+
+    expect(screen.getByText('What is this, really?')).toBeInTheDocument();
+    expect(screen.getByText('What does it cost, and when do I pick it?')).toBeInTheDocument();
+    expect(screen.getByText('What do I type without thinking?')).toBeInTheDocument();
+    expect(screen.getByText('How do I recognise it?')).toBeInTheDocument();
+    expect(screen.getByText('What will break my code?')).toBeInTheDocument();
+    expect(screen.getByText('Why does it work, and how fast?')).toBeInTheDocument();
   });
 });
