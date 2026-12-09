@@ -123,4 +123,43 @@ describe('ML Engineer & Applied Scientist Roadmap Application', () => {
     expect(useProgressStore.getState().checked[sampleNewId]).toBe(true);
     expect(useProgressStore.getState().notes[sampleNewId]).toBe('saved note');
   });
+
+  it('includes all upgraded sections, modules, and renumbered capstones while removing 2.6.2-2.6.4 duplicates', () => {
+    const sectionCodes = new Set<string>();
+    const moduleCodes = new Set<string>();
+    const capstoneHeadings = new Set<string>();
+
+    for (const lvl of roadmapJson.levels) {
+      for (const sec of lvl.sections) {
+        sectionCodes.add(sec.code);
+        for (const mod of sec.modules) {
+          moduleCodes.add(mod.code);
+        }
+      }
+      if (lvl.capstone?.rawHeading) {
+        capstoneHeadings.add(lvl.capstone.rawHeading);
+      }
+    }
+
+    // New sections exist
+    for (const code of ['0.10', '11.11', '11.12', '13.12', '15.11']) {
+      expect(sectionCodes.has(code)).toBe(true);
+    }
+
+    // Renumbered capstones
+    expect(Array.from(capstoneHeadings).some((h) => h.startsWith('0.11'))).toBe(true);
+    expect(Array.from(capstoneHeadings).some((h) => h.startsWith('11.13'))).toBe(true);
+    expect(Array.from(capstoneHeadings).some((h) => h.startsWith('13.13'))).toBe(true);
+    expect(Array.from(capstoneHeadings).some((h) => h.startsWith('15.12'))).toBe(true);
+
+    // New modules exist
+    for (const code of ['5.6.4', '5.6.5', '6.1.4', '9.3.4', '9.4.6', '11.7.4']) {
+      expect(moduleCodes.has(code)).toBe(true);
+    }
+
+    // Deleted duplicate 2.6.2-2.6.4 modules no longer exist
+    for (const code of ['2.6.2', '2.6.3', '2.6.4']) {
+      expect(moduleCodes.has(code)).toBe(false);
+    }
+  });
 });
