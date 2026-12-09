@@ -23,7 +23,7 @@ const phaseFiles = [
     themeLabel: 'EDA, feature engineering, classical ML, evaluation',
   },
   {
-    file: 'phase-03-deep-learning (1).md',
+    file: 'phase-03-deep-learning.md',
     phaseNum: 3,
     slug: 'deep-learning',
     shortName: 'Deep Learning',
