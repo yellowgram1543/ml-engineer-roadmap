@@ -2743,12 +2743,22 @@ $$
 - Bayesian optimisation for hyperparameters.
 - Calibration as a practical alternative to full Bayesian inference.
 - Cost of Bayesian methods: computation, specification, and communication.
+- Probabilistic graphical models: Bayesian networks, Markov random fields, and reading conditional independence from a graph.
+- MCMC in practice: Metropolis–Hastings intuition, NUTS, and convergence diagnostics (R-hat, effective sample size, trace plots).
+- Variational inference as optimisation: the ELBO and the speed-versus-accuracy trade-off with MCMC.
+- Probabilistic programming with PyMC: priors, likelihood, sampling, and posterior predictive checks.
+
+$$
+\log p(x)\ \ge\ \mathbb{E}_{q(z)}\!\left[\log p(x,z)-\log q(z)\right]=\text{ELBO}
+$$
 
 ### Practice tasks
 
 - Compute a posterior over a conversion rate and the probability that variant B beats A.
 - Compare a Bayesian decision rule with a frequentist test on the same simulated data.
 - Explain when you would and would not pay the cost of a full posterior.
+- Fit a hierarchical model in PyMC (e.g. conversion rate per store) and show partial pooling shrinking small-sample groups.
+- Fit the same model with NUTS and ADVI; compare posteriors and runtime.
 
 > **Module completion gate (3.7).** You can justify the choice between frequentist and Bayesian approaches for a concrete decision.
 
@@ -2945,6 +2955,7 @@ stats-infer/
 - I understand regression assumptions and uncertainty in predictions.
 - I can distinguish association from causation and state the identifying assumption.
 - I can use simulation to study a method's behaviour.
+- I can read conditional independence from a probabilistic graphical model and compare MCMC (NUTS) with variational inference (ELBO).
 
 ### Practical skills
 
@@ -3136,6 +3147,7 @@ Answer these out loud, without notes. If any answer takes more than 60 seconds, 
 | Sample size | $n\approx\dfrac{2\sigma^2(z_{1-\alpha/2}+z_{1-\beta})^2}{\Delta^2}$ |
 | MSE decomposition | $\mathrm{MSE}=\mathrm{Bias}^2+\mathrm{Variance}$ |
 | Central limit theorem | $\sqrt n(\bar X-\mu)\xrightarrow{d}\mathcal{N}(0,\sigma^2)$ |
+| Variational inference (ELBO) | $\log p(x)\ \ge\ \mathbb{E}_{q(z)}\!\left[\log p(x,z)-\log q(z)\right]=\text{ELBO}$ |
 
 ## B. Sixteen-week schedule
 

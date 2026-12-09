@@ -6,7 +6,7 @@
     "totalLevels": 20,
     "totalSections": 188,
     "totalModules": 415,
-    "totalCheckables": 4143,
+    "totalCheckables": 4150,
     "totalProjects": 26,
     "totalQuestions": 534
   },
@@ -900,7 +900,7 @@
           "mainProject": "**Statistical Inference Toolkit** with a simulated experiment study",
           "totalSections": 8,
           "totalModules": 20,
-          "checkableCount": 200,
+          "checkableCount": 207,
           "checkableIds": [
             "level-3-sec-3-1-3-1-1-modelling-counts-and-categories-item-1",
             "level-3-sec-3-1-3-1-1-modelling-counts-and-categories-item-2",
@@ -1047,10 +1047,16 @@
             "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-5",
             "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-6",
             "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-7",
+            "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-8",
+            "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-9",
+            "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-10",
+            "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-11",
             "level-3-sec-3-7-practice-practice-tasks-item-1",
             "level-3-sec-3-7-practice-practice-tasks-item-2",
             "level-3-sec-3-7-practice-practice-tasks-item-3",
-            "level-3-sec-3-7-practice-practice-tasks-gate-4",
+            "level-3-sec-3-7-practice-practice-tasks-item-4",
+            "level-3-sec-3-7-practice-practice-tasks-item-5",
+            "level-3-sec-3-7-practice-practice-tasks-gate-6",
             "level-3-sec-3-8-3-8-simulation-and-statistical-computing-checklist-item-1",
             "level-3-sec-3-8-3-8-simulation-and-statistical-computing-checklist-item-2",
             "level-3-sec-3-8-3-8-simulation-and-statistical-computing-checklist-item-3",
@@ -1092,6 +1098,7 @@
             "level-3-assess-knowledge-item-5",
             "level-3-assess-knowledge-item-6",
             "level-3-assess-knowledge-item-7",
+            "level-3-assess-knowledge-item-8",
             "level-3-assess-practical-skills-item-1",
             "level-3-assess-practical-skills-item-2",
             "level-3-assess-practical-skills-item-3",
@@ -1715,6 +1722,10 @@
                     [
                       "Central limit theorem",
                       "$\\sqrt n(\\bar X-\\mu)\\xrightarrow{d}\\mathcal{N}(0,\\sigma^2)$"
+                    ],
+                    [
+                      "Variational inference (ELBO)",
+                      "$\\log p(x)\\ \\ge\\ \\mathbb{E}_{q(z)}\\!\\left[\\log p(x,z)-\\log q(z)\\right]=\\text{ELBO}$"
                     ]
                   ]
                 }
@@ -2843,10 +2854,16 @@
         "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-5",
         "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-6",
         "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-7",
+        "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-8",
+        "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-9",
+        "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-10",
+        "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-11",
         "level-3-sec-3-7-practice-practice-tasks-item-1",
         "level-3-sec-3-7-practice-practice-tasks-item-2",
         "level-3-sec-3-7-practice-practice-tasks-item-3",
-        "level-3-sec-3-7-practice-practice-tasks-gate-4",
+        "level-3-sec-3-7-practice-practice-tasks-item-4",
+        "level-3-sec-3-7-practice-practice-tasks-item-5",
+        "level-3-sec-3-7-practice-practice-tasks-gate-6",
         "level-3-sec-3-8-3-8-simulation-and-statistical-computing-checklist-item-1",
         "level-3-sec-3-8-3-8-simulation-and-statistical-computing-checklist-item-2",
         "level-3-sec-3-8-3-8-simulation-and-statistical-computing-checklist-item-3",
@@ -2888,6 +2905,7 @@
         "level-3-assess-knowledge-item-5",
         "level-3-assess-knowledge-item-6",
         "level-3-assess-knowledge-item-7",
+        "level-3-assess-knowledge-item-8",
         "level-3-assess-practical-skills-item-1",
         "level-3-assess-practical-skills-item-2",
         "level-3-assess-practical-skills-item-3",
@@ -26112,8 +26130,28 @@
                     {
                       "id": "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-7",
                       "text": "Cost of Bayesian methods: computation, specification, and communication."
+                    },
+                    {
+                      "id": "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-8",
+                      "text": "Probabilistic graphical models: Bayesian networks, Markov random fields, and reading conditional independence from a graph."
+                    },
+                    {
+                      "id": "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-9",
+                      "text": "MCMC in practice: Metropolis–Hastings intuition, NUTS, and convergence diagnostics (R-hat, effective sample size, trace plots)."
+                    },
+                    {
+                      "id": "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-10",
+                      "text": "Variational inference as optimisation: the ELBO and the speed-versus-accuracy trade-off with MCMC."
+                    },
+                    {
+                      "id": "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-11",
+                      "text": "Probabilistic programming with PyMC: priors, likelihood, sampling, and posterior predictive checks."
                     }
                   ]
+                },
+                {
+                  "type": "math",
+                  "latex": "\\log p(x)\\ \\ge\\ \\mathbb{E}_{q(z)}\\!\\left[\\log p(x,z)-\\log q(z)\\right]=\\text{ELBO}"
                 },
                 {
                   "type": "subheading",
@@ -26136,6 +26174,14 @@
                     {
                       "id": "level-3-sec-3-7-practice-practice-tasks-item-3",
                       "text": "Explain when you would and would not pay the cost of a full posterior."
+                    },
+                    {
+                      "id": "level-3-sec-3-7-practice-practice-tasks-item-4",
+                      "text": "Fit a hierarchical model in PyMC (e.g. conversion rate per store) and show partial pooling shrinking small-sample groups."
+                    },
+                    {
+                      "id": "level-3-sec-3-7-practice-practice-tasks-item-5",
+                      "text": "Fit the same model with NUTS and ADVI; compare posteriors and runtime."
                     }
                   ]
                 },
@@ -26143,7 +26189,7 @@
                   "type": "callout",
                   "variant": "gate",
                   "text": "**Module completion gate (3.7).** You can justify the choice between frequentist and Bayesian approaches for a concrete decision.",
-                  "checkId": "level-3-sec-3-7-practice-practice-tasks-gate-4"
+                  "checkId": "level-3-sec-3-7-practice-practice-tasks-gate-6"
                 }
               ],
               "checkableIds": [
@@ -26154,10 +26200,16 @@
                 "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-5",
                 "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-6",
                 "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-7",
+                "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-8",
+                "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-9",
+                "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-10",
+                "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-11",
                 "level-3-sec-3-7-practice-practice-tasks-item-1",
                 "level-3-sec-3-7-practice-practice-tasks-item-2",
                 "level-3-sec-3-7-practice-practice-tasks-item-3",
-                "level-3-sec-3-7-practice-practice-tasks-gate-4"
+                "level-3-sec-3-7-practice-practice-tasks-item-4",
+                "level-3-sec-3-7-practice-practice-tasks-item-5",
+                "level-3-sec-3-7-practice-practice-tasks-gate-6"
               ]
             }
           ],
@@ -26169,10 +26221,16 @@
             "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-5",
             "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-6",
             "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-7",
+            "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-8",
+            "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-9",
+            "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-10",
+            "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-11",
             "level-3-sec-3-7-practice-practice-tasks-item-1",
             "level-3-sec-3-7-practice-practice-tasks-item-2",
             "level-3-sec-3-7-practice-practice-tasks-item-3",
-            "level-3-sec-3-7-practice-practice-tasks-gate-4"
+            "level-3-sec-3-7-practice-practice-tasks-item-4",
+            "level-3-sec-3-7-practice-practice-tasks-item-5",
+            "level-3-sec-3-7-practice-practice-tasks-gate-6"
           ]
         },
         {
@@ -26925,6 +26983,10 @@
                   {
                     "id": "level-3-assess-knowledge-item-7",
                     "text": "I can use simulation to study a method's behaviour."
+                  },
+                  {
+                    "id": "level-3-assess-knowledge-item-8",
+                    "text": "I can read conditional independence from a probabilistic graphical model and compare MCMC (NUTS) with variational inference (ELBO)."
                   }
                 ]
               }
@@ -27003,6 +27065,7 @@
           "level-3-assess-knowledge-item-5",
           "level-3-assess-knowledge-item-6",
           "level-3-assess-knowledge-item-7",
+          "level-3-assess-knowledge-item-8",
           "level-3-assess-practical-skills-item-1",
           "level-3-assess-practical-skills-item-2",
           "level-3-assess-practical-skills-item-3",
@@ -27161,10 +27224,16 @@
         "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-5",
         "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-6",
         "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-7",
+        "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-8",
+        "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-9",
+        "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-10",
+        "level-3-sec-3-7-3-7-bayesian-thinking-for-ml-checklist-item-11",
         "level-3-sec-3-7-practice-practice-tasks-item-1",
         "level-3-sec-3-7-practice-practice-tasks-item-2",
         "level-3-sec-3-7-practice-practice-tasks-item-3",
-        "level-3-sec-3-7-practice-practice-tasks-gate-4",
+        "level-3-sec-3-7-practice-practice-tasks-item-4",
+        "level-3-sec-3-7-practice-practice-tasks-item-5",
+        "level-3-sec-3-7-practice-practice-tasks-gate-6",
         "level-3-sec-3-8-3-8-simulation-and-statistical-computing-checklist-item-1",
         "level-3-sec-3-8-3-8-simulation-and-statistical-computing-checklist-item-2",
         "level-3-sec-3-8-3-8-simulation-and-statistical-computing-checklist-item-3",
@@ -27206,6 +27275,7 @@
         "level-3-assess-knowledge-item-5",
         "level-3-assess-knowledge-item-6",
         "level-3-assess-knowledge-item-7",
+        "level-3-assess-knowledge-item-8",
         "level-3-assess-practical-skills-item-1",
         "level-3-assess-practical-skills-item-2",
         "level-3-assess-practical-skills-item-3",
