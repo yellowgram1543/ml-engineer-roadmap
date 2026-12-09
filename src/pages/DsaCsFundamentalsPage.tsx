@@ -26,6 +26,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { DsaRoadmapData } from '../types/dsaRoadmap';
+import { DsaContentElementsView } from '../components/DsaContentElementsView';
 
 interface DsaCsFundamentalsPageProps {
   data: DsaRoadmapData;
@@ -646,6 +647,37 @@ export const DsaCsFundamentalsPage: React.FC<DsaCsFundamentalsPageProps> = ({ da
             })}
           </div>
         </section>
+
+        {/* ───────────────── COMPLETE PART 06 §7 RAPID-FIRE REFERENCE (7.1–7.5) ───────────────── */}
+        {(() => {
+          const csSection = data.appliedTrack.sections.find((s) => s.sectionNum === '7');
+          if (!csSection) return null;
+          return (
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                  <div className="text-[11px] font-mono-code font-bold uppercase tracking-wider text-purple-700">
+                    Part 06 · Section §7 Complete Rapid-Fire Reference
+                  </div>
+                  <h2 className="font-display text-2xl font-bold text-slate-900 mt-0.5">
+                    OS · DBMS · Networking · 7.4 Object-Oriented Programming · 7.5 SQL for SDE Rounds
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                    Full expanded tables from <code className="font-mono-code">part-06-applied-scientist-track.md</code> — answer each item in 45 seconds or less.
+                  </p>
+                </div>
+                <Link
+                  to="/dsa/sql"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-sky-50 border border-sky-200 px-3.5 py-2 text-xs font-semibold text-sky-800 hover:bg-sky-100 transition"
+                >
+                  <Database className="h-3.5 w-3.5" />
+                  <span>Open Full §2 SQL Playbook</span>
+                </Link>
+              </div>
+              <DsaContentElementsView elements={csSection.elements} />
+            </section>
+          );
+        })()}
       </div>
     </main>
   );

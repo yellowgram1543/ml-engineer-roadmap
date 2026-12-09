@@ -5,7 +5,7 @@
     "targets": "SDE (Generalist) · ML Engineer · Applied Scientist",
     "totalPhases": 5,
     "totalBlocks": 32,
-    "totalCheckables": 764,
+    "totalCheckables": 769,
     "totalProblems": 363,
     "totalDrills": 169,
     "totalPatterns": 22
@@ -18814,6 +18814,54 @@
               [
                 "Copy-on-write",
                 "Fork shares pages until a write"
+              ],
+              [
+                "Process states & PCB",
+                "New → Ready → Running → Waiting → Terminated; PCB holds PID, state, registers, PC, page table, open files"
+              ],
+              [
+                "CPU scheduling (FCFS, SJF, RR, Priority)",
+                "FCFS convoy effect; SJF min avg wait (starves long jobs); RR fair time-quantum; Priority needs ageing against starvation"
+              ],
+              [
+                "Paging vs segmentation",
+                "Fixed-size physical frames (no external fragmentation) vs variable-size logical segments (code, stack, heap)"
+              ],
+              [
+                "Page replacement (FIFO, LRU, Optimal, Belady)",
+                "Optimal evicts farthest-future use; LRU approximates it; FIFO can suffer Belady's anomaly (more frames → more faults)"
+              ],
+              [
+                "Internal vs external fragmentation",
+                "Wasted space inside an allocated fixed block/page vs scattered free holes between allocations too small for a request"
+              ],
+              [
+                "Critical section: three requirements",
+                "Mutual exclusion (one in CS), Progress (no outsider blocks entry), Bounded waiting (no infinite starvation)"
+              ],
+              [
+                "Peterson's solution",
+                "Two-process software mutual exclusion using `flag[2]` and `turn` (assumes sequential memory visibility)"
+              ],
+              [
+                "Producer–consumer with semaphores",
+                "`empty` (init N) + `full` (init 0) counting semaphores plus a binary `mutex` around the shared buffer"
+              ],
+              [
+                "Banker's algorithm purpose",
+                "Deadlock avoidance: grants a resource request only if the resulting state remains safe (all processes can still finish)"
+              ],
+              [
+                "Starvation vs deadlock",
+                "Deadlock = circular wait where nobody can progress; starvation = a runnable process waits indefinitely due to unfair scheduling"
+              ],
+              [
+                "System calls",
+                "Controlled trap (`syscall`) from Ring 3 user mode to Ring 0 kernel mode for I/O, process control, and memory management"
+              ],
+              [
+                "User-level vs kernel-level threads",
+                "User threads switch fast in userspace but one blocking syscall stalls all; kernel threads schedule across cores independently"
               ]
             ]
           },
@@ -18869,6 +18917,42 @@
               [
                 "N+1 query problem",
                 "One query per row instead of a join/batch"
+              ],
+              [
+                "Keys (super, candidate, primary, foreign)",
+                "Super uniquely identifies a row; candidate is minimal super; primary is the chosen non-null candidate; foreign references another table's key"
+              ],
+              [
+                "1NF / 2NF / 3NF / BCNF",
+                "1NF atomic values; 2NF no partial dependency on composite PK; 3NF no transitive dependency; BCNF every determinant is a candidate key"
+              ],
+              [
+                "Joins (inner, left, right, full, self, cross)",
+                "Inner = intersection; left/right/full preserve unmatched rows with NULLs; self joins a table to itself; cross = Cartesian product"
+              ],
+              [
+                "Clustered vs non-clustered index",
+                "Clustered orders physical table rows (1 per table, e.g. InnoDB PK); non-clustered stores key → PK/row pointer (many allowed)"
+              ],
+              [
+                "Transactions & schedule serialisability",
+                "A concurrent schedule is conflict-serialisable iff its precedence graph is acyclic (equivalent to some serial order)"
+              ],
+              [
+                "Locking (shared vs exclusive, 2PL)",
+                "Shared (S) allows concurrent reads; Exclusive (X) blocks all others; strict 2PL acquires all locks before releasing any at commit"
+              ],
+              [
+                "SQL vs NoSQL (when each)",
+                "SQL for relational schemas, joins, and ACID transactions; NoSQL for horizontal write scale, flexible documents, or wide-column time-series"
+              ],
+              [
+                "Views vs materialised views",
+                "View is a saved virtual query computed on read; materialised view persists precomputed results on disk and refreshes periodically"
+              ],
+              [
+                "Stored procedures vs triggers",
+                "Stored procedure is an explicitly invoked DB routine; trigger fires automatically on `INSERT`/`UPDATE`/`DELETE` events"
               ]
             ]
           },
@@ -18916,18 +19000,208 @@
               [
                 "Load balancer L4 vs L7",
                 "Connection-level vs request-level routing"
+              ],
+              [
+                "OSI vs TCP/IP layers + protocols",
+                "OSI 7 (App HTTP, Pres TLS, Sess, Trans TCP/UDP, Net IP, Data Link Ethernet/ARP, Phys) maps to TCP/IP 4 layers"
+              ],
+              [
+                "What happens when you type a URL",
+                "DNS lookup → TCP 3-way handshake → TLS handshake → HTTP GET → LB/App/DB → HTTP response → browser parses DOM/CSS/JS & paints"
+              ],
+              [
+                "IP addressing & subnetting basics",
+                "IPv4 = 32 bits (`a.b.c.d/prefix`); CIDR `/24` leaves 8 host bits (`2⁸−2 = 254` usable hosts); subnet mask splits network vs host"
+              ],
+              [
+                "ARP (Address Resolution Protocol)",
+                "Broadcasts on LAN to map a known IPv4 address to its Layer-2 MAC address"
+              ],
+              [
+                "NAT (Network Address Translation)",
+                "Rewrites private LAN IP:port pairs to a router's public IP:port, conserving IPv4 addresses and hiding internal hosts"
+              ],
+              [
+                "TCP flow vs congestion control",
+                "Flow control protects the receiver (`rwnd` sliding window); congestion control protects the network (`cwnd`, slow start, AIMD)"
+              ],
+              [
+                "HTTP status code families",
+                "1xx info, 2xx success (200/201/204), 3xx redirect (301/302/304), 4xx client error (400/401/403/404/429), 5xx server error (500/502/503/504)"
+              ],
+              [
+                "HTTPS & certificates",
+                "Server presents X.509 cert signed by a trusted CA; client verifies cert chain, agrees on symmetric session key via ECDHE"
+              ],
+              [
+                "Cookies vs sessions vs JWT",
+                "Cookie is browser storage sent per request; session stores state server-side behind a cookie ID; JWT is a signed stateless token"
+              ],
+              [
+                "WebSockets vs polling",
+                "Short/long polling repeatedly opens HTTP requests; WebSockets upgrade once to a persistent full-duplex TCP frame channel"
               ]
             ]
           },
           {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "7.4 Object-oriented programming",
+            "subtitle": null
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Question",
+              "Answer"
+            ],
+            "rows": [
+              [
+                "Four pillars of OOP",
+                "Encapsulation (bundle state + invariants), Abstraction (hide implementation behind interface), Inheritance (reuse/specialise), Polymorphism (one interface, many behaviours)"
+              ],
+              [
+                "Abstract class vs interface",
+                "Abstract class can hold shared state and partial implementations (is-a); interface defines a pure contract (can-do, multiple supported)"
+              ],
+              [
+                "Overloading vs overriding",
+                "Overloading = same name, different parameter signatures (compile-time polymorphism); overriding = subclass replaces parent method (runtime dispatch)"
+              ],
+              [
+                "Composition vs inheritance",
+                "Composition (\"has-a\") delegates to injected collaborators and avoids brittle deep hierarchies; prefer it over inheritance (\"is-a\")"
+              ],
+              [
+                "SOLID in one line each",
+                "**S**ingle responsibility; **O**pen for extension / closed for modification; **L**iskov substitutability; **I**nterface segregation; **D**ependency inversion"
+              ],
+              [
+                "Access modifiers",
+                "`public` (anywhere), `protected` (class + subclasses), `private` (class only); Python uses `_protected` convention and `__name` mangling"
+              ],
+              [
+                "Constructors & destructors",
+                "Constructor initialises invariants on creation (`__init__`); destructor/finaliser releases external handles (`__del__`, prefer `with` context managers)"
+              ],
+              [
+                "Diamond problem & Python MRO",
+                "Multiple inheritance ambiguity (`D(B, C)` both inheriting `A`); Python resolves it deterministically via C3 linearisation (`Class.__mro__`)"
+              ],
+              [
+                "Shallow vs deep copy",
+                "Shallow copy duplicates the outer container referencing the same inner objects; deep copy recursively clones all nested objects"
+              ],
+              [
+                "Static vs instance members",
+                "Static/class members belong to the class and are shared across all instances (`@staticmethod` / `@classmethod`); instance members live per object (`self`)"
+              ]
+            ]
+          },
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "7.5 SQL for SDE rounds",
+            "subtitle": null
+          },
+          {
+            "type": "paragraph",
+            "text": "SDE candidates must also complete **§2 (SQL)** and pass **Gate §2** — relational query fluency is tested directly in SDE-1/SDE-2 loops. In addition to the §2 set, be able to write these five classic SDE queries cold:"
+          },
+          {
+            "type": "checklist",
+            "groupType": "practice",
+            "items": [
+              {
+                "id": "applied-sec-7-num-1",
+                "text": "**Nth highest salary** (handle duplicates and missing Nth row cleanly):",
+                "kind": "numbered"
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "lang": "sql",
+            "code": "SELECT DISTINCT salary\nFROM (\n  SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\n  FROM employees\n) t\nWHERE rnk = N;"
+          },
+          {
+            "type": "checklist",
+            "groupType": "practice",
+            "items": [
+              {
+                "id": "applied-sec-7-num-2",
+                "text": "**Find duplicate emails / records:**",
+                "kind": "numbered"
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "lang": "sql",
+            "code": "SELECT email, COUNT(*) AS cnt\nFROM users\nGROUP BY email\nHAVING COUNT(*) > 1;"
+          },
+          {
+            "type": "checklist",
+            "groupType": "practice",
+            "items": [
+              {
+                "id": "applied-sec-7-num-3",
+                "text": "**Department-wise maximum salary (returning ties):**",
+                "kind": "numbered"
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "lang": "sql",
+            "code": "WITH ranked AS (\n  SELECT department_id, name, salary,\n         DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rnk\n  FROM employees\n)\nSELECT department_id, name, salary FROM ranked WHERE rnk = 1;"
+          },
+          {
+            "type": "checklist",
+            "groupType": "practice",
+            "items": [
+              {
+                "id": "applied-sec-7-num-4",
+                "text": "**Employees earning more than their manager (self-join):**",
+                "kind": "numbered"
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "lang": "sql",
+            "code": "SELECT e.name AS employee\nFROM employees e\nJOIN employees m ON e.manager_id = m.id\nWHERE e.salary > m.salary;"
+          },
+          {
+            "type": "checklist",
+            "groupType": "practice",
+            "items": [
+              {
+                "id": "applied-sec-7-num-5",
+                "text": "**Consecutive records (numbers appearing at least 3 times consecutively):**",
+                "kind": "numbered"
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "lang": "sql",
+            "code": "WITH tagged AS (\n  SELECT num,\n         LAG(num, 1) OVER (ORDER BY id) AS prev1,\n         LAG(num, 2) OVER (ORDER BY id) AS prev2\n  FROM logs\n)\nSELECT DISTINCT num FROM tagged WHERE num = prev1 AND num = prev2;"
+          },
+          {
             "type": "callout",
             "variant": "gate",
-            "text": "**Gate §7.** All three tables answered at 45 seconds per item. You can name one thing you would measure to detect a problem in each layer.",
-            "checkId": "applied-sec-7-gate-1"
+            "text": "**Gate §7.** All five subsections (7.1 OS, 7.2 DBMS, 7.3 Networking, 7.4 OOP, and 7.5 SDE SQL) answered at 45 seconds per item, plus Gate §2 passed. You can name one concrete metric or diagnostic command you would check in each layer.",
+            "checkId": "applied-sec-7-gate-6"
           }
         ],
         "checkableIds": [
-          "applied-sec-7-gate-1"
+          "applied-sec-7-num-1",
+          "applied-sec-7-num-2",
+          "applied-sec-7-num-3",
+          "applied-sec-7-num-4",
+          "applied-sec-7-num-5",
+          "applied-sec-7-gate-6"
         ]
       }
     ],
@@ -18954,7 +19228,12 @@
       "applied-sec-4-gate-1",
       "applied-sec-5-gate-1",
       "applied-sec-6-gate-16",
-      "applied-sec-7-gate-1"
+      "applied-sec-7-num-1",
+      "applied-sec-7-num-2",
+      "applied-sec-7-num-3",
+      "applied-sec-7-num-4",
+      "applied-sec-7-num-5",
+      "applied-sec-7-gate-6"
     ]
   },
   "placementTrack": {
