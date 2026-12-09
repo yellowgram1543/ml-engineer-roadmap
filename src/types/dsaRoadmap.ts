@@ -58,6 +58,21 @@ export interface DsaGate {
   text: string;
 }
 
+export type DsaChecklistGroup =
+  | 'Concept'
+  | 'Operations'
+  | 'Templates'
+  | 'Variants'
+  | 'Pitfalls'
+  | 'Proof'
+  | 'Other';
+
+export interface DsaChecklistItem {
+  id: string;
+  text: string;
+  group?: DsaChecklistGroup;
+}
+
 export interface DsaBlock {
   id: string;
   code: string;
@@ -67,7 +82,7 @@ export interface DsaBlock {
   days: string;
   objective: string;
   patternCards: DsaPatternCard[];
-  checklist: { id: string; text: string }[];
+  checklist: DsaChecklistItem[];
   conceptDrill: { question: string; answer: string }[];
   practiceLadder: DsaPracticeProblem[];
   practiceTasks: { id: string; text: string }[];

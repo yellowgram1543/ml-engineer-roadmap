@@ -437,13 +437,17 @@ function parseBlockSection(blockHeading, blockLines, phaseId, phaseName, allChec
     // Learn checklist
     if (subH.includes('checklist') || subH.includes('learn')) {
       let chkCounter = 0;
+      const groupRe = /^\*\*(Concept|Operations|Templates|Variants|Pitfalls|Proof)\*\*\s*—\s*/;
       for (const line of sub.lines) {
         const trimmed = line.trim();
         if (trimmed.startsWith('- [ ]') || trimmed.startsWith('- [x]') || trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
           chkCounter++;
-          const text = trimmed.replace(/^[-*]\s*(?:\[[ xX]\]\s*)?/, '').trim();
+          const rawText = trimmed.replace(/^[-*]\s*(?:\[[ xX]\]\s*)?/, '').trim();
+          const groupMatch = rawText.match(groupRe);
+          const group = groupMatch ? groupMatch[1] : 'Other';
+          const text = groupMatch ? rawText.slice(groupMatch[0].length).trim() : rawText;
           const cid = `${id}-chk-${chkCounter}`;
-          checklist.push({ id: cid, text });
+          checklist.push({ id: cid, text, group });
           blockCheckables.push(cid);
           allCheckableIds.push(cid);
         }
@@ -970,12 +974,14 @@ function buildDsaRoadmap() {
   let totalBlocks = 0;
   let totalProblems = 0;
   let totalDrills = 0;
+  let totalChecklists = 0;
 
   for (const p of phases) {
     totalBlocks += p.blocks.length;
     for (const b of p.blocks) {
       totalProblems += b.practiceLadder.length + b.practiceTasks.length;
       totalDrills += b.conceptDrill.length;
+      totalChecklists += b.checklist.length;
     }
   }
 
@@ -1011,6 +1017,7 @@ function buildDsaRoadmap() {
   console.log(`DSA Roadmap successfully parsed!`);
   console.log(`- Phases: ${phases.length}`);
   console.log(`- Total Blocks: ${totalBlocks}`);
+  console.log(`- Total Checklist Items: ${totalChecklists}`);
   console.log(`- Total Practice Problems: ${totalProblems}`);
   console.log(`- Total Concept Drills: ${totalDrills}`);
   console.log(`- Total Patterns: ${dsaData.meta.totalPatterns}`);

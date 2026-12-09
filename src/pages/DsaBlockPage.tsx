@@ -38,6 +38,15 @@ const TIER_COLORS: Record<string, string> = {
   Challenge: 'bg-purple-100 text-purple-800 border-purple-200',
 };
 
+const CHECKLIST_GROUPS: { key: string; caption: string }[] = [
+  { key: 'Concept', caption: 'What is this, really?' },
+  { key: 'Operations', caption: 'What does it cost, and when do I pick it?' },
+  { key: 'Templates', caption: 'What do I type without thinking?' },
+  { key: 'Variants', caption: 'How do I recognise it?' },
+  { key: 'Pitfalls', caption: 'What will break my code?' },
+  { key: 'Proof', caption: 'Why does it work, and how fast?' },
+];
+
 export const DsaBlockPage: React.FC<DsaBlockPageProps> = ({ data }) => {
   const { blockId } = useParams<{ blockId: string }>();
 
@@ -268,61 +277,103 @@ export const DsaBlockPage: React.FC<DsaBlockPageProps> = ({ data }) => {
         )}
 
         {/* ───────────────── LEARN CHECKLIST ───────────────── */}
-        {currentBlock.checklist && currentBlock.checklist.length > 0 && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-                <h2 className="font-display text-lg font-bold text-slate-900">
-                  Learn — Core Checklist
-                </h2>
-              </div>
-              <span className="text-xs font-mono-code text-slate-500">
-                {currentBlock.checklist.filter((c) => checked[c.id]).length} / {currentBlock.checklist.length} cleared
-              </span>
-            </div>
+        {currentBlock.checklist && currentBlock.checklist.length > 0 && (() => {
+          const groupedSections = [
+            ...CHECKLIST_GROUPS.map((meta) => ({
+              key: meta.key,
+              caption: meta.caption,
+              items: currentBlock!.checklist.filter((item) => item.group === meta.key),
+            })),
+            {
+              key: 'Other',
+              caption: '',
+              items: currentBlock!.checklist.filter(
+                (item) => !item.group || !CHECKLIST_GROUPS.some((g) => g.key === item.group)
+              ),
+            },
+          ].filter((section) => section.items.length > 0);
 
-            <ul className="space-y-2">
-              {currentBlock.checklist.map((item) => {
-                const isDone = !!checked[item.id];
-                return (
-                  <li key={item.id}>
-                    <label
-                      className={`group flex items-start gap-3 rounded-xl p-3 cursor-pointer select-none transition-all ${
-                        isDone
-                          ? 'bg-slate-50 text-slate-400'
-                          : 'bg-white hover:bg-slate-50 text-slate-800 border border-slate-100 hover:border-slate-200 shadow-2xs'
-                      }`}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={isDone}
-                        onChange={() => toggleItem(item.id)}
-                        className="sr-only"
-                      />
-                      <span
-                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all ${
-                          isDone
-                            ? 'border-emerald-600 bg-emerald-600 text-white shadow-xs'
-                            : 'border-slate-300 bg-white group-hover:border-emerald-600'
-                        }`}
-                      >
-                        {isDone && <Check className="h-3.5 w-3.5 stroke-[2.75]" />}
-                      </span>
-                      <span
-                        className={`text-[14px] leading-relaxed transition-colors ${
-                          isDone ? 'line-through text-slate-400' : 'text-slate-700'
-                        }`}
-                      >
-                        <RichText text={item.text} />
-                      </span>
-                    </label>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
+          return (
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+                  <h2 className="font-display text-lg font-bold text-slate-900">
+                    Learn — Core Checklist
+                  </h2>
+                </div>
+                <span className="text-xs font-mono-code text-slate-500">
+                  {currentBlock.checklist.filter((c) => checked[c.id]).length} / {currentBlock.checklist.length} cleared
+                </span>
+              </div>
+
+              <div className="space-y-5">
+                {groupedSections.map((section) => {
+                  const doneInGroup = section.items.filter((item) => checked[item.id]).length;
+                  return (
+                    <div key={section.key} className="space-y-2">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-100 pb-1.5">
+                        <div className="flex flex-wrap items-baseline gap-2">
+                          <h3 className="font-display text-sm font-bold text-slate-900">
+                            {section.key}
+                          </h3>
+                          {section.caption && (
+                            <span className="text-xs text-slate-500">
+                              {section.caption}
+                            </span>
+                          )}
+                        </div>
+                        <span className="text-xs font-mono-code font-semibold text-slate-500">
+                          {section.key} {doneInGroup}/{section.items.length}
+                        </span>
+                      </div>
+
+                      <ul className="space-y-2">
+                        {section.items.map((item) => {
+                          const isDone = !!checked[item.id];
+                          return (
+                            <li key={item.id}>
+                              <label
+                                className={`group flex items-start gap-3 rounded-xl p-3 cursor-pointer select-none transition-all ${
+                                  isDone
+                                    ? 'bg-slate-50 text-slate-400'
+                                    : 'bg-white hover:bg-slate-50 text-slate-800 border border-slate-100 hover:border-slate-200 shadow-2xs'
+                                }`}
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={isDone}
+                                  onChange={() => toggleItem(item.id)}
+                                  className="sr-only"
+                                />
+                                <span
+                                  className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all ${
+                                    isDone
+                                      ? 'border-emerald-600 bg-emerald-600 text-white shadow-xs'
+                                      : 'border-slate-300 bg-white group-hover:border-emerald-600'
+                                  }`}
+                                >
+                                  {isDone && <Check className="h-3.5 w-3.5 stroke-[2.75]" />}
+                                </span>
+                                <span
+                                  className={`text-[14px] leading-relaxed transition-colors ${
+                                    isDone ? 'line-through text-slate-400' : 'text-slate-700'
+                                  }`}
+                                >
+                                  <RichText text={item.text} />
+                                </span>
+                              </label>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })()}
 
         {/* ───────────────── CONCEPT DRILL (ACTIVE RECALL) ───────────────── */}
         {currentBlock.conceptDrill && currentBlock.conceptDrill.length > 0 && (
