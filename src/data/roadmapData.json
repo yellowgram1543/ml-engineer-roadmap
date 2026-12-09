@@ -4,11 +4,11 @@
     "subtitle": "19 levels across 7 phases — from software fundamentals to research & production",
     "totalPhases": 7,
     "totalLevels": 20,
-    "totalSections": 191,
-    "totalModules": 429,
-    "totalCheckables": 4267,
+    "totalSections": 192,
+    "totalModules": 432,
+    "totalCheckables": 4287,
     "totalProjects": 26,
-    "totalQuestions": 551
+    "totalQuestions": 554
   },
   "phases": [
     {
@@ -11820,9 +11820,9 @@
           "duration": "4–5 weeks",
           "difficulty": "Advanced → Expert",
           "mainProject": "**`mlops-platform`** — one model, full lifecycle, operated for two weeks",
-          "totalSections": 10,
-          "totalModules": 20,
-          "checkableCount": 204,
+          "totalSections": 11,
+          "totalModules": 23,
+          "checkableCount": 224,
           "checkableIds": [
             "level-15-sec-15-1-15-1-1-non-functional-requirements-item-1",
             "level-15-sec-15-1-15-1-1-non-functional-requirements-item-2",
@@ -11987,6 +11987,25 @@
             "level-15-sec-15-10-practice-practice-tasks-item-1",
             "level-15-sec-15-10-practice-practice-tasks-item-2",
             "level-15-sec-15-10-practice-practice-tasks-gate-3",
+            "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-1",
+            "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-2",
+            "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-3",
+            "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-4",
+            "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-5",
+            "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-6",
+            "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-7",
+            "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-8",
+            "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-1",
+            "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-2",
+            "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-3",
+            "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-4",
+            "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-5",
+            "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-6",
+            "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-1",
+            "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-2",
+            "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-3",
+            "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-4",
+            "level-15-sec-15-11-15-11-3-infrastructure-as-code-gate-5",
             "level-15-cap-a-functional-requirements-item-1",
             "level-15-cap-a-functional-requirements-item-2",
             "level-15-cap-a-functional-requirements-item-3",
@@ -12019,6 +12038,7 @@
             "level-15-assess-knowledge-item-7",
             "level-15-assess-knowledge-item-8",
             "level-15-assess-knowledge-item-9",
+            "level-15-assess-knowledge-item-10",
             "level-15-assess-practical-skills-item-1",
             "level-15-assess-practical-skills-item-2",
             "level-15-assess-practical-skills-item-3",
@@ -12420,6 +12440,12 @@
                     "Private or laptop-only",
                     "Public repo with README per 17.3 template, Dockerfile, CI green",
                     "Public repo with README per 17.3 template, Dockerfile, CI green; served behind a live API or demo"
+                  ],
+                  [
+                    "**Cloud**",
+                    "Local-only or click-ops",
+                    "Deployed on a real cloud via IaC with cost report",
+                    "Deployed on a real cloud via IaC; cost report and teardown proof"
                   ]
                 ]
               },
@@ -12546,6 +12572,10 @@
                   {
                     "id": "phase-6-assessment-knowledge-checklist-item-9",
                     "text": "I can manage secrets, PII, retention, and audit requirements."
+                  },
+                  {
+                    "id": "phase-6-assessment-knowledge-checklist-item-10",
+                    "text": "I can run training and serving on a real cloud with Kubernetes, Terraform IaC, cost alerts, and clean teardown."
                   }
                 ]
               },
@@ -12560,27 +12590,27 @@
                 "groupType": "study",
                 "items": [
                   {
-                    "id": "phase-6-assessment-knowledge-checklist-item-10",
+                    "id": "phase-6-assessment-knowledge-checklist-item-11",
                     "text": "I can run the seven-step design frame under time pressure."
                   },
                   {
-                    "id": "phase-6-assessment-knowledge-checklist-item-11",
+                    "id": "phase-6-assessment-knowledge-checklist-item-12",
                     "text": "I can estimate QPS, storage, memory, and cost aloud."
                   },
                   {
-                    "id": "phase-6-assessment-knowledge-checklist-item-12",
+                    "id": "phase-6-assessment-knowledge-checklist-item-13",
                     "text": "I can design multi-stage retrieval and ranking."
                   },
                   {
-                    "id": "phase-6-assessment-knowledge-checklist-item-13",
+                    "id": "phase-6-assessment-knowledge-checklist-item-14",
                     "text": "I can define degradation ladders for every dependency."
                   },
                   {
-                    "id": "phase-6-assessment-knowledge-checklist-item-14",
+                    "id": "phase-6-assessment-knowledge-checklist-item-15",
                     "text": "I can build and defend a cost model."
                   },
                   {
-                    "id": "phase-6-assessment-knowledge-checklist-item-15",
+                    "id": "phase-6-assessment-knowledge-checklist-item-16",
                     "text": "I can articulate what breaks at 10× and 100×."
                   }
                 ]
@@ -12700,6 +12730,7 @@
           "phase-6-assessment-knowledge-checklist-item-13",
           "phase-6-assessment-knowledge-checklist-item-14",
           "phase-6-assessment-knowledge-checklist-item-15",
+          "phase-6-assessment-knowledge-checklist-item-16",
           "phase-6-assessment-practical-checklist-item-1",
           "phase-6-assessment-practical-checklist-item-2",
           "phase-6-assessment-practical-checklist-item-3",
@@ -12910,26 +12941,31 @@
                     ],
                     [
                       "8",
+                      "L15: cloud platforms (AWS/GCP), Kubernetes, Terraform IaC",
+                      "Cloud endpoint deployed and torn down via IaC"
+                    ],
+                    [
+                      "9",
                       "L15 capstone **+ cost/capacity**",
                       "`mlops-platform` complete"
                     ],
                     [
-                      "9",
+                      "10",
                       "L16: framework, requirements, estimation",
                       "Envelope calculator written"
                     ],
                     [
-                      "10",
+                      "11",
                       "L16: training and serving at scale, ranking",
                       "Two designs drafted"
                     ],
                     [
-                      "11",
+                      "12",
                       "L16: reliability, cost, worked designs",
                       "Third design + rehearsal"
                     ],
                     [
-                      "12",
+                      "13",
                       "L16 capstone **+ phase capstone**",
                       "`system-design-vault` and production system complete"
                     ]
@@ -13176,6 +13212,25 @@
         "level-15-sec-15-10-practice-practice-tasks-item-1",
         "level-15-sec-15-10-practice-practice-tasks-item-2",
         "level-15-sec-15-10-practice-practice-tasks-gate-3",
+        "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-1",
+        "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-2",
+        "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-3",
+        "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-4",
+        "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-5",
+        "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-6",
+        "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-7",
+        "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-8",
+        "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-1",
+        "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-2",
+        "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-3",
+        "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-4",
+        "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-5",
+        "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-6",
+        "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-1",
+        "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-2",
+        "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-3",
+        "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-4",
+        "level-15-sec-15-11-15-11-3-infrastructure-as-code-gate-5",
         "level-15-cap-a-functional-requirements-item-1",
         "level-15-cap-a-functional-requirements-item-2",
         "level-15-cap-a-functional-requirements-item-3",
@@ -13208,6 +13263,7 @@
         "level-15-assess-knowledge-item-7",
         "level-15-assess-knowledge-item-8",
         "level-15-assess-knowledge-item-9",
+        "level-15-assess-knowledge-item-10",
         "level-15-assess-practical-skills-item-1",
         "level-15-assess-practical-skills-item-2",
         "level-15-assess-practical-skills-item-3",
@@ -13416,6 +13472,7 @@
         "phase-6-assessment-knowledge-checklist-item-13",
         "phase-6-assessment-knowledge-checklist-item-14",
         "phase-6-assessment-knowledge-checklist-item-15",
+        "phase-6-assessment-knowledge-checklist-item-16",
         "phase-6-assessment-practical-checklist-item-1",
         "phase-6-assessment-practical-checklist-item-2",
         "phase-6-assessment-practical-checklist-item-3",
@@ -59838,7 +59895,7 @@
         "difficulty": "Advanced → Expert",
         "suggested duration": "4–5 weeks",
         "study commitment": "15–18 hrs/wk (2.5 hrs/day) part-time · ~2× faster full-time (30–35 hrs/wk)",
-        "core tools": "Docker, GitHub Actions, MLflow, DVC, FastAPI, PostgreSQL, Redis, Prometheus/Grafana, OpenTelemetry, Terraform basics",
+        "core tools": "Docker, GitHub Actions, AWS or GCP, Kubernetes, Terraform, MLflow, DVC, FastAPI, PostgreSQL, Redis, Prometheus/Grafana, OpenTelemetry",
         "main project": "**`mlops-platform`** — one model, full lifecycle, operated for two weeks",
         "final outcome": "Deploy, monitor, debug, retrain, and roll back a model without heroics — with evidence for each of those verbs."
       },
@@ -61552,12 +61609,222 @@
             "level-15-sec-15-10-practice-practice-tasks-item-2",
             "level-15-sec-15-10-practice-practice-tasks-gate-3"
           ]
+        },
+        {
+          "id": "level-15-sec-15-11",
+          "code": "15.11",
+          "title": "Cloud Platforms and Orchestration",
+          "objective": "Run training and serving on real cloud infrastructure, reproducibly and within a budget.",
+          "modules": [
+            {
+              "id": "level-15-sec-15-11-15-11-1-one-cloud-end-to-end",
+              "code": "15.11.1",
+              "title": "One cloud, end to end",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-1",
+                      "text": "Pick one: AWS (S3, IAM, SageMaker/EC2) or GCP (GCS, IAM, Vertex AI/Compute Engine)."
+                    },
+                    {
+                      "id": "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-2",
+                      "text": "Identity and access: least-privilege roles and service accounts."
+                    },
+                    {
+                      "id": "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-3",
+                      "text": "Object storage for datasets and artefacts; versioned buckets."
+                    },
+                    {
+                      "id": "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-4",
+                      "text": "A managed training job and a managed endpoint versus doing it yourself on VMs."
+                    },
+                    {
+                      "id": "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-5",
+                      "text": "GPU instance types, spot/preemptible instances, and checkpointing to survive interruption."
+                    },
+                    {
+                      "id": "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-6",
+                      "text": "Budgets, alerts, and tearing everything down."
+                    }
+                  ]
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-7",
+                      "text": "Train a model on a cloud GPU from a container image, write artefacts to object storage, and deploy an endpoint; report total cost."
+                    },
+                    {
+                      "id": "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-8",
+                      "text": "Run training on a spot instance, kill it mid-run, and resume from checkpoint."
+                    }
+                  ]
+                }
+              ],
+              "checkableIds": [
+                "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-1",
+                "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-2",
+                "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-3",
+                "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-4",
+                "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-5",
+                "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-6",
+                "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-7",
+                "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-8"
+              ]
+            },
+            {
+              "id": "level-15-sec-15-11-15-11-2-kubernetes-for-ml",
+              "code": "15.11.2",
+              "title": "Kubernetes for ML",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-1",
+                      "text": "Pods, deployments, services, config maps, and secrets."
+                    },
+                    {
+                      "id": "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-2",
+                      "text": "Resource requests and limits; GPU node pools."
+                    },
+                    {
+                      "id": "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-3",
+                      "text": "Horizontal autoscaling on CPU, GPU, or queue length."
+                    },
+                    {
+                      "id": "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-4",
+                      "text": "ML-serving layers on Kubernetes (KServe, Ray Serve) at a conceptual level."
+                    },
+                    {
+                      "id": "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-5",
+                      "text": "When Kubernetes is overkill and a managed endpoint is better."
+                    }
+                  ]
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-6",
+                      "text": "Deploy the Phase 6 model server to a local cluster (kind/minikube) with autoscaling, and load-test it."
+                    }
+                  ]
+                }
+              ],
+              "checkableIds": [
+                "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-1",
+                "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-2",
+                "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-3",
+                "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-4",
+                "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-5",
+                "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-6"
+              ]
+            },
+            {
+              "id": "level-15-sec-15-11-15-11-3-infrastructure-as-code",
+              "code": "15.11.3",
+              "title": "Infrastructure as code",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-1",
+                      "text": "Why click-ops does not scale; Terraform state, plan and apply."
+                    },
+                    {
+                      "id": "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-2",
+                      "text": "Modules and environments (dev/staging/prod)."
+                    },
+                    {
+                      "id": "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-3",
+                      "text": "Secrets management and never committing credentials."
+                    }
+                  ]
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-4",
+                      "text": "Define the bucket, IAM role and endpoint from 15.11.1 in Terraform; destroy and recreate them with one command."
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "gate",
+                  "text": "**Module completion gate (15.11).** You can deploy, scale and tear down an ML service on a real cloud, with infrastructure in code and a known cost.",
+                  "checkId": "level-15-sec-15-11-15-11-3-infrastructure-as-code-gate-5"
+                }
+              ],
+              "checkableIds": [
+                "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-1",
+                "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-2",
+                "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-3",
+                "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-4",
+                "level-15-sec-15-11-15-11-3-infrastructure-as-code-gate-5"
+              ]
+            }
+          ],
+          "checkableIds": [
+            "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-1",
+            "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-2",
+            "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-3",
+            "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-4",
+            "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-5",
+            "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-6",
+            "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-7",
+            "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-8",
+            "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-1",
+            "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-2",
+            "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-3",
+            "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-4",
+            "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-5",
+            "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-6",
+            "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-1",
+            "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-2",
+            "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-3",
+            "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-4",
+            "level-15-sec-15-11-15-11-3-infrastructure-as-code-gate-5"
+          ]
         }
       ],
       "capstone": {
         "id": "level-15-capstone",
         "title": "Level 15 Capstone: MLOps Platform",
-        "rawHeading": "15.11 — Level 15 Capstone: MLOps Platform",
+        "rawHeading": "15.12 — Level 15 Capstone: MLOps Platform",
         "subBlocks": [
           {
             "title": "Project: `mlops-platform` — one model, operated for two weeks",
@@ -61844,6 +62111,10 @@
                   [
                     "**Shipped**",
                     "Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model"
+                  ],
+                  [
+                    "**Cloud**",
+                    "Deployed on a real cloud via IaC; cost report and teardown proof"
                   ]
                 ]
               },
@@ -62032,6 +62303,20 @@
                 "question": "How do you retrain without breaking backward compatibility?",
                 "category": "Deployment and operations",
                 "type": "Debugging"
+              },
+              {
+                "id": "level-15-q-19",
+                "number": 19,
+                "question": "When is Kubernetes (with KServe or Ray Serve) worth the operational overhead versus using a managed cloud endpoint?",
+                "category": "Deployment and operations",
+                "type": "Concept"
+              },
+              {
+                "id": "level-15-q-20",
+                "number": 20,
+                "question": "Why is infrastructure as code (Terraform) preferable to click-ops for ML environments, and how do you structure dev/staging/prod state safely?",
+                "category": "Deployment and operations",
+                "type": "Concept"
               }
             ]
           },
@@ -62040,32 +62325,39 @@
             "rawHeading": "E. Security and cost",
             "questions": [
               {
-                "id": "level-15-q-19",
-                "number": 19,
-                "question": "How do you keep secrets out of images, logs, and repositories?",
-                "category": "Security and cost",
-                "type": "Concept"
-              },
-              {
-                "id": "level-15-q-20",
-                "number": 20,
-                "question": "How would you implement a user deletion request end to end?",
-                "category": "Security and cost",
-                "type": "Coding"
-              },
-              {
                 "id": "level-15-q-21",
                 "number": 21,
-                "question": "What is your cost per 1,000 predictions, and what dominates it?",
+                "question": "How do you keep secrets out of images, logs, and repositories?",
                 "category": "Security and cost",
                 "type": "Concept"
               },
               {
                 "id": "level-15-q-22",
                 "number": 22,
+                "question": "How would you implement a user deletion request end to end?",
+                "category": "Security and cost",
+                "type": "Coding"
+              },
+              {
+                "id": "level-15-q-23",
+                "number": 23,
+                "question": "What is your cost per 1,000 predictions, and what dominates it?",
+                "category": "Security and cost",
+                "type": "Concept"
+              },
+              {
+                "id": "level-15-q-24",
+                "number": 24,
                 "question": "What would you do first if the GPU bill doubled?",
                 "category": "Security and cost",
                 "type": "Concept"
+              },
+              {
+                "id": "level-15-q-25",
+                "number": 25,
+                "question": "How do spot or preemptible GPU instances cut training cost, and what checkpointing and resumption design is required to survive interruption?",
+                "category": "Security and cost",
+                "type": "Coding"
               }
             ]
           }
@@ -62092,7 +62384,10 @@
           "level-15-q-19",
           "level-15-q-20",
           "level-15-q-21",
-          "level-15-q-22"
+          "level-15-q-22",
+          "level-15-q-23",
+          "level-15-q-24",
+          "level-15-q-25"
         ]
       },
       "assessment": {
@@ -62140,6 +62435,10 @@
                   {
                     "id": "level-15-assess-knowledge-item-9",
                     "text": "I can manage secrets, PII, and audit requirements."
+                  },
+                  {
+                    "id": "level-15-assess-knowledge-item-10",
+                    "text": "I can deploy, autoscale, and tear down an ML service on a real cloud with Kubernetes and Terraform IaC within a tracked budget."
                   }
                 ]
               }
@@ -62216,6 +62515,7 @@
           "level-15-assess-knowledge-item-7",
           "level-15-assess-knowledge-item-8",
           "level-15-assess-knowledge-item-9",
+          "level-15-assess-knowledge-item-10",
           "level-15-assess-practical-skills-item-1",
           "level-15-assess-practical-skills-item-2",
           "level-15-assess-practical-skills-item-3",
@@ -62391,6 +62691,25 @@
         "level-15-sec-15-10-practice-practice-tasks-item-1",
         "level-15-sec-15-10-practice-practice-tasks-item-2",
         "level-15-sec-15-10-practice-practice-tasks-gate-3",
+        "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-1",
+        "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-2",
+        "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-3",
+        "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-4",
+        "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-5",
+        "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-6",
+        "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-7",
+        "level-15-sec-15-11-15-11-1-one-cloud-end-to-end-item-8",
+        "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-1",
+        "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-2",
+        "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-3",
+        "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-4",
+        "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-5",
+        "level-15-sec-15-11-15-11-2-kubernetes-for-ml-item-6",
+        "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-1",
+        "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-2",
+        "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-3",
+        "level-15-sec-15-11-15-11-3-infrastructure-as-code-item-4",
+        "level-15-sec-15-11-15-11-3-infrastructure-as-code-gate-5",
         "level-15-cap-a-functional-requirements-item-1",
         "level-15-cap-a-functional-requirements-item-2",
         "level-15-cap-a-functional-requirements-item-3",
@@ -62423,6 +62742,7 @@
         "level-15-assess-knowledge-item-7",
         "level-15-assess-knowledge-item-8",
         "level-15-assess-knowledge-item-9",
+        "level-15-assess-knowledge-item-10",
         "level-15-assess-practical-skills-item-1",
         "level-15-assess-practical-skills-item-2",
         "level-15-assess-practical-skills-item-3",
@@ -62433,8 +62753,8 @@
         "level-15-assess-project-item-3",
         "level-15-assess-project-gate-4"
       ],
-      "totalModules": 20,
-      "totalSections": 10
+      "totalModules": 23,
+      "totalSections": 11
     },
     {
       "id": "level-16",
@@ -75149,7 +75469,7 @@
       "phaseName": "Engineering",
       "difficulty": "Advanced → Expert",
       "duration": "1.5–2 weeks (MLOps Pipeline Build)",
-      "tools": "Docker, GitHub Actions, MLflow, DVC, FastAPI, PostgreSQL, Redis, Prometheus/Grafana, OpenTelemetry, Terraform basics",
+      "tools": "Docker, GitHub Actions, AWS or GCP, Kubernetes, Terraform, MLflow, DVC, FastAPI, PostgreSQL, Redis, Prometheus/Grafana, OpenTelemetry",
       "subBlocks": [
         {
           "title": "Project: `mlops-platform` — one model, operated for two weeks",
@@ -75436,6 +75756,10 @@
                 [
                   "**Shipped**",
                   "Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model"
+                ],
+                [
+                  "**Cloud**",
+                  "Deployed on a real cloud via IaC; cost report and teardown proof"
                 ]
               ]
             },
@@ -75982,6 +76306,12 @@
                   "Private or laptop-only",
                   "Public repo with README per 17.3 template, Dockerfile, CI green",
                   "Public repo with README per 17.3 template, Dockerfile, CI green; served behind a live API or demo"
+                ],
+                [
+                  "**Cloud**",
+                  "Local-only or click-ops",
+                  "Deployed on a real cloud via IaC with cost report",
+                  "Deployed on a real cloud via IaC; cost report and teardown proof"
                 ]
               ]
             },
@@ -81438,6 +81768,20 @@
               "question": "How do you retrain without breaking backward compatibility?",
               "category": "Deployment and operations",
               "type": "Debugging"
+            },
+            {
+              "id": "level-15-q-19",
+              "number": 19,
+              "question": "When is Kubernetes (with KServe or Ray Serve) worth the operational overhead versus using a managed cloud endpoint?",
+              "category": "Deployment and operations",
+              "type": "Concept"
+            },
+            {
+              "id": "level-15-q-20",
+              "number": 20,
+              "question": "Why is infrastructure as code (Terraform) preferable to click-ops for ML environments, and how do you structure dev/staging/prod state safely?",
+              "category": "Deployment and operations",
+              "type": "Concept"
             }
           ]
         },
@@ -81446,32 +81790,39 @@
           "rawHeading": "E. Security and cost",
           "questions": [
             {
-              "id": "level-15-q-19",
-              "number": 19,
-              "question": "How do you keep secrets out of images, logs, and repositories?",
-              "category": "Security and cost",
-              "type": "Concept"
-            },
-            {
-              "id": "level-15-q-20",
-              "number": 20,
-              "question": "How would you implement a user deletion request end to end?",
-              "category": "Security and cost",
-              "type": "Coding"
-            },
-            {
               "id": "level-15-q-21",
               "number": 21,
-              "question": "What is your cost per 1,000 predictions, and what dominates it?",
+              "question": "How do you keep secrets out of images, logs, and repositories?",
               "category": "Security and cost",
               "type": "Concept"
             },
             {
               "id": "level-15-q-22",
               "number": 22,
+              "question": "How would you implement a user deletion request end to end?",
+              "category": "Security and cost",
+              "type": "Coding"
+            },
+            {
+              "id": "level-15-q-23",
+              "number": 23,
+              "question": "What is your cost per 1,000 predictions, and what dominates it?",
+              "category": "Security and cost",
+              "type": "Concept"
+            },
+            {
+              "id": "level-15-q-24",
+              "number": 24,
               "question": "What would you do first if the GPU bill doubled?",
               "category": "Security and cost",
               "type": "Concept"
+            },
+            {
+              "id": "level-15-q-25",
+              "number": 25,
+              "question": "How do spot or preemptible GPU instances cut training cost, and what checkpointing and resumption design is required to survive interruption?",
+              "category": "Security and cost",
+              "type": "Coding"
             }
           ]
         }
@@ -81498,7 +81849,10 @@
         "level-15-q-19",
         "level-15-q-20",
         "level-15-q-21",
-        "level-15-q-22"
+        "level-15-q-22",
+        "level-15-q-23",
+        "level-15-q-24",
+        "level-15-q-25"
       ]
     },
     {

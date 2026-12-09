@@ -45,7 +45,7 @@
 
 | Level | Title | Sections | Duration | Capstone |
 |---|---|---|---|---|
-| [L15](#level-15--end-to-end-ml-engineering-and-mlops) | End-to-End ML Engineering and MLOps | 15.1 – 15.11 | 6–8 weeks | `mlops-platform` — a model in production with full lifecycle |
+| [L15](#level-15--end-to-end-ml-engineering-and-mlops) | End-to-End ML Engineering and MLOps | 15.1 – 15.12 | 5–6 weeks | `mlops-platform` — a model in production with full lifecycle |
 | [L16](#level-16--ml-systems-and-scalability) | ML Systems and Scalability | 16.1 – 16.11 | 6–8 weeks | `system-design-vault` — three full designs + one load-tested build |
 | [Phase capstone](#phase-6-capstone--production-ml-system) | Integration project | — | 2–3 weeks | A production-grade system with an incident report |
 
@@ -61,9 +61,9 @@
 |---|---|
 | **Level** | 15 — End-to-End ML Engineering and MLOps |
 | **Difficulty** | Advanced → Expert |
-| **Suggested duration** | 6–8 weeks |
+| **Suggested duration** | 5–6 weeks |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
-| **Core tools** | Docker, GitHub Actions, MLflow, DVC, FastAPI, PostgreSQL, Redis, Prometheus/Grafana, OpenTelemetry, Terraform basics |
+| **Core tools** | Docker, GitHub Actions, AWS or GCP, Kubernetes, Terraform, MLflow, DVC, FastAPI, PostgreSQL, Redis, Prometheus/Grafana, OpenTelemetry |
 | **Main project** | **`mlops-platform`** — one model, full lifecycle, operated for two weeks |
 | **Final outcome** | Deploy, monitor, debug, retrain, and roll back a model without heroics — with evidence for each of those verbs. |
 
@@ -476,7 +476,57 @@ $$
 
 ---
 
-## 15.11 — Level 15 Capstone: MLOps Platform
+## 15.11 — Cloud Platforms and Orchestration
+
+**Objective.** Run training and serving on real cloud infrastructure, reproducibly and within a budget.
+
+### Module 15.11.1 — One cloud, end to end
+
+- Pick one: AWS (S3, IAM, SageMaker/EC2) or GCP (GCS, IAM, Vertex AI/Compute Engine).
+- Identity and access: least-privilege roles and service accounts.
+- Object storage for datasets and artefacts; versioned buckets.
+- A managed training job and a managed endpoint versus doing it yourself on VMs.
+- GPU instance types, spot/preemptible instances, and checkpointing to survive interruption.
+- Budgets, alerts, and tearing everything down.
+
+**Practice tasks**
+
+- Train a model on a cloud GPU from a container image, write artefacts to object storage, and deploy an endpoint; report total cost.
+- Run training on a spot instance, kill it mid-run, and resume from checkpoint.
+
+---
+
+### Module 15.11.2 — Kubernetes for ML
+
+- Pods, deployments, services, config maps, and secrets.
+- Resource requests and limits; GPU node pools.
+- Horizontal autoscaling on CPU, GPU, or queue length.
+- ML-serving layers on Kubernetes (KServe, Ray Serve) at a conceptual level.
+- When Kubernetes is overkill and a managed endpoint is better.
+
+**Practice tasks**
+
+- Deploy the Phase 6 model server to a local cluster (kind/minikube) with autoscaling, and load-test it.
+
+---
+
+### Module 15.11.3 — Infrastructure as code
+
+- Why click-ops does not scale; Terraform state, plan and apply.
+- Modules and environments (dev/staging/prod).
+- Secrets management and never committing credentials.
+
+**Practice tasks**
+
+- Define the bucket, IAM role and endpoint from 15.11.1 in Terraform; destroy and recreate them with one command.
+
+---
+
+> **Module completion gate (15.11).** You can deploy, scale and tear down an ML service on a real cloud, with infrastructure in code and a known cost.
+
+---
+
+## 15.12 — Level 15 Capstone: MLOps Platform
 
 ### Project: `mlops-platform` — one model, operated for two weeks
 
@@ -598,6 +648,7 @@ mlops-platform/
 | **Operability** | Runbooks that another person used successfully |
 | **Documentation** | Design doc, SLO doc, and incident report |
 | **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
+| **Cloud** | Deployed on a real cloud via IaC; cost report and teardown proof |
 
 > Level 15 is complete when someone else can operate your system for a week without escalating to you.
 
@@ -634,6 +685,8 @@ mlops-platform/
 - Walk me through your alerting philosophy.
 - Your p95 doubled overnight with no deploy. What do you check, in order?
 - How do you retrain without breaking backward compatibility?
+- When is Kubernetes (with KServe or Ray Serve) worth the operational overhead versus using a managed cloud endpoint?
+- Why is infrastructure as code (Terraform) preferable to click-ops for ML environments, and how do you structure dev/staging/prod state safely?
 
 ### E. Security and cost
 
@@ -641,6 +694,7 @@ mlops-platform/
 - How would you implement a user deletion request end to end?
 - What is your cost per 1,000 predictions, and what dominates it?
 - What would you do first if the GPU bill doubled?
+- How do spot or preemptible GPU instances cut training cost, and what checkpointing and resumption design is required to survive interruption?
 
 ### Interview readiness standard
 
@@ -665,6 +719,7 @@ mlops-platform/
 - I can retrain on drift with human approval.
 - I can test ML systems beyond model accuracy.
 - I can manage secrets, PII, and audit requirements.
+- I can deploy, autoscale, and tear down an ML service on a real cloud with Kubernetes and Terraform IaC within a tracked budget.
 
 ### Practical skills
 
@@ -1293,6 +1348,7 @@ client ─► gateway ─► service (canary / blue-green) ◄──────
 | **Economics** | Unknown cost | Cost per prediction | Cost model with sensitivity and a saving plan |
 | **Handover** | README | Runbooks | A teammate operated it for a week without escalation |
 | **Shipped** | Private or laptop-only | Public repo with README per 17.3 template, Dockerfile, CI green | Public repo with README per 17.3 template, Dockerfile, CI green; served behind a live API or demo |
+| **Cloud** | Local-only or click-ops | Deployed on a real cloud via IaC with cost report | Deployed on a real cloud via IaC; cost report and teardown proof |
 
 **Pass mark.** At least 3 in every dimension, with **Operations**, **Reliability**, and **Economics** at 4 or above.
 
@@ -1325,6 +1381,7 @@ Complete this before starting Phase 7 (Career preparation).
 - I can retrain on drift evidence with approval.
 - I can test data, model behaviour, and contracts in CI.
 - I can manage secrets, PII, retention, and audit requirements.
+- I can run training and serving on a real cloud with Kubernetes, Terraform IaC, cost alerts, and clean teardown.
 
 **Systems (L16)**
 
@@ -1399,7 +1456,7 @@ Answer these out loud, without notes. If any answer takes over 60 seconds, revis
 | Retry amplification | attempts × QPS = load on the dependency |
 | Autoscale headroom | max(peak × 1.5, current + surge) |
 
-## C. Twelve-week schedule
+## C. Thirteen-week schedule
 
 | Weeks | Focus | Milestone |
 |---|---|---|
@@ -1410,11 +1467,12 @@ Answer these out loud, without notes. If any answer takes over 60 seconds, revis
 | 5 | L15: deployment strategies, canary, rollback | Canary and rollback executed |
 | 6 | L15: monitoring, tracing, alerting | Four signal types live |
 | 7 | L15: retraining, drift, security, testing | Drift-triggered retrain with approval |
-| 8 | L15 capstone **+ cost/capacity** | `mlops-platform` complete |
-| 9 | L16: framework, requirements, estimation | Envelope calculator written |
-| 10 | L16: training and serving at scale, ranking | Two designs drafted |
-| 11 | L16: reliability, cost, worked designs | Third design + rehearsal |
-| 12 | L16 capstone **+ phase capstone** | `system-design-vault` and production system complete |
+| 8 | L15: cloud platforms (AWS/GCP), Kubernetes, Terraform IaC | Cloud endpoint deployed and torn down via IaC |
+| 9 | L15 capstone **+ cost/capacity** | `mlops-platform` complete |
+| 10 | L16: framework, requirements, estimation | Envelope calculator written |
+| 11 | L16: training and serving at scale, ranking | Two designs drafted |
+| 12 | L16: reliability, cost, worked designs | Third design + rehearsal |
+| 13 | L16 capstone **+ phase capstone** | `system-design-vault` and production system complete |
 
 > Do not skip the load test or the induced incident. They are the two exercises that convert theory into something you can talk about convincingly under questioning.
 
