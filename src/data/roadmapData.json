@@ -5,10 +5,10 @@
     "totalPhases": 7,
     "totalLevels": 20,
     "totalSections": 188,
-    "totalModules": 418,
-    "totalCheckables": 4177,
+    "totalModules": 420,
+    "totalCheckables": 4195,
     "totalProjects": 26,
-    "totalQuestions": 539
+    "totalQuestions": 542
   },
   "phases": [
     {
@@ -5835,8 +5835,8 @@
           "difficulty": "Advanced",
           "mainProject": "**`arch-zoo`** — five architectures, one task, one controlled comparison",
           "totalSections": 10,
-          "totalModules": 26,
-          "checkableCount": 243,
+          "totalModules": 28,
+          "checkableCount": 261,
           "checkableIds": [
             "level-9-sec-9-1-9-1-1-the-four-questions-before-any-architecture-choice-item-1",
             "level-9-sec-9-1-9-1-1-the-four-questions-before-any-architecture-choice-item-2",
@@ -5901,7 +5901,14 @@
             "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-5",
             "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-6",
             "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-7",
-            "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-gate-8",
+            "level-9-sec-9-3-9-3-4-state-space-models-item-1",
+            "level-9-sec-9-3-9-3-4-state-space-models-item-2",
+            "level-9-sec-9-3-9-3-4-state-space-models-item-3",
+            "level-9-sec-9-3-9-3-4-state-space-models-item-4",
+            "level-9-sec-9-3-9-3-4-state-space-models-item-5",
+            "level-9-sec-9-3-9-3-4-state-space-models-item-6",
+            "level-9-sec-9-3-9-3-4-state-space-models-item-7",
+            "level-9-sec-9-3-9-3-4-state-space-models-gate-8",
             "level-9-sec-9-4-9-4-1-scaled-dot-product-attention-item-1",
             "level-9-sec-9-4-9-4-1-scaled-dot-product-attention-item-2",
             "level-9-sec-9-4-9-4-1-scaled-dot-product-attention-item-3",
@@ -5939,7 +5946,14 @@
             "level-9-sec-9-4-9-4-5-efficient-attention-item-6",
             "level-9-sec-9-4-9-4-5-efficient-attention-item-7",
             "level-9-sec-9-4-9-4-5-efficient-attention-item-8",
-            "level-9-sec-9-4-9-4-5-efficient-attention-gate-9",
+            "level-9-sec-9-4-9-4-6-mixture-of-experts-item-1",
+            "level-9-sec-9-4-9-4-6-mixture-of-experts-item-2",
+            "level-9-sec-9-4-9-4-6-mixture-of-experts-item-3",
+            "level-9-sec-9-4-9-4-6-mixture-of-experts-item-4",
+            "level-9-sec-9-4-9-4-6-mixture-of-experts-item-5",
+            "level-9-sec-9-4-9-4-6-mixture-of-experts-item-6",
+            "level-9-sec-9-4-9-4-6-mixture-of-experts-item-7",
+            "level-9-sec-9-4-9-4-6-mixture-of-experts-gate-8",
             "level-9-sec-9-5-9-5-1-autoencoders-and-vaes-item-1",
             "level-9-sec-9-5-9-5-1-autoencoders-and-vaes-item-2",
             "level-9-sec-9-5-9-5-1-autoencoders-and-vaes-item-3",
@@ -5984,6 +5998,8 @@
             "level-9-sec-9-7-9-7-1-scaling-laws-item-5",
             "level-9-sec-9-7-9-7-1-scaling-laws-item-6",
             "level-9-sec-9-7-9-7-1-scaling-laws-item-7",
+            "level-9-sec-9-7-9-7-1-scaling-laws-item-8",
+            "level-9-sec-9-7-9-7-1-scaling-laws-item-9",
             "level-9-sec-9-7-9-7-2-choosing-a-model-for-a-constraint-item-1",
             "level-9-sec-9-7-9-7-2-choosing-a-model-for-a-constraint-item-2",
             "level-9-sec-9-7-9-7-2-choosing-a-model-for-a-constraint-item-3",
@@ -6063,6 +6079,7 @@
             "level-9-cap-d-stretch-goals-item-3",
             "level-9-cap-d-stretch-goals-item-4",
             "level-9-cap-d-stretch-goals-item-5",
+            "level-9-cap-d-stretch-goals-item-6",
             "level-9-cap-e-acceptance-criteria-gate-1",
             "level-9-assess-knowledge-item-1",
             "level-9-assess-knowledge-item-2",
@@ -6072,6 +6089,7 @@
             "level-9-assess-knowledge-item-6",
             "level-9-assess-knowledge-item-7",
             "level-9-assess-knowledge-item-8",
+            "level-9-assess-knowledge-item-9",
             "level-9-assess-practical-skills-item-1",
             "level-9-assess-practical-skills-item-2",
             "level-9-assess-practical-skills-item-3",
@@ -6758,6 +6776,14 @@
                     [
                       "Scaling law",
                       "$L(N,D)\\approx aN^{-\\alpha}+bD^{-\\beta}+L_\\infty$"
+                    ],
+                    [
+                      "Compute-optimal (Chinchilla)",
+                      "$C \\approx 6ND$ ($\\approx 20$ tokens per parameter)"
+                    ],
+                    [
+                      "Sparse Mixture of Experts",
+                      "$y=\\sum_{i\\in\\text{TopK}(g(x))} g_i(x)\\,E_i(x),\\ g(x)=\\operatorname{softmax}(W_g x)$"
                     ]
                   ]
                 }
@@ -6822,23 +6848,28 @@
                     ],
                     [
                       "9",
-                      "L9: CNNs, backbones, sequence models",
-                      "CNN and RNN trained and compared"
+                      "L9: CNNs, backbones, sequence models & SSMs",
+                      "CNN, RNN, and SSM compared"
                     ],
                     [
                       "10",
-                      "L9: attention and transformers from scratch",
-                      "Transformer block matches reference"
+                      "L9: attention, transformers & Mixture of Experts",
+                      "Transformer & MoE block match reference"
                     ],
                     [
                       "11",
-                      "L9: generative architectures, GNNs, scaling",
+                      "L9: generative architectures, GNNs, Chinchilla scaling",
                       "Generative model trained"
                     ],
                     [
                       "12",
-                      "L9: compression, fair comparison **+ L9 capstone + phase capstone**",
-                      "`arch-zoo` and `deep-bench` complete"
+                      "L9: compression, fair comparison **+ L9 capstone**",
+                      "`arch-zoo` complete"
+                    ],
+                    [
+                      "13",
+                      "Phase capstone and defence",
+                      "`deep-bench` passes rubric"
                     ]
                   ]
                 },
@@ -7468,7 +7499,14 @@
         "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-5",
         "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-6",
         "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-7",
-        "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-gate-8",
+        "level-9-sec-9-3-9-3-4-state-space-models-item-1",
+        "level-9-sec-9-3-9-3-4-state-space-models-item-2",
+        "level-9-sec-9-3-9-3-4-state-space-models-item-3",
+        "level-9-sec-9-3-9-3-4-state-space-models-item-4",
+        "level-9-sec-9-3-9-3-4-state-space-models-item-5",
+        "level-9-sec-9-3-9-3-4-state-space-models-item-6",
+        "level-9-sec-9-3-9-3-4-state-space-models-item-7",
+        "level-9-sec-9-3-9-3-4-state-space-models-gate-8",
         "level-9-sec-9-4-9-4-1-scaled-dot-product-attention-item-1",
         "level-9-sec-9-4-9-4-1-scaled-dot-product-attention-item-2",
         "level-9-sec-9-4-9-4-1-scaled-dot-product-attention-item-3",
@@ -7506,7 +7544,14 @@
         "level-9-sec-9-4-9-4-5-efficient-attention-item-6",
         "level-9-sec-9-4-9-4-5-efficient-attention-item-7",
         "level-9-sec-9-4-9-4-5-efficient-attention-item-8",
-        "level-9-sec-9-4-9-4-5-efficient-attention-gate-9",
+        "level-9-sec-9-4-9-4-6-mixture-of-experts-item-1",
+        "level-9-sec-9-4-9-4-6-mixture-of-experts-item-2",
+        "level-9-sec-9-4-9-4-6-mixture-of-experts-item-3",
+        "level-9-sec-9-4-9-4-6-mixture-of-experts-item-4",
+        "level-9-sec-9-4-9-4-6-mixture-of-experts-item-5",
+        "level-9-sec-9-4-9-4-6-mixture-of-experts-item-6",
+        "level-9-sec-9-4-9-4-6-mixture-of-experts-item-7",
+        "level-9-sec-9-4-9-4-6-mixture-of-experts-gate-8",
         "level-9-sec-9-5-9-5-1-autoencoders-and-vaes-item-1",
         "level-9-sec-9-5-9-5-1-autoencoders-and-vaes-item-2",
         "level-9-sec-9-5-9-5-1-autoencoders-and-vaes-item-3",
@@ -7551,6 +7596,8 @@
         "level-9-sec-9-7-9-7-1-scaling-laws-item-5",
         "level-9-sec-9-7-9-7-1-scaling-laws-item-6",
         "level-9-sec-9-7-9-7-1-scaling-laws-item-7",
+        "level-9-sec-9-7-9-7-1-scaling-laws-item-8",
+        "level-9-sec-9-7-9-7-1-scaling-laws-item-9",
         "level-9-sec-9-7-9-7-2-choosing-a-model-for-a-constraint-item-1",
         "level-9-sec-9-7-9-7-2-choosing-a-model-for-a-constraint-item-2",
         "level-9-sec-9-7-9-7-2-choosing-a-model-for-a-constraint-item-3",
@@ -7630,6 +7677,7 @@
         "level-9-cap-d-stretch-goals-item-3",
         "level-9-cap-d-stretch-goals-item-4",
         "level-9-cap-d-stretch-goals-item-5",
+        "level-9-cap-d-stretch-goals-item-6",
         "level-9-cap-e-acceptance-criteria-gate-1",
         "level-9-assess-knowledge-item-1",
         "level-9-assess-knowledge-item-2",
@@ -7639,6 +7687,7 @@
         "level-9-assess-knowledge-item-6",
         "level-9-assess-knowledge-item-7",
         "level-9-assess-knowledge-item-8",
+        "level-9-assess-knowledge-item-9",
         "level-9-assess-practical-skills-item-1",
         "level-9-assess-practical-skills-item-2",
         "level-9-assess-practical-skills-item-3",
@@ -43231,12 +43280,6 @@
                       "text": "Show the fixed-vector bottleneck by measuring quality versus source length."
                     }
                   ]
-                },
-                {
-                  "type": "callout",
-                  "variant": "gate",
-                  "text": "**Module completion gate (9.3).** You can explain when recurrence is the right choice and demonstrate its limits on long sequences.",
-                  "checkId": "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-gate-8"
                 }
               ],
               "checkableIds": [
@@ -43246,8 +43289,77 @@
                 "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-4",
                 "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-5",
                 "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-6",
-                "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-7",
-                "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-gate-8"
+                "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-7"
+              ]
+            },
+            {
+              "id": "level-9-sec-9-3-9-3-4-state-space-models",
+              "code": "9.3.4",
+              "title": "State-space models",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-9-sec-9-3-9-3-4-state-space-models-item-1",
+                      "text": "Linear state-space layers and the recurrence/convolution duality."
+                    },
+                    {
+                      "id": "level-9-sec-9-3-9-3-4-state-space-models-item-2",
+                      "text": "S4-style structured state spaces and why they handle long sequences in linear time."
+                    },
+                    {
+                      "id": "level-9-sec-9-3-9-3-4-state-space-models-item-3",
+                      "text": "Selective state spaces (Mamba): input-dependent parameters and hardware-aware scans."
+                    },
+                    {
+                      "id": "level-9-sec-9-3-9-3-4-state-space-models-item-4",
+                      "text": "Hybrid attention + SSM models and where each wins."
+                    },
+                    {
+                      "id": "level-9-sec-9-3-9-3-4-state-space-models-item-5",
+                      "text": "Inference memory: constant state versus a growing KV cache."
+                    }
+                  ]
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-9-sec-9-3-9-3-4-state-space-models-item-6",
+                      "text": "Implement a minimal diagonal linear SSM layer and verify the recurrent and convolutional forms give identical outputs."
+                    },
+                    {
+                      "id": "level-9-sec-9-3-9-3-4-state-space-models-item-7",
+                      "text": "Compare a small SSM and a small transformer on a long-sequence copy task; report accuracy and inference memory."
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "gate",
+                  "text": "**Module completion gate (9.3).** You can explain when recurrence is the right choice and demonstrate its limits on long sequences.",
+                  "checkId": "level-9-sec-9-3-9-3-4-state-space-models-gate-8"
+                }
+              ],
+              "checkableIds": [
+                "level-9-sec-9-3-9-3-4-state-space-models-item-1",
+                "level-9-sec-9-3-9-3-4-state-space-models-item-2",
+                "level-9-sec-9-3-9-3-4-state-space-models-item-3",
+                "level-9-sec-9-3-9-3-4-state-space-models-item-4",
+                "level-9-sec-9-3-9-3-4-state-space-models-item-5",
+                "level-9-sec-9-3-9-3-4-state-space-models-item-6",
+                "level-9-sec-9-3-9-3-4-state-space-models-item-7",
+                "level-9-sec-9-3-9-3-4-state-space-models-gate-8"
               ]
             }
           ],
@@ -43273,7 +43385,14 @@
             "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-5",
             "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-6",
             "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-7",
-            "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-gate-8"
+            "level-9-sec-9-3-9-3-4-state-space-models-item-1",
+            "level-9-sec-9-3-9-3-4-state-space-models-item-2",
+            "level-9-sec-9-3-9-3-4-state-space-models-item-3",
+            "level-9-sec-9-3-9-3-4-state-space-models-item-4",
+            "level-9-sec-9-3-9-3-4-state-space-models-item-5",
+            "level-9-sec-9-3-9-3-4-state-space-models-item-6",
+            "level-9-sec-9-3-9-3-4-state-space-models-item-7",
+            "level-9-sec-9-3-9-3-4-state-space-models-gate-8"
           ]
         },
         {
@@ -43639,12 +43758,6 @@
                       "text": "Benchmark sliding-window versus full attention on a long-sequence task."
                     }
                   ]
-                },
-                {
-                  "type": "callout",
-                  "variant": "gate",
-                  "text": "**Module completion gate (9.4).** You can implement a transformer block from memory, explain every matrix dimension, and state its memory cost at inference.",
-                  "checkId": "level-9-sec-9-4-9-4-5-efficient-attention-gate-9"
                 }
               ],
               "checkableIds": [
@@ -43655,8 +43768,81 @@
                 "level-9-sec-9-4-9-4-5-efficient-attention-item-5",
                 "level-9-sec-9-4-9-4-5-efficient-attention-item-6",
                 "level-9-sec-9-4-9-4-5-efficient-attention-item-7",
-                "level-9-sec-9-4-9-4-5-efficient-attention-item-8",
-                "level-9-sec-9-4-9-4-5-efficient-attention-gate-9"
+                "level-9-sec-9-4-9-4-5-efficient-attention-item-8"
+              ]
+            },
+            {
+              "id": "level-9-sec-9-4-9-4-6-mixture-of-experts",
+              "code": "9.4.6",
+              "title": "Mixture of Experts",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-9-sec-9-4-9-4-6-mixture-of-experts-item-1",
+                      "text": "Sparse MoE layers: experts, router, and top-k gating."
+                    },
+                    {
+                      "id": "level-9-sec-9-4-9-4-6-mixture-of-experts-item-2",
+                      "text": "Load-balancing auxiliary losses and router collapse."
+                    },
+                    {
+                      "id": "level-9-sec-9-4-9-4-6-mixture-of-experts-item-3",
+                      "text": "Capacity factor, token dropping, and expert parallelism."
+                    },
+                    {
+                      "id": "level-9-sec-9-4-9-4-6-mixture-of-experts-item-4",
+                      "text": "Total versus active parameters: why MoE changes the compute–quality trade-off."
+                    },
+                    {
+                      "id": "level-9-sec-9-4-9-4-6-mixture-of-experts-item-5",
+                      "text": "Serving cost: memory for all experts, compute for the active ones."
+                    }
+                  ]
+                },
+                {
+                  "type": "math",
+                  "latex": "y=\\sum_{i\\in\\text{TopK}(g(x))} g_i(x)\\,E_i(x),\\qquad g(x)=\\operatorname{softmax}(W_g x)"
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-9-sec-9-4-9-4-6-mixture-of-experts-item-6",
+                      "text": "Replace the FFN in a small transformer with a 4-expert top-2 MoE; report quality at equal active compute."
+                    },
+                    {
+                      "id": "level-9-sec-9-4-9-4-6-mixture-of-experts-item-7",
+                      "text": "Disable the load-balancing loss and show router collapse in the expert-usage histogram."
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "gate",
+                  "text": "**Module completion gate (9.4).** You can implement a transformer block from memory, explain every matrix dimension, and state its memory cost at inference.",
+                  "checkId": "level-9-sec-9-4-9-4-6-mixture-of-experts-gate-8"
+                }
+              ],
+              "checkableIds": [
+                "level-9-sec-9-4-9-4-6-mixture-of-experts-item-1",
+                "level-9-sec-9-4-9-4-6-mixture-of-experts-item-2",
+                "level-9-sec-9-4-9-4-6-mixture-of-experts-item-3",
+                "level-9-sec-9-4-9-4-6-mixture-of-experts-item-4",
+                "level-9-sec-9-4-9-4-6-mixture-of-experts-item-5",
+                "level-9-sec-9-4-9-4-6-mixture-of-experts-item-6",
+                "level-9-sec-9-4-9-4-6-mixture-of-experts-item-7",
+                "level-9-sec-9-4-9-4-6-mixture-of-experts-gate-8"
               ]
             }
           ],
@@ -43698,7 +43884,14 @@
             "level-9-sec-9-4-9-4-5-efficient-attention-item-6",
             "level-9-sec-9-4-9-4-5-efficient-attention-item-7",
             "level-9-sec-9-4-9-4-5-efficient-attention-item-8",
-            "level-9-sec-9-4-9-4-5-efficient-attention-gate-9"
+            "level-9-sec-9-4-9-4-6-mixture-of-experts-item-1",
+            "level-9-sec-9-4-9-4-6-mixture-of-experts-item-2",
+            "level-9-sec-9-4-9-4-6-mixture-of-experts-item-3",
+            "level-9-sec-9-4-9-4-6-mixture-of-experts-item-4",
+            "level-9-sec-9-4-9-4-6-mixture-of-experts-item-5",
+            "level-9-sec-9-4-9-4-6-mixture-of-experts-item-6",
+            "level-9-sec-9-4-9-4-6-mixture-of-experts-item-7",
+            "level-9-sec-9-4-9-4-6-mixture-of-experts-gate-8"
           ]
         },
         {
@@ -44165,6 +44358,14 @@
                     {
                       "id": "level-9-sec-9-7-9-7-1-scaling-laws-item-5",
                       "text": "Extrapolating from small runs responsibly."
+                    },
+                    {
+                      "id": "level-9-sec-9-7-9-7-1-scaling-laws-item-6",
+                      "text": "Compute-optimal training (Chinchilla): training compute C ≈ 6ND and the roughly 20 tokens-per-parameter rule of thumb."
+                    },
+                    {
+                      "id": "level-9-sec-9-7-9-7-1-scaling-laws-item-7",
+                      "text": "Why modern models are often trained far past compute-optimal: inference cost dominates over the model's lifetime."
                     }
                   ]
                 },
@@ -44183,11 +44384,11 @@
                   "groupType": "practice",
                   "items": [
                     {
-                      "id": "level-9-sec-9-7-9-7-1-scaling-laws-item-6",
+                      "id": "level-9-sec-9-7-9-7-1-scaling-laws-item-8",
                       "text": "Fit a small scaling curve from three model sizes and predict a fourth; check the error."
                     },
                     {
-                      "id": "level-9-sec-9-7-9-7-1-scaling-laws-item-7",
+                      "id": "level-9-sec-9-7-9-7-1-scaling-laws-item-9",
                       "text": "Compare a large short-trained model with a small long-trained one at equal compute."
                     }
                   ]
@@ -44200,7 +44401,9 @@
                 "level-9-sec-9-7-9-7-1-scaling-laws-item-4",
                 "level-9-sec-9-7-9-7-1-scaling-laws-item-5",
                 "level-9-sec-9-7-9-7-1-scaling-laws-item-6",
-                "level-9-sec-9-7-9-7-1-scaling-laws-item-7"
+                "level-9-sec-9-7-9-7-1-scaling-laws-item-7",
+                "level-9-sec-9-7-9-7-1-scaling-laws-item-8",
+                "level-9-sec-9-7-9-7-1-scaling-laws-item-9"
               ]
             },
             {
@@ -44286,6 +44489,8 @@
             "level-9-sec-9-7-9-7-1-scaling-laws-item-5",
             "level-9-sec-9-7-9-7-1-scaling-laws-item-6",
             "level-9-sec-9-7-9-7-1-scaling-laws-item-7",
+            "level-9-sec-9-7-9-7-1-scaling-laws-item-8",
+            "level-9-sec-9-7-9-7-1-scaling-laws-item-9",
             "level-9-sec-9-7-9-7-2-choosing-a-model-for-a-constraint-item-1",
             "level-9-sec-9-7-9-7-2-choosing-a-model-for-a-constraint-item-2",
             "level-9-sec-9-7-9-7-2-choosing-a-model-for-a-constraint-item-3",
@@ -45037,6 +45242,10 @@
                   {
                     "id": "level-9-cap-d-stretch-goals-item-5",
                     "text": "Compare against a strong tabular baseline if your task permits."
+                  },
+                  {
+                    "id": "level-9-cap-d-stretch-goals-item-6",
+                    "text": "Include an MoE or SSM variant in the architecture zoo."
                   }
                 ]
               }
@@ -45112,6 +45321,7 @@
           "level-9-cap-d-stretch-goals-item-3",
           "level-9-cap-d-stretch-goals-item-4",
           "level-9-cap-d-stretch-goals-item-5",
+          "level-9-cap-d-stretch-goals-item-6",
           "level-9-cap-e-acceptance-criteria-gate-1"
         ]
       },
@@ -45204,6 +45414,13 @@
                 "question": "What is the fixed-vector bottleneck in seq2seq?",
                 "category": "Sequence models",
                 "type": "Concept"
+              },
+              {
+                "id": "level-9-q-12",
+                "number": 12,
+                "question": "How does a state-space model's inference memory compare with a transformer's KV cache on long sequences?",
+                "category": "Sequence models",
+                "type": "Concept"
               }
             ]
           },
@@ -45212,53 +45429,60 @@
             "rawHeading": "C. Transformers",
             "questions": [
               {
-                "id": "level-9-q-12",
-                "number": 12,
+                "id": "level-9-q-13",
+                "number": 13,
                 "question": "Derive scaled dot-product attention and explain each step.",
                 "category": "Transformers",
                 "type": "Design"
               },
               {
-                "id": "level-9-q-13",
-                "number": 13,
-                "question": "Why divide by $\\sqrt{d_k}$?",
-                "category": "Transformers",
-                "type": "Concept"
-              },
-              {
                 "id": "level-9-q-14",
                 "number": 14,
-                "question": "What is the difference between pre-norm and post-norm?",
+                "question": "Why divide by $\\sqrt{d_k}$?",
                 "category": "Transformers",
                 "type": "Concept"
               },
               {
                 "id": "level-9-q-15",
                 "number": 15,
-                "question": "How many parameters are in a transformer block of width $d$ and depth $L$?",
+                "question": "What is the difference between pre-norm and post-norm?",
                 "category": "Transformers",
                 "type": "Concept"
               },
               {
                 "id": "level-9-q-16",
                 "number": 16,
-                "question": "What is the KV cache, and how much memory does it use?",
+                "question": "How many parameters are in a transformer block of width $d$ and depth $L$?",
                 "category": "Transformers",
                 "type": "Concept"
               },
               {
                 "id": "level-9-q-17",
                 "number": 17,
+                "question": "What is the KV cache, and how much memory does it use?",
+                "category": "Transformers",
+                "type": "Concept"
+              },
+              {
+                "id": "level-9-q-18",
+                "number": 18,
                 "question": "Why is FlashAttention faster if it computes the same thing?",
                 "category": "Transformers",
                 "type": "Coding"
               },
               {
-                "id": "level-9-q-18",
-                "number": 18,
+                "id": "level-9-q-19",
+                "number": 19,
                 "question": "When would you choose encoder-only over decoder-only?",
                 "category": "Transformers",
                 "type": "Scenario"
+              },
+              {
+                "id": "level-9-q-20",
+                "number": 20,
+                "question": "In a Mixture-of-Experts model, what is the difference between total parameters and active parameters, and why does router collapse happen?",
+                "category": "Transformers",
+                "type": "Concept"
               }
             ]
           },
@@ -45267,43 +45491,43 @@
             "rawHeading": "D. Generative and graph models",
             "questions": [
               {
-                "id": "level-9-q-19",
-                "number": 19,
-                "question": "What is the ELBO, and what does each term do?",
-                "category": "Generative and graph models",
-                "type": "Concept"
-              },
-              {
-                "id": "level-9-q-20",
-                "number": 20,
-                "question": "Why do GANs suffer from mode collapse?",
-                "category": "Generative and graph models",
-                "type": "Concept"
-              },
-              {
                 "id": "level-9-q-21",
                 "number": 21,
-                "question": "Explain the DDPM loss in one sentence.",
+                "question": "What is the ELBO, and what does each term do?",
                 "category": "Generative and graph models",
                 "type": "Concept"
               },
               {
                 "id": "level-9-q-22",
                 "number": 22,
-                "question": "Why is latent diffusion cheaper than pixel diffusion?",
+                "question": "Why do GANs suffer from mode collapse?",
                 "category": "Generative and graph models",
                 "type": "Concept"
               },
               {
                 "id": "level-9-q-23",
                 "number": 23,
-                "question": "What is message passing in a GNN?",
+                "question": "Explain the DDPM loss in one sentence.",
                 "category": "Generative and graph models",
                 "type": "Concept"
               },
               {
                 "id": "level-9-q-24",
                 "number": 24,
+                "question": "Why is latent diffusion cheaper than pixel diffusion?",
+                "category": "Generative and graph models",
+                "type": "Concept"
+              },
+              {
+                "id": "level-9-q-25",
+                "number": 25,
+                "question": "What is message passing in a GNN?",
+                "category": "Generative and graph models",
+                "type": "Concept"
+              },
+              {
+                "id": "level-9-q-26",
+                "number": 26,
                 "question": "Why do GNNs over-smooth with depth?",
                 "category": "Generative and graph models",
                 "type": "Concept"
@@ -45315,46 +45539,53 @@
             "rawHeading": "E. Efficiency and selection",
             "questions": [
               {
-                "id": "level-9-q-25",
-                "number": 25,
+                "id": "level-9-q-27",
+                "number": 27,
                 "question": "How do you choose a model size from a latency budget?",
                 "category": "Efficiency and selection",
                 "type": "Scenario"
               },
               {
-                "id": "level-9-q-26",
-                "number": 26,
+                "id": "level-9-q-28",
+                "number": 28,
                 "question": "What is the difference between pruning and distillation?",
                 "category": "Efficiency and selection",
                 "type": "Concept"
               },
               {
-                "id": "level-9-q-27",
-                "number": 27,
-                "question": "When does quantisation hurt accuracy, and how do you recover it?",
-                "category": "Efficiency and selection",
-                "type": "Concept"
-              },
-              {
-                "id": "level-9-q-28",
-                "number": 28,
-                "question": "How would you fairly compare two architectures?",
-                "category": "Efficiency and selection",
-                "type": "Design"
-              },
-              {
                 "id": "level-9-q-29",
                 "number": 29,
-                "question": "What goes in a model card?",
+                "question": "When does quantisation hurt accuracy, and how do you recover it?",
                 "category": "Efficiency and selection",
                 "type": "Concept"
               },
               {
                 "id": "level-9-q-30",
                 "number": 30,
+                "question": "How would you fairly compare two architectures?",
+                "category": "Efficiency and selection",
+                "type": "Design"
+              },
+              {
+                "id": "level-9-q-31",
+                "number": 31,
+                "question": "What goes in a model card?",
+                "category": "Efficiency and selection",
+                "type": "Concept"
+              },
+              {
+                "id": "level-9-q-32",
+                "number": 32,
                 "question": "Your model must run in 50 ms on CPU. What do you do, in order?",
                 "category": "Efficiency and selection",
                 "type": "Concept"
+              },
+              {
+                "id": "level-9-q-33",
+                "number": 33,
+                "question": "What does the Chinchilla scaling rule ($C \\approx 6ND$) recommend, and why do modern models often train far past compute-optimal?",
+                "category": "Efficiency and selection",
+                "type": "Coding"
               }
             ]
           }
@@ -45389,7 +45620,10 @@
           "level-9-q-27",
           "level-9-q-28",
           "level-9-q-29",
-          "level-9-q-30"
+          "level-9-q-30",
+          "level-9-q-31",
+          "level-9-q-32",
+          "level-9-q-33"
         ]
       },
       "assessment": {
@@ -45433,6 +45667,10 @@
                   {
                     "id": "level-9-assess-knowledge-item-8",
                     "text": "I can compress a model with quantisation, pruning, and distillation."
+                  },
+                  {
+                    "id": "level-9-assess-knowledge-item-9",
+                    "text": "I can explain state-space models (Mamba), sparse Mixture-of-Experts routing, and compute-optimal versus inference-optimal scaling."
                   }
                 ]
               }
@@ -45508,6 +45746,7 @@
           "level-9-assess-knowledge-item-6",
           "level-9-assess-knowledge-item-7",
           "level-9-assess-knowledge-item-8",
+          "level-9-assess-knowledge-item-9",
           "level-9-assess-practical-skills-item-1",
           "level-9-assess-practical-skills-item-2",
           "level-9-assess-practical-skills-item-3",
@@ -45583,7 +45822,14 @@
         "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-5",
         "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-6",
         "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-item-7",
-        "level-9-sec-9-3-9-3-3-sequence-to-sequence-and-the-bridge-to-attention-gate-8",
+        "level-9-sec-9-3-9-3-4-state-space-models-item-1",
+        "level-9-sec-9-3-9-3-4-state-space-models-item-2",
+        "level-9-sec-9-3-9-3-4-state-space-models-item-3",
+        "level-9-sec-9-3-9-3-4-state-space-models-item-4",
+        "level-9-sec-9-3-9-3-4-state-space-models-item-5",
+        "level-9-sec-9-3-9-3-4-state-space-models-item-6",
+        "level-9-sec-9-3-9-3-4-state-space-models-item-7",
+        "level-9-sec-9-3-9-3-4-state-space-models-gate-8",
         "level-9-sec-9-4-9-4-1-scaled-dot-product-attention-item-1",
         "level-9-sec-9-4-9-4-1-scaled-dot-product-attention-item-2",
         "level-9-sec-9-4-9-4-1-scaled-dot-product-attention-item-3",
@@ -45621,7 +45867,14 @@
         "level-9-sec-9-4-9-4-5-efficient-attention-item-6",
         "level-9-sec-9-4-9-4-5-efficient-attention-item-7",
         "level-9-sec-9-4-9-4-5-efficient-attention-item-8",
-        "level-9-sec-9-4-9-4-5-efficient-attention-gate-9",
+        "level-9-sec-9-4-9-4-6-mixture-of-experts-item-1",
+        "level-9-sec-9-4-9-4-6-mixture-of-experts-item-2",
+        "level-9-sec-9-4-9-4-6-mixture-of-experts-item-3",
+        "level-9-sec-9-4-9-4-6-mixture-of-experts-item-4",
+        "level-9-sec-9-4-9-4-6-mixture-of-experts-item-5",
+        "level-9-sec-9-4-9-4-6-mixture-of-experts-item-6",
+        "level-9-sec-9-4-9-4-6-mixture-of-experts-item-7",
+        "level-9-sec-9-4-9-4-6-mixture-of-experts-gate-8",
         "level-9-sec-9-5-9-5-1-autoencoders-and-vaes-item-1",
         "level-9-sec-9-5-9-5-1-autoencoders-and-vaes-item-2",
         "level-9-sec-9-5-9-5-1-autoencoders-and-vaes-item-3",
@@ -45666,6 +45919,8 @@
         "level-9-sec-9-7-9-7-1-scaling-laws-item-5",
         "level-9-sec-9-7-9-7-1-scaling-laws-item-6",
         "level-9-sec-9-7-9-7-1-scaling-laws-item-7",
+        "level-9-sec-9-7-9-7-1-scaling-laws-item-8",
+        "level-9-sec-9-7-9-7-1-scaling-laws-item-9",
         "level-9-sec-9-7-9-7-2-choosing-a-model-for-a-constraint-item-1",
         "level-9-sec-9-7-9-7-2-choosing-a-model-for-a-constraint-item-2",
         "level-9-sec-9-7-9-7-2-choosing-a-model-for-a-constraint-item-3",
@@ -45745,6 +46000,7 @@
         "level-9-cap-d-stretch-goals-item-3",
         "level-9-cap-d-stretch-goals-item-4",
         "level-9-cap-d-stretch-goals-item-5",
+        "level-9-cap-d-stretch-goals-item-6",
         "level-9-cap-e-acceptance-criteria-gate-1",
         "level-9-assess-knowledge-item-1",
         "level-9-assess-knowledge-item-2",
@@ -45754,6 +46010,7 @@
         "level-9-assess-knowledge-item-6",
         "level-9-assess-knowledge-item-7",
         "level-9-assess-knowledge-item-8",
+        "level-9-assess-knowledge-item-9",
         "level-9-assess-practical-skills-item-1",
         "level-9-assess-practical-skills-item-2",
         "level-9-assess-practical-skills-item-3",
@@ -45764,7 +46021,7 @@
         "level-9-assess-project-item-3",
         "level-9-assess-project-gate-4"
       ],
-      "totalModules": 26,
+      "totalModules": 28,
       "totalSections": 10
     },
     {
@@ -71356,6 +71613,10 @@
                 {
                   "id": "level-9-cap-d-stretch-goals-item-5",
                   "text": "Compare against a strong tabular baseline if your task permits."
+                },
+                {
+                  "id": "level-9-cap-d-stretch-goals-item-6",
+                  "text": "Include an MoE or SSM variant in the architecture zoo."
                 }
               ]
             }
@@ -71431,6 +71692,7 @@
         "level-9-cap-d-stretch-goals-item-3",
         "level-9-cap-d-stretch-goals-item-4",
         "level-9-cap-d-stretch-goals-item-5",
+        "level-9-cap-d-stretch-goals-item-6",
         "level-9-cap-e-acceptance-criteria-gate-1"
       ]
     },
@@ -78554,6 +78816,13 @@
               "question": "What is the fixed-vector bottleneck in seq2seq?",
               "category": "Sequence models",
               "type": "Concept"
+            },
+            {
+              "id": "level-9-q-12",
+              "number": 12,
+              "question": "How does a state-space model's inference memory compare with a transformer's KV cache on long sequences?",
+              "category": "Sequence models",
+              "type": "Concept"
             }
           ]
         },
@@ -78562,53 +78831,60 @@
           "rawHeading": "C. Transformers",
           "questions": [
             {
-              "id": "level-9-q-12",
-              "number": 12,
+              "id": "level-9-q-13",
+              "number": 13,
               "question": "Derive scaled dot-product attention and explain each step.",
               "category": "Transformers",
               "type": "Design"
             },
             {
-              "id": "level-9-q-13",
-              "number": 13,
-              "question": "Why divide by $\\sqrt{d_k}$?",
-              "category": "Transformers",
-              "type": "Concept"
-            },
-            {
               "id": "level-9-q-14",
               "number": 14,
-              "question": "What is the difference between pre-norm and post-norm?",
+              "question": "Why divide by $\\sqrt{d_k}$?",
               "category": "Transformers",
               "type": "Concept"
             },
             {
               "id": "level-9-q-15",
               "number": 15,
-              "question": "How many parameters are in a transformer block of width $d$ and depth $L$?",
+              "question": "What is the difference between pre-norm and post-norm?",
               "category": "Transformers",
               "type": "Concept"
             },
             {
               "id": "level-9-q-16",
               "number": 16,
-              "question": "What is the KV cache, and how much memory does it use?",
+              "question": "How many parameters are in a transformer block of width $d$ and depth $L$?",
               "category": "Transformers",
               "type": "Concept"
             },
             {
               "id": "level-9-q-17",
               "number": 17,
+              "question": "What is the KV cache, and how much memory does it use?",
+              "category": "Transformers",
+              "type": "Concept"
+            },
+            {
+              "id": "level-9-q-18",
+              "number": 18,
               "question": "Why is FlashAttention faster if it computes the same thing?",
               "category": "Transformers",
               "type": "Coding"
             },
             {
-              "id": "level-9-q-18",
-              "number": 18,
+              "id": "level-9-q-19",
+              "number": 19,
               "question": "When would you choose encoder-only over decoder-only?",
               "category": "Transformers",
               "type": "Scenario"
+            },
+            {
+              "id": "level-9-q-20",
+              "number": 20,
+              "question": "In a Mixture-of-Experts model, what is the difference between total parameters and active parameters, and why does router collapse happen?",
+              "category": "Transformers",
+              "type": "Concept"
             }
           ]
         },
@@ -78617,43 +78893,43 @@
           "rawHeading": "D. Generative and graph models",
           "questions": [
             {
-              "id": "level-9-q-19",
-              "number": 19,
-              "question": "What is the ELBO, and what does each term do?",
-              "category": "Generative and graph models",
-              "type": "Concept"
-            },
-            {
-              "id": "level-9-q-20",
-              "number": 20,
-              "question": "Why do GANs suffer from mode collapse?",
-              "category": "Generative and graph models",
-              "type": "Concept"
-            },
-            {
               "id": "level-9-q-21",
               "number": 21,
-              "question": "Explain the DDPM loss in one sentence.",
+              "question": "What is the ELBO, and what does each term do?",
               "category": "Generative and graph models",
               "type": "Concept"
             },
             {
               "id": "level-9-q-22",
               "number": 22,
-              "question": "Why is latent diffusion cheaper than pixel diffusion?",
+              "question": "Why do GANs suffer from mode collapse?",
               "category": "Generative and graph models",
               "type": "Concept"
             },
             {
               "id": "level-9-q-23",
               "number": 23,
-              "question": "What is message passing in a GNN?",
+              "question": "Explain the DDPM loss in one sentence.",
               "category": "Generative and graph models",
               "type": "Concept"
             },
             {
               "id": "level-9-q-24",
               "number": 24,
+              "question": "Why is latent diffusion cheaper than pixel diffusion?",
+              "category": "Generative and graph models",
+              "type": "Concept"
+            },
+            {
+              "id": "level-9-q-25",
+              "number": 25,
+              "question": "What is message passing in a GNN?",
+              "category": "Generative and graph models",
+              "type": "Concept"
+            },
+            {
+              "id": "level-9-q-26",
+              "number": 26,
               "question": "Why do GNNs over-smooth with depth?",
               "category": "Generative and graph models",
               "type": "Concept"
@@ -78665,46 +78941,53 @@
           "rawHeading": "E. Efficiency and selection",
           "questions": [
             {
-              "id": "level-9-q-25",
-              "number": 25,
+              "id": "level-9-q-27",
+              "number": 27,
               "question": "How do you choose a model size from a latency budget?",
               "category": "Efficiency and selection",
               "type": "Scenario"
             },
             {
-              "id": "level-9-q-26",
-              "number": 26,
+              "id": "level-9-q-28",
+              "number": 28,
               "question": "What is the difference between pruning and distillation?",
               "category": "Efficiency and selection",
               "type": "Concept"
             },
             {
-              "id": "level-9-q-27",
-              "number": 27,
-              "question": "When does quantisation hurt accuracy, and how do you recover it?",
-              "category": "Efficiency and selection",
-              "type": "Concept"
-            },
-            {
-              "id": "level-9-q-28",
-              "number": 28,
-              "question": "How would you fairly compare two architectures?",
-              "category": "Efficiency and selection",
-              "type": "Design"
-            },
-            {
               "id": "level-9-q-29",
               "number": 29,
-              "question": "What goes in a model card?",
+              "question": "When does quantisation hurt accuracy, and how do you recover it?",
               "category": "Efficiency and selection",
               "type": "Concept"
             },
             {
               "id": "level-9-q-30",
               "number": 30,
+              "question": "How would you fairly compare two architectures?",
+              "category": "Efficiency and selection",
+              "type": "Design"
+            },
+            {
+              "id": "level-9-q-31",
+              "number": 31,
+              "question": "What goes in a model card?",
+              "category": "Efficiency and selection",
+              "type": "Concept"
+            },
+            {
+              "id": "level-9-q-32",
+              "number": 32,
               "question": "Your model must run in 50 ms on CPU. What do you do, in order?",
               "category": "Efficiency and selection",
               "type": "Concept"
+            },
+            {
+              "id": "level-9-q-33",
+              "number": 33,
+              "question": "What does the Chinchilla scaling rule ($C \\approx 6ND$) recommend, and why do modern models often train far past compute-optimal?",
+              "category": "Efficiency and selection",
+              "type": "Coding"
             }
           ]
         }
@@ -78739,7 +79022,10 @@
         "level-9-q-27",
         "level-9-q-28",
         "level-9-q-29",
-        "level-9-q-30"
+        "level-9-q-30",
+        "level-9-q-31",
+        "level-9-q-32",
+        "level-9-q-33"
       ]
     },
     {
