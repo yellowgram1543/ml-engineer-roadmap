@@ -27,17 +27,21 @@
 
 ### Learn — checklist
 
-- [ ] Complexity of the operations you use daily: `list.append` O(1) amortised, `list.insert(0, x)` O(n), `x in list` O(n), `x in set` / `x in dict` O(1) average, `list.sort` O(n log n), `min`/`max` O(n), slicing O(k).
-- [ ] `collections`: `Counter`, `defaultdict`, `deque` (`popleft` O(1)), `OrderedDict`, `namedtuple`.
-- [ ] `heapq`: it is a **min**-heap; max-heap via negation; `heapq.heapify` is O(n); pushing tuples sorts lexicographically and breaks ties on the second element (which is what you usually want, unless the second element is unorderable).
-- [ ] `bisect_left` vs `bisect_right`: `left` returns the first index where `a[i] >= x`; `right` returns the first index where `a[i] > x`. `right - left` is the count of `x`.
-- [ ] Sorted containers: `sorted(..., key=...)` is stable; sorting tuples sorts by first then second.
-- [ ] Recursion limit is ~1000 by default; iterative DFS or `sys.setrecursionlimit` for deep graphs.
-- [ ] Integer division and modulo with negatives: `-7 // 2 == -4`, `-7 % 2 == 1`. This bites in binary search and in index arithmetic.
-- [ ] Strings are immutable: `s += c` in a loop is O(n²). Use a list and `''.join`.
-- [ ] `float('inf')` and `-float('inf')` as sentinels; `math.inf`.
-- [ ] Mutable default arguments — `def f(x, acc=[])` is a classic interview-code bug.
-- [ ] Aliasing: `b = a` shares the list; `b = a[:]` or `a.copy()` does not. Nested lists need `copy.deepcopy`.
+- [ ] **Concept** — Explain that a Python `list` is a dynamic array of references with over-allocation, and why `append` is amortised O(1).
+- [ ] **Concept** — Explain that `dict` and `set` are hash tables, and why keys must be hashable (immutable).
+- [ ] **Operations** — State from memory the cost of: `list.append`/`pop()` O(1), `insert(0, x)`/`pop(0)` O(n), `x in list` O(n), `x in set/dict` O(1) average, slicing O(k), `sort` O(n log n).
+- [ ] **Operations** — Choose the container from the need: membership → `set`; counts → `Counter`; grouping → `defaultdict(list)`; queue → `deque`; repeated minimum → `heapq`; ordered search → sorted list + `bisect`.
+- [ ] **Templates** — Write from memory: `Counter`, `defaultdict`, `deque` as a queue, `heapq` push/pop/`heapify` (O(n)), and a max-heap by negation.
+- [ ] **Templates** — Write from memory: `bisect_left`/`bisect_right`, and the identity `right − left = count of x`.
+- [ ] **Templates** — Write string building with a list plus `''.join`; sort with `key=` and multi-key tuples (Python's sort is stable).
+- [ ] **Variants** — Recognise when a problem needs a sentinel (`math.inf`, `-math.inf`) and when it needs deep recursion (raise the limit or go iterative).
+- [ ] **Pitfalls** — Avoid the negative `//` and `%` trap: `-7 // 2 == -4`, `-7 % 2 == 1`.
+- [ ] **Pitfalls** — Avoid `s += c` in a loop: it is O(n²).
+- [ ] **Pitfalls** — Avoid mutable default arguments (`def f(x, acc=[])`).
+- [ ] **Pitfalls** — Avoid aliasing: `b = a` shares the list, `a[:]` copies one level, `[[0]*n]*m` aliases every row, nested data needs `deepcopy`.
+- [ ] **Pitfalls** — Avoid heap tie crashes: when tuple priorities tie, Python compares the next element, so add a counter.
+- [ ] **Proof** — Explain amortised O(1) `append` with the doubling argument in 30 seconds.
+- [ ] **Proof** — Explain why hash lookup is average O(1) but worst-case O(n).
 
 ### Concept drill
 
@@ -84,14 +88,20 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 
 ### Learn — checklist
 
-- [ ] Two-pointer pair search on a sorted array: why moving the smaller side is safe.
-- [ ] Three-pointer generalisation (3Sum) with duplicate skipping — the exact skip conditions.
-- [ ] Read/write two pointers for in-place removal (`move zeroes`, `remove duplicates`).
-- [ ] Dutch national flag: three regions, why the loop must not advance after a swap with `high`.
-- [ ] In-place reversal and the three-step rotation (reverse whole, reverse first k, reverse rest).
-- [ ] Strings vs lists: when you need mutability, convert once.
-- [ ] Character arithmetic: `ord(c) - ord('a')` for a 26-slot array instead of a dict — faster and interview-friendly.
-- [ ] Boundary discipline: `while l < r` vs `while l <= r` — decide by whether a single element can be the answer.
+- [ ] **Concept** — Explain the array memory model: contiguous storage, O(1) indexing, O(n) insert/delete in the middle; Python strings are immutable.
+- [ ] **Concept** — Explain what two pointers buys: replacing an O(n²) pair scan with one monotone pass when the input is sorted or the condition only moves one way.
+- [ ] **Operations** — State the cost of index, append, middle insert/delete, slice copy, reverse and `s[::-1]`, and when an in-place answer is required.
+- [ ] **Templates** — Write opposite-ends two pointers for a pair target on a sorted array.
+- [ ] **Templates** — Write read/write pointers for in-place filtering (remove element, move zeroes, remove duplicates).
+- [ ] **Templates** — Write in-place reversal and the three-step rotation (reverse all, reverse first k, reverse rest).
+- [ ] **Templates** — Write a 26-slot count array with `ord(c) - ord('a')`.
+- [ ] **Variants** — Recognise the triggers: "sorted + pair/triplet" → opposite ends; "in place, O(1) extra" → read/write; "three groups" → Dutch flag; "rotate/reverse" → reversal.
+- [ ] **Variants** — Derive kSum from two pointers: sort, fix one element, two-pointer the rest, O(n^(k−1)), with exact duplicate-skip conditions.
+- [ ] **Variants** — Write the Dutch national flag partition (three regions; don't advance `i` after swapping with `high`).
+- [ ] **Pitfalls** — Choose `while l < r` vs `l <= r` by whether a single element can be the answer.
+- [ ] **Pitfalls** — Use a list conversion once when you need to mutate a string.
+- [ ] **Pitfalls** — Avoid boundary bugs by testing empty, length-1, all-equal and all-duplicate inputs.
+- [ ] **Proof** — Prove opposite-ends pair search is correct (moving the smaller side cannot skip a valid pair), and state O(n) time, O(1) space, plus O(n log n) if you sort first.
 
 ### Concept drill
 
@@ -152,15 +162,21 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 
 ### Learn — checklist
 
-- [ ] The one-pass complement trick in Two Sum: store *before* you check, or check *before* you store — know which and why.
-- [ ] Canonical keys: `''.join(sorted(s))` for anagrams, `tuple(counts)` when sorting is too slow.
-- [ ] Prefix-sum + hashmap: `prefix[j] - prefix[i] = k` becomes "have I seen `prefix[j] - k`".
-- [ ] Storing the **earliest** index is required for longest-subarray variants; storing the latest is required for shortest.
-- [ ] Longest Consecutive Sequence: only start counting at a run's beginning (`x-1 not in set`) — that is what makes it O(n).
-- [ ] Bijective mapping needs two maps or a set, otherwise `ab` → `cc` passes incorrectly.
-- [ ] `Counter` arithmetic: `+`, `-`, `&`, `|` and `Counter() == Counter()`.
-- [ ] Hash collisions: why worst case is O(n) and what an interviewer wants to hear ("average O(1), worst case O(n) with chaining").
-- [ ] Cyclic sort / index-as-hash: when values lie in 1..n, place each value at index value−1 (or mark by negating) for O(1) extra space.
+- [ ] **Concept** — Explain a hash table: hash function → bucket, collisions (chaining or open addressing), load factor and resizing.
+- [ ] **Concept** — Explain the trade: O(n) extra space buys O(1) average "have I seen X?" in one pass.
+- [ ] **Operations** — State "average O(1), worst O(n)" for insert, lookup and delete, and which keys are hashable (tuples yes, lists no).
+- [ ] **Operations** — Choose between `set`, `dict`, `Counter` and `defaultdict` for a given need.
+- [ ] **Templates** — Write the one-pass seen-map, knowing whether to check before or after storing, and why.
+- [ ] **Templates** — Write frequency counting with `Counter`, including `+`, `-`, `&`, `|` and equality.
+- [ ] **Templates** — Write grouping by a canonical key (sorted string, or a count tuple when sorting is too slow).
+- [ ] **Templates** — Write prefix sum + hash map: "count subarrays with sum k" becomes "how often have I seen `prefix − k`".
+- [ ] **Variants** — Recognise the triggers: "pair summing to", "group by equivalence", "subarrays with sum k", "first unique", "longest consecutive", "isomorphic/pattern".
+- [ ] **Variants** — Use the earliest index for longest-subarray variants and the latest for shortest.
+- [ ] **Variants** — Use the run-start guard (`x − 1 not in set`) so consecutive-sequence scans stay O(n).
+- [ ] **Variants** — Use cyclic sort / index-as-hash when values lie in 1..n (place each value at index value−1, or mark by negating) for O(1) extra space.
+- [ ] **Pitfalls** — Use two maps (or a map and a set) for a bijection.
+- [ ] **Pitfalls** — Avoid unseeded prefix maps (`{0: 1}` for counting, `{0: -1}` for lengths) and mutating a dict while iterating over it.
+- [ ] **Proof** — State O(n) time, O(n) space, and say when sorting (O(n log n), O(1) extra) is the better trade.
 
 ### Concept drill
 
@@ -219,14 +235,19 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 
 ### Learn — checklist
 
-- [ ] Write the variable-window template from memory: `l = 0; for r in range(n): add(r); while invalid: remove(l); l += 1; best = max(best, r - l + 1)`.
-- [ ] Know the difference between shrinking *while invalid* (longest) and shrinking *while valid* (shortest).
-- [ ] Maintain a `need`/`have` counter rather than recomputing validity — this is what keeps it O(n).
-- [ ] Minimum Window Substring: `formed == required` bookkeeping and why the answer is only updated after shrinking.
-- [ ] Longest Repeating Character Replacement: window is valid when `len - max_freq <= k`.
-- [ ] "At most K distinct" reduction to "exactly K": `atMost(K) - atMost(K-1)`.
-- [ ] Prove O(n): each index enters and leaves the window at most once.
-- [ ] Recognise when a window does NOT apply: negative numbers (use prefix sums instead), or non-monotone validity.
+- [ ] **Concept** — Explain that a window `[l, r]` works only when validity is monotone: growing can only break it, shrinking can only fix it. Both pointers move forward only.
+- [ ] **Operations** — Choose the window state: running sum, `Counter` with need/have, max frequency, or a monotonic deque (B3).
+- [ ] **Templates** — Write the fixed-size window: add `a[r]`, remove `a[r−k]` once `r ≥ k`.
+- [ ] **Templates** — Write the variable window for **longest**: expand `r`, shrink **while invalid**, record after shrinking.
+- [ ] **Templates** — Write the variable window for **shortest**: expand `r`, shrink **while valid**, record inside the shrink loop.
+- [ ] **Variants** — Recognise the triggers: "longest/shortest substring or subarray such that…", "at most k", "contains all of", "exactly length k".
+- [ ] **Variants** — Derive "exactly K" as `atMost(K) − atMost(K−1)`.
+- [ ] **Variants** — Use budget windows: valid while `len − max_freq ≤ k` (replacement/flip problems).
+- [ ] **Variants** — Use `r − l + 1` at each step to count all valid subarrays ending at `r`.
+- [ ] **Pitfalls** — Avoid recording the answer at the wrong moment (record after shrinking for longest, inside the shrink loop for shortest).
+- [ ] **Pitfalls** — Avoid sliding windows when negative numbers break monotonicity (switch to prefix sums instead).
+- [ ] **Pitfalls** — Avoid leaving zero-count keys in the counter, or `len(counter)` will be wrong.
+- [ ] **Proof** — Prove O(n): each index enters and leaves the window at most once.
 
 ### Concept drill
 
@@ -251,7 +272,7 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 | Medium | Max Consecutive Ones III (LC 1004) | At most k flips | 20 min |
 | Medium | Fruit Into Baskets (LC 904) | At most 2 distinct | 20 min |
 | Medium | Minimum Size Subarray Sum (LC 209) | Shortest, positive numbers | 20 min |
-| Hard | Minimum Window Substring (LC 76) | Need/have, shortest | 40 min |
+| Hard | Minimum Window Substring (LC 76) | Need/have, shortest · formed == required; update only after shrinking | 40 min |
 | Hard | Subarrays with K Different Integers (LC 992) | atMost(k) - atMost(k-1) | 40 min |
 
 ### What interviewers probe
@@ -281,14 +302,19 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 
 ### Learn — checklist
 
-- [ ] Prefix with a leading zero so `l = 0` needs no special case.
-- [ ] 2D inclusion–exclusion: `P[r2][c2] - P[r1][c2] - P[r2][c1] + P[r1][c1]` — derive it once on paper, never memorise blindly.
-- [ ] Kadane's recurrence: `cur = max(x, cur + x)`; `best = max(best, cur)`.
-- [ ] Maximum Product Subarray needs *both* running max and running min because a negative flips them.
-- [ ] Difference arrays for "add v to every element in [l, r]" queries; the prefix scan reconstructs.
-- [ ] Subarray sums divisible by k: store `prefix % k`, and remember Python's `%` is non-negative.
-- [ ] Prefix XOR for subarray XOR queries; the same hashmap trick works.
-- [ ] When prefix sums beat sliding window: negatives present, or queries are offline and repeated.
+- [ ] **Concept** — Explain `prefix[i]` = sum of the first i elements, and range sum = `prefix[r+1] − prefix[l]`.
+- [ ] **Concept** — Explain Kadane as DP: the best subarray ending at i either extends the one ending at i−1 or starts fresh.
+- [ ] **Operations** — State the costs: 1D build O(n)/query O(1); 2D build O(mn)/query O(1); difference-array update O(1), rebuild O(n).
+- [ ] **Templates** — Write a 1D prefix array with a leading zero.
+- [ ] **Templates** — Derive and write 2D inclusion–exclusion.
+- [ ] **Templates** — Write Kadane (`cur = max(x, cur + x)`, `best = max(best, cur)`).
+- [ ] **Templates** — Write a difference array for range-add updates.
+- [ ] **Variants** — Recognise the triggers: "many range-sum queries", "subarray sum equals/divisible by k", "apply range updates then read".
+- [ ] **Variants** — Use modulo prefixes for divisibility, and XOR/product prefixes for those operations.
+- [ ] **Variants** — Use both running max and running min for maximum-product subarray.
+- [ ] **Variants** — Derive circular maximum subarray as `max(kadane, total − min_subarray)`, with the all-negative exception.
+- [ ] **Pitfalls** — Avoid initialising Kadane with 0 instead of `a[0]`, or all-negative arrays break.
+- [ ] **Proof** — State when prefix sums beat a sliding window (negatives, repeated offline queries).
 
 ### Concept drill
 
@@ -344,15 +370,19 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 
 ### Learn — checklist
 
-- [ ] Write the half-open template from memory: `lo, hi = 0, len(a)`; `while lo < hi: mid = (lo + hi) // 2; ...`.
-- [ ] Explain the three classic off-by-ones: `<=` vs `<`, `hi = mid` vs `hi = mid - 1`, returning `lo` vs `hi` vs `-1`.
-- [ ] Lower-bound vs upper-bound semantics, and the identity `count(x) = upper(x) - lower(x)`.
-- [ ] Rotated array: determine which half is sorted, then decide which half can contain the target; handle duplicates by narrowing one step.
-- [ ] Binary search on the answer: **write the feasibility predicate first**, prove it monotone, then search over the answer range. This is the highest-value sub-skill in the block.
-- [ ] Range for "search on answer": often `lo = 1`, `hi = max(arr)` or `sum(arr)`; the loop returns `lo`.
-- [ ] `bisect_left`/`bisect_right` usage when the library is allowed.
-- [ ] Real-number binary search: fixed iteration count (100) instead of convergence on equality.
-- [ ] Median of Two Sorted Arrays: partition-based O(log min(m, n)) — the only genuinely hard variant, and worth memorising structurally.
+- [ ] **Concept** — Explain that binary search needs a **monotone predicate** (false…false true…true), not just a sorted array. Each step halves the space while keeping an invariant.
+- [ ] **Operations** — State O(log n) per search, and O(log(range) × cost of predicate) when searching on the answer.
+- [ ] **Templates** — Write the half-open template (`lo, hi = 0, n; while lo < hi`).
+- [ ] **Templates** — Write lower and upper bound, and `count(x) = upper − lower`; use `bisect` when allowed.
+- [ ] **Templates** — Write binary search on the answer: predicate first, prove it monotone, then set the range (`lo = 1`, `hi = max/sum`).
+- [ ] **Templates** — Write real-number binary search with a fixed iteration count.
+- [ ] **Variants** — Recognise the triggers: "sorted", "minimise the maximum / maximise the minimum", "smallest x such that", "capacity/speed/days", "rotated".
+- [ ] **Variants** — Use sorted-half identification on a rotated array: find the sorted half, then decide which half holds the target; with duplicates, shrink by one.
+- [ ] **Variants** — Use virtual 1D indexing on a 2D sorted matrix, and neighbour comparison for peak finding.
+- [ ] **Variants** — Know the hard variant: partition-based search across two arrays (median of two sorted arrays).
+- [ ] **Pitfalls** — Avoid the three off-by-ones: `<` vs `<=`, `hi = mid` vs `mid − 1`, returning `lo` vs `hi` vs −1.
+- [ ] **Pitfalls** — Avoid the infinite loop from `lo = mid` with a rounded-down mid (use `mid = (lo + hi + 1) // 2`).
+- [ ] **Proof** — State the loop invariant and why the loop terminates.
 
 ### Concept drill
 
@@ -412,15 +442,18 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 
 ### Learn — checklist
 
-- [ ] Merge sort: divide, merge, O(n log n) time, O(n) space, stable. Write it from memory once.
-- [ ] Quickselect: average O(n), worst O(n²), random pivot. Use it for kth-largest.
-- [ ] Counting/bucket sort when keys are bounded — O(n + k), and the reason `Sort Colors` can be O(n).
-- [ ] Stability matters: sorting tuples or using a two-key comparator.
-- [ ] Custom comparator in Python: `functools.cmp_to_key`, and why `key=` is preferred when possible.
-- [ ] Interval merge: sort by start, then a single pass.
-- [ ] Sweep line for rooms/meetings: sort starts and ends separately, or build events.
-- [ ] "Largest number" comparator: compare `a+b` vs `b+a`, not `a` vs `b`.
-- [ ] `n log n` is the floor for comparison sorting — say so when asked.
+- [ ] **Concept** — Explain stability and why comparison sorting can't beat Ω(n log n).
+- [ ] **Operations** — State time, space and stability for merge sort, quicksort, heap sort, counting sort and Timsort (Python's: stable, O(n) on nearly sorted data).
+- [ ] **Templates** — Write merge sort from memory.
+- [ ] **Templates** — Write a partition plus quickselect with a random pivot.
+- [ ] **Templates** — Write counting/bucket sort for bounded keys, O(n + k).
+- [ ] **Templates** — Write interval merge (sort by start, one pass).
+- [ ] **Templates** — Write the sweep line (separate start/end arrays, or +1/−1 events).
+- [ ] **Variants** — Recognise the triggers: "kth largest" → quickselect/heap; "merge/insert intervals"; "rooms/overlaps at once" → sweep; "custom order" → comparator; "bounded values" → counting sort.
+- [ ] **Variants** — Write a custom comparator with `functools.cmp_to_key`, and prefer `key=` when possible.
+- [ ] **Variants** — Use merge sort to count inversions.
+- [ ] **Pitfalls** — Avoid assuming overlap semantics: check whether touching intervals (`[1,2]` and `[2,3]`) overlap in this problem.
+- [ ] **Proof** — Derive T(n) = 2T(n/2) + O(n) → O(n log n), and state quickselect's expected O(n) in one line.
 
 ### Concept drill
 
@@ -444,7 +477,7 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 | Medium | Insert Interval (LC 57) | Three-phase scan | 25 min |
 | Medium | Meeting Rooms II (LC 253) | Sweep line or min-heap of end times | 25 min |
 | Medium | Non-overlapping Intervals (LC 435) | Greedy by earliest end time | 20 min |
-| Medium | Largest Number (LC 179) | Custom comparator: a+b vs b+a | 25 min |
+| Medium | Largest Number (LC 179) | Custom comparator · compare a+b vs b+a | 25 min |
 | Hard | Meeting Rooms III (LC 2402) | Heaps + assignment simulation | 40 min |
 
 ### What interviewers probe
@@ -474,15 +507,19 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 
 ### Learn — checklist
 
-- [ ] Expand-around-centre for palindromes: `2n-1` centres, and why it beats DP here.
-- [ ] KMP failure function (`lps`): build it once, explain what it encodes, and use it for `strStr`.
-- [ ] Z-function as an alternative to KMP — same complexity, often easier to write.
-- [ ] Rabin–Karp rolling hash and the collision caveat.
-- [ ] Parsing discipline: read digits, handle sign, clamp to 32-bit range (`atoi`).
-- [ ] Roman numerals: subtractive pairs (`IV`, `IX`, `XL`, `XC`, `CD`, `CM`).
-- [ ] Encode/Decode Strings: `len#payload` framing survives arbitrary delimiters.
-- [ ] `str.isalnum()`, `.lower()`, `.strip()` and the fact that `s[::-1]` is O(n) each call.
-- [ ] When a regex-like question is really DP (save it for D3: regex matching, wildcard matching).
+- [ ] **Concept** — Explain why naive matching is O(nm), and how a prefix function or a rolling hash avoids re-scanning.
+- [ ] **Operations** — State the costs: KMP and Z O(n+m); Rabin–Karp O(n+m) expected; expand-around-centre O(n²) time and O(1) space; Manacher O(n) (awareness only).
+- [ ] **Templates** — Write expand-around-centre (2n−1 centres).
+- [ ] **Templates** — Write the KMP `lps` array and matching.
+- [ ] **Templates** — Write the Z-function.
+- [ ] **Templates** — Write a polynomial rolling hash.
+- [ ] **Variants** — Recognise the triggers: "find pattern", "repeated substring", "longest palindromic substring", "shortest palindrome by prepending" (KMP on `s + '#' + reverse(s)`).
+- [ ] **Variants** — Use explicit state for parsing and simulation: read char by char, validate each piece, handle sign and limits.
+- [ ] **Variants** — Use length-prefixed framing (`len#payload`) to encode and decode lists of arbitrary strings without delimiter collisions.
+- [ ] **Variants** — Recognise regex/wildcard matching as DP (D3).
+- [ ] **Pitfalls** — Avoid slicing and `s[::-1]` inside loops (O(n) each time).
+- [ ] **Pitfalls** — Avoid skipping normalisation (`isalnum`, `lower`) or trusting a rolling-hash match without verifying the characters.
+- [ ] **Proof** — Explain what `lps[i]` stores and why KMP never moves the text pointer backwards.
 
 ### Concept drill
 
@@ -500,7 +537,7 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 | Tier | Problem | Cue | Target |
 |---|---|---|---|
 | Easy | Valid Palindrome II (LC 680) | Two pointers with one mismatch skip | 15 min |
-| Easy | Roman to Integer (LC 13) | Subtractive numeral pairs | 12 min |
+| Easy | Roman to Integer (LC 13) | Subtractive numeral pairs · subtractive pairs (IV, IX, XL, XC, CD, CM) | 12 min |
 | Easy | Longest Common Prefix (LC 14) | Horizontal scanning or vertical scan | 15 min |
 | Medium | Reverse Words in a String (LC 151) | In-place word token reversal | 20 min |
 | Medium | String to Integer (atoi) (LC 8) | Deterministic state machine + clamping | 25 min |
