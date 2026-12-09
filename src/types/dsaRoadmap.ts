@@ -71,6 +71,7 @@ export interface DsaBlock {
   conceptDrill: { question: string; answer: string }[];
   practiceLadder: DsaPracticeProblem[];
   practiceTasks: { id: string; text: string }[];
+  interviewProbes?: string[];
   gate: DsaGate | null;
   elements: ContentElement[];
   checkableIds: string[];
