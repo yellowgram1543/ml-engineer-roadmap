@@ -50,7 +50,7 @@ Every level in this phase follows the same shape, so you always know where you a
 |---|---|---|---|---|
 | [L0](#level-0--software-engineering-fundamentals) | Software Engineering Fundamentals | 0.1 – 0.10 | 4–6 weeks | ML Data Quality Toolkit |
 | [L1](#level-1--python-and-scientific-computing) | Python and Scientific Computing | 1.1 – 1.10 | 3–4 weeks | Vectorised Scientific Computing Library |
-| [L2](#level-2--mathematics-for-machine-learning) | Mathematics for Machine Learning | 2.1 – 2.9 | 4–6 weeks | Maths Engine from Scratch |
+| [L2](#level-2--mathematics-for-machine-learning) | Mathematics for Machine Learning | 2.1 – 2.9 | 3–4 weeks | Maths Engine from Scratch |
 | [L3](#level-3--probability-and-statistics) | Probability and Statistics | 3.1 – 3.9 | 3–5 weeks | Statistical Inference Toolkit |
 | [Phase capstone](#phase-1-capstone--foundations-lab) | Integration project | — | 1–2 weeks | `foundations-lab` |
 
@@ -1502,7 +1502,7 @@ sci-core/
 |---|---|
 | **Level** | 2 — Mathematics for Machine Learning |
 | **Difficulty** | Intermediate |
-| **Suggested duration** | 4–6 weeks |
+| **Suggested duration** | 3–4 weeks |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Core topics** | Linear algebra, calculus, matrix calculus, optimisation, information theory |
 | **Main project** | **Maths Engine from Scratch** — a NumPy autodiff + PCA + optimisation library |
@@ -1944,58 +1944,9 @@ $$
 - Simulate the sampling distribution of the mean from a skewed distribution, for three sample sizes.
 - Show the CLT failing for a heavy-tailed (Pareto) distribution at the same sizes.
 
----
+> Point estimation, interval estimation, hypothesis testing and causal design are covered properly in Level 3 (3.2–3.6). Level 2 only needs the intuition from 2.6.1.
 
-### Module 2.6.2 — Point estimation
-
-- Estimators, bias, variance, and mean squared error.
-- Consistency and efficiency.
-- Maximum likelihood estimation, with derivations for Gaussian and Bernoulli.
-- Method of moments as an alternative.
-- Why the unbiased variance divides by $n-1$.
-
-$$
-\mathrm{MSE}(\hat\theta)=\operatorname{Bias}(\hat\theta)^2+\operatorname{Var}(\hat\theta)
-$$
-
-**Practice tasks**
-
-- Derive the MLE for a Gaussian's mean and variance.
-- Compare biased and unbiased variance estimators by simulation.
-- Show a biased estimator with lower MSE than an unbiased one (e.g. shrinkage).
-
----
-
-### Module 2.6.3 — Interval estimation and hypothesis tests
-
-- Confidence intervals and correct interpretation.
-- The $t$-distribution and why small samples need it.
-- Hypothesis testing: null, alternative, test statistic, $p$-value, significance level.
-- Type I and Type II error; power.
-- The difference between statistical and practical significance.
-
-$$
-\hat\theta \pm t_{1-\alpha/2,\,n-1}\cdot \mathrm{SE}(\hat\theta),\qquad
-\text{power}=1-\beta=\Pr(\text{reject }H_0 \mid H_1\text{ true})
-$$
-
-**Practice tasks**
-
-- Build a 95% confidence interval for a mean three ways: analytic, bootstrap, and normal approximation.
-- Simulate the type I error rate under the null, and confirm it matches $\alpha$.
-- Explain what a $p$-value is *not*.
-
----
-
-### Module 2.6.4 — Correlation, causation and experimental design
-
-- Pearson versus Spearman correlation.
-- Confounders, selection bias, and reverse causality.
-- Randomisation as the strongest identification strategy.
-- Observational data: what you can and cannot claim.
-- The language of causal claims and when to avoid it.
-
-> **Module completion gate (2.6).** You can compute an estimate with an interval, interpret a hypothesis test correctly, and state the assumptions behind any claim.
+> **Module completion gate (2.6).** You can explain sampling distributions, compute a standard error, and state when the central limit theorem holds and when it breaks.
 
 ---
 
@@ -2280,14 +2231,9 @@ maths-engine/
 ### D. Probability and statistics
 
 - What is the difference between likelihood and probability?
-- Derive the MLE for a Gaussian mean.
 - What is a conjugate prior, and why do we care?
 - How is ridge regression a Bayesian estimate?
 - What is the central limit theorem, and when does it fail?
-- How do you interpret a 95% confidence interval?
-- What is the difference between Type I and Type II error?
-- Why is the unbiased variance divided by $n-1$?
-- What does a $p$-value not tell you?
 
 ### E. Optimisation and information theory
 
@@ -2319,7 +2265,7 @@ maths-engine/
 - I can derive PCA from both the covariance matrix and the SVD.
 - I can differentiate composite functions and interpret Jacobians and Hessians.
 - I understand forward and reverse-mode autodiff and can implement the latter.
-- I can derive MLEs and connect Bayes to regularisation.
+- I can apply Bayes' rule, connect MAP estimation to regularisation, and explain the central limit theorem.
 - I understand convexity, gradient descent, and adaptive optimisers.
 - I can explain entropy, cross-entropy, KL, and perplexity.
 
@@ -2512,6 +2458,7 @@ $$
 - Efficiency and the Cramér–Rao lower bound (conceptually).
 - Mean squared error decomposition.
 - Shrinkage: trading bias for variance.
+- Consistency of estimators and why the unbiased sample variance divides by $n-1$.
 
 $$
 \mathbb{E}[(\hat\theta-\theta)^2]=\bigl(\mathbb{E}[\hat\theta]-\theta\bigr)^2+\operatorname{Var}(\hat\theta)
@@ -2521,6 +2468,7 @@ $$
 
 - Show a biased estimator (James–Stein-style shrinkage) beating the unbiased one in MSE on simulated data.
 - Plot MSE against sample size for two estimators.
+- Compare biased and unbiased variance estimators by simulation.
 
 ---
 
@@ -2531,6 +2479,7 @@ $$
 - Asymptotic normality of the MLE.
 - Numerical optimisation when no closed form exists.
 - MLE failure modes: separation in logistic regression, boundary estimates, misspecification.
+- Method of moments as an alternative to maximum likelihood.
 
 $$
 \ell(\theta)=\sum_i \log p(x_i\mid\theta),\qquad
@@ -2542,6 +2491,7 @@ $$
 
 - Derive the MLE for the exponential rate parameter and its standard error.
 - Show complete separation breaking logistic regression and explain the fix (regularisation).
+- Derive the MLE for a Gaussian's mean and variance.
 
 ---
 
@@ -2580,6 +2530,8 @@ $$
 - $p$-values: definition, common misinterpretations, and why they are not the probability the null is true.
 - Type I error, Type II error, and power.
 - Multiple comparisons: Bonferroni, Holm, and false discovery rate.
+- Confidence intervals, their frequentist interpretation, and why small samples need the $t$-distribution.
+- The difference between statistical and practical significance.
 
 $$
 \alpha=\Pr(\text{reject }H_0\mid H_0),\qquad
@@ -2592,6 +2544,7 @@ $$
 - Simulate 1,000 null experiments and confirm roughly 5% false positives at $\alpha=0.05$.
 - Run 20 tests on pure noise and show the multiple-comparison problem.
 - Apply Holm correction and compare the number of rejections.
+- Build a 95% confidence interval for a mean three ways: analytic ($t$-distribution), bootstrap, and normal approximation.
 
 ---
 
@@ -2714,6 +2667,7 @@ $$
 - Instrumental variables at a conceptual level.
 - Directed acyclic graphs for reasoning about bias.
 - When ML prediction is not causal estimation — and why this matters in product decisions.
+- Pearson versus Spearman correlation, reverse causality, and the language of causal claims versus observational associations.
 
 $$
 \tau_{\mathrm{ATE}}=\mathbb{E}\left[Y(1)-Y(0)\right],\qquad
@@ -2894,6 +2848,10 @@ stats-infer/
 - What is power, and why should it be computed before the experiment?
 - What is multiple testing, and how do you correct for it?
 - Why is bootstrapping useful, and when does it fail?
+- Derive the MLE for a Gaussian mean.
+- How do you interpret a 95% confidence interval?
+- What is the difference between Type I and Type II error?
+- Why is the unbiased variance divided by $n-1$?
 
 ### C. Experiments
 
@@ -3143,14 +3101,13 @@ Answer these out loud, without notes. If any answer takes more than 60 seconds, 
 | 6 | L1: NumPy, array thinking, broadcasting | Vectorisation exercises done |
 | 7 | L1: Pandas, joins, reshaping **+ L1 capstone** | `sci-core` benchmarks green |
 | 8 | L2: linear algebra I–II | PCA derived and implemented |
-| 9 | L2: calculus, matrix calculus, autodiff | Autodiff engine passes gradient checks |
-| 10 | L2: probability, statistics, optimisation | Optimisers compared on a loss surface |
-| 11 | L2: information theory **+ L2 capstone** | `maths-engine` complete |
-| 12 | L3: distributions, sampling, CLT | Distribution and CLT study done |
-| 13 | L3: estimation, hypothesis testing, power | Power calculator validated |
-| 14 | L3: regression inference, causality | Regression diagnostics report |
-| 15 | L3: simulation **+ L3 capstone** | `stats-infer` coverage verified |
-| 16 | Phase capstone and defence | `foundations-lab` passes rubric |
+| 9 | L2: calculus, matrix calculus, autodiff, probability & CLT | Autodiff engine passes gradient checks |
+| 10 | L2: optimisation, information theory **+ L2 capstone** | `maths-engine` complete |
+| 11 | L3: distributions, sampling, CLT | Distribution and CLT study done |
+| 12 | L3: estimation, hypothesis testing, power | Power calculator validated |
+| 13 | L3: regression inference, causality | Regression diagnostics report |
+| 14 | L3: simulation **+ L3 capstone** | `stats-infer` coverage verified |
+| 15 | Phase capstone and defence | `foundations-lab` passes rubric |
 
 > If you are working and studying, stretch this to 20–24 weeks. The ordering matters; the calendar does not.
 
