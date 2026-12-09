@@ -5,10 +5,10 @@
     "totalPhases": 7,
     "totalLevels": 20,
     "totalSections": 188,
-    "totalModules": 417,
-    "totalCheckables": 4166,
+    "totalModules": 418,
+    "totalCheckables": 4174,
     "totalProjects": 26,
-    "totalQuestions": 537
+    "totalQuestions": 539
   },
   "phases": [
     {
@@ -3503,8 +3503,8 @@
           "difficulty": "Advanced",
           "mainProject": "A **generalization dossier**: protocol, metrics with intervals, error taxonomy, and slice analysis",
           "totalSections": 10,
-          "totalModules": 20,
-          "checkableCount": 204,
+          "totalModules": 21,
+          "checkableCount": 212,
           "checkableIds": [
             "level-6-sec-6-1-6-1-1-empirical-risk-and-the-true-objective-item-1",
             "level-6-sec-6-1-6-1-1-empirical-risk-and-the-true-objective-item-2",
@@ -3526,7 +3526,14 @@
             "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-4",
             "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-5",
             "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-6",
-            "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-gate-7",
+            "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-1",
+            "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-2",
+            "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-3",
+            "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-4",
+            "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-5",
+            "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-6",
+            "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-7",
+            "level-6-sec-6-1-6-1-4-learning-theory-essentials-gate-8",
             "level-6-sec-6-2-6-2-1-holdout-k-fold-and-repeats-item-1",
             "level-6-sec-6-2-6-2-1-holdout-k-fold-and-repeats-item-2",
             "level-6-sec-6-2-6-2-1-holdout-k-fold-and-repeats-item-3",
@@ -3701,6 +3708,7 @@
             "level-6-assess-knowledge-item-6",
             "level-6-assess-knowledge-item-7",
             "level-6-assess-knowledge-item-8",
+            "level-6-assess-knowledge-item-9",
             "level-6-assess-practical-skills-item-1",
             "level-6-assess-practical-skills-item-2",
             "level-6-assess-practical-skills-item-3",
@@ -4360,6 +4368,10 @@
                     [
                       "GMM responsibilities (EM)",
                       "$\\gamma_{ik}=\\frac{\\pi_k\\,\\mathcal N(x_i\\mid\\mu_k,\\Sigma_k)}{\\sum_j \\pi_j\\,\\mathcal N(x_i\\mid\\mu_j,\\Sigma_j)}$"
+                    ],
+                    [
+                      "Hoeffding bound",
+                      "$P(\\lvert\\hat R_n - R\\rvert > \\epsilon)\\le 2e^{-2n\\epsilon^2} \\Rightarrow n \\ge \\frac{\\ln(2/\\delta)}{2\\epsilon^2}$"
                     ]
                   ]
                 }
@@ -5021,7 +5033,14 @@
         "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-4",
         "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-5",
         "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-6",
-        "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-gate-7",
+        "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-1",
+        "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-2",
+        "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-3",
+        "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-4",
+        "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-5",
+        "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-6",
+        "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-7",
+        "level-6-sec-6-1-6-1-4-learning-theory-essentials-gate-8",
         "level-6-sec-6-2-6-2-1-holdout-k-fold-and-repeats-item-1",
         "level-6-sec-6-2-6-2-1-holdout-k-fold-and-repeats-item-2",
         "level-6-sec-6-2-6-2-1-holdout-k-fold-and-repeats-item-3",
@@ -5196,6 +5215,7 @@
         "level-6-assess-knowledge-item-6",
         "level-6-assess-knowledge-item-7",
         "level-6-assess-knowledge-item-8",
+        "level-6-assess-knowledge-item-9",
         "level-6-assess-practical-skills-item-1",
         "level-6-assess-practical-skills-item-2",
         "level-6-assess-practical-skills-item-3",
@@ -33638,12 +33658,6 @@
                       "text": "Show how the variance of an AUC estimate grows as positive-class count shrinks."
                     }
                   ]
-                },
-                {
-                  "type": "callout",
-                  "variant": "gate",
-                  "text": "**Module completion gate (6.1).** You can explain what your evaluation estimates, what assumptions it needs, and how noisy the estimate is.",
-                  "checkId": "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-gate-7"
                 }
               ],
               "checkableIds": [
@@ -33652,8 +33666,81 @@
                 "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-3",
                 "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-4",
                 "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-5",
-                "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-6",
-                "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-gate-7"
+                "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-6"
+              ]
+            },
+            {
+              "id": "level-6-sec-6-1-6-1-4-learning-theory-essentials",
+              "code": "6.1.4",
+              "title": "Learning theory essentials",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-1",
+                      "text": "The PAC framework: what \"probably approximately correct\" promises."
+                    },
+                    {
+                      "id": "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-2",
+                      "text": "VC dimension and shattering; why capacity, not parameter count, controls generalisation."
+                    },
+                    {
+                      "id": "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-3",
+                      "text": "Generalisation bounds and why they are loose for deep networks (link forward to 8.8)."
+                    },
+                    {
+                      "id": "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-4",
+                      "text": "Concentration for evaluation: Hoeffding's inequality and how big a test set must be."
+                    },
+                    {
+                      "id": "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-5",
+                      "text": "Rademacher complexity at a conceptual level."
+                    }
+                  ]
+                },
+                {
+                  "type": "math",
+                  "latex": "P\\big(|\\hat R_n - R| > \\epsilon\\big)\\le 2e^{-2n\\epsilon^2}\n\\quad\\Rightarrow\\quad\nn \\ge \\frac{\\ln(2/\\delta)}{2\\epsilon^2}"
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-6",
+                      "text": "Compute the test-set size needed to estimate accuracy within ±1% at 95% confidence, and check it by simulation."
+                    },
+                    {
+                      "id": "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-7",
+                      "text": "Show that a linear classifier in 2-D shatters 3 points but not 4."
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "gate",
+                  "text": "**Module completion gate (6.1).** You can explain what your evaluation estimates, what assumptions it needs, and how noisy the estimate is.",
+                  "checkId": "level-6-sec-6-1-6-1-4-learning-theory-essentials-gate-8"
+                }
+              ],
+              "checkableIds": [
+                "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-1",
+                "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-2",
+                "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-3",
+                "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-4",
+                "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-5",
+                "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-6",
+                "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-7",
+                "level-6-sec-6-1-6-1-4-learning-theory-essentials-gate-8"
               ]
             }
           ],
@@ -33678,7 +33765,14 @@
             "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-4",
             "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-5",
             "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-6",
-            "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-gate-7"
+            "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-1",
+            "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-2",
+            "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-3",
+            "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-4",
+            "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-5",
+            "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-6",
+            "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-7",
+            "level-6-sec-6-1-6-1-4-learning-theory-essentials-gate-8"
           ]
         },
         {
@@ -35594,6 +35688,20 @@
                 "question": "Why can a model with lower training error generalise worse?",
                 "category": "Generalization",
                 "type": "Debugging"
+              },
+              {
+                "id": "level-6-q-19",
+                "number": 19,
+                "question": "What is VC dimension, and why are classical generalisation bounds loose for deep neural networks?",
+                "category": "Generalization",
+                "type": "Concept"
+              },
+              {
+                "id": "level-6-q-20",
+                "number": 20,
+                "question": "How does Hoeffding's inequality determine the test-set size needed to estimate accuracy within a target margin?",
+                "category": "Generalization",
+                "type": "Concept"
               }
             ]
           },
@@ -35602,43 +35710,43 @@
             "rawHeading": "D. Comparison and error analysis",
             "questions": [
               {
-                "id": "level-6-q-19",
-                "number": 19,
+                "id": "level-6-q-21",
+                "number": 21,
                 "question": "How do you decide whether model A is significantly better than model B?",
                 "category": "Comparison and error analysis",
                 "type": "Concept"
               },
               {
-                "id": "level-6-q-20",
-                "number": 20,
+                "id": "level-6-q-22",
+                "number": 22,
                 "question": "What is a corrected resampled $t$-test, and why does the naive one fail?",
                 "category": "Comparison and error analysis",
                 "type": "Debugging"
               },
               {
-                "id": "level-6-q-21",
-                "number": 21,
+                "id": "level-6-q-23",
+                "number": 23,
                 "question": "How do you build an error taxonomy, and what do you do with it?",
                 "category": "Comparison and error analysis",
                 "type": "Debugging"
               },
               {
-                "id": "level-6-q-22",
-                "number": 22,
+                "id": "level-6-q-24",
+                "number": 24,
                 "question": "What is worst-group accuracy, and why should it be a headline metric?",
                 "category": "Comparison and error analysis",
                 "type": "Concept"
               },
               {
-                "id": "level-6-q-23",
-                "number": 23,
+                "id": "level-6-q-25",
+                "number": 25,
                 "question": "How do you evaluate a slice with only 30 examples?",
                 "category": "Comparison and error analysis",
                 "type": "Concept"
               },
               {
-                "id": "level-6-q-24",
-                "number": 24,
+                "id": "level-6-q-26",
+                "number": 26,
                 "question": "Which fairness criterion would you choose, and what do you give up?",
                 "category": "Comparison and error analysis",
                 "type": "Scenario"
@@ -35650,43 +35758,43 @@
             "rawHeading": "E. Uncertainty and deployment",
             "questions": [
               {
-                "id": "level-6-q-25",
-                "number": 25,
-                "question": "What is the difference between a confidence interval and a prediction interval?",
-                "category": "Uncertainty and deployment",
-                "type": "Concept"
-              },
-              {
-                "id": "level-6-q-26",
-                "number": 26,
-                "question": "How does conformal prediction provide coverage guarantees?",
-                "category": "Uncertainty and deployment",
-                "type": "Concept"
-              },
-              {
                 "id": "level-6-q-27",
                 "number": 27,
-                "question": "What are the limits of conformal methods?",
+                "question": "What is the difference between a confidence interval and a prediction interval?",
                 "category": "Uncertainty and deployment",
                 "type": "Concept"
               },
               {
                 "id": "level-6-q-28",
                 "number": 28,
+                "question": "How does conformal prediction provide coverage guarantees?",
+                "category": "Uncertainty and deployment",
+                "type": "Concept"
+              },
+              {
+                "id": "level-6-q-29",
+                "number": 29,
+                "question": "What are the limits of conformal methods?",
+                "category": "Uncertainty and deployment",
+                "type": "Concept"
+              },
+              {
+                "id": "level-6-q-30",
+                "number": 30,
                 "question": "Why do offline improvements often fail to appear online?",
                 "category": "Uncertainty and deployment",
                 "type": "Debugging"
               },
               {
-                "id": "level-6-q-29",
-                "number": 29,
+                "id": "level-6-q-31",
+                "number": 31,
                 "question": "How would you design a frozen evaluation set and govern it?",
                 "category": "Uncertainty and deployment",
                 "type": "Design"
               },
               {
-                "id": "level-6-q-30",
-                "number": 30,
+                "id": "level-6-q-32",
+                "number": 32,
                 "question": "What would make you distrust a 0.99 AUC result on a new dataset?",
                 "category": "Uncertainty and deployment",
                 "type": "Concept"
@@ -35724,7 +35832,9 @@
           "level-6-q-27",
           "level-6-q-28",
           "level-6-q-29",
-          "level-6-q-30"
+          "level-6-q-30",
+          "level-6-q-31",
+          "level-6-q-32"
         ]
       },
       "assessment": {
@@ -35768,6 +35878,10 @@
                   {
                     "id": "level-6-assess-knowledge-item-8",
                     "text": "I understand why offline evaluation does not guarantee online success."
+                  },
+                  {
+                    "id": "level-6-assess-knowledge-item-9",
+                    "text": "I can explain PAC learning, VC dimension, and Hoeffding's inequality for test-set sizing."
                   }
                 ]
               }
@@ -35843,6 +35957,7 @@
           "level-6-assess-knowledge-item-6",
           "level-6-assess-knowledge-item-7",
           "level-6-assess-knowledge-item-8",
+          "level-6-assess-knowledge-item-9",
           "level-6-assess-practical-skills-item-1",
           "level-6-assess-practical-skills-item-2",
           "level-6-assess-practical-skills-item-3",
@@ -35875,7 +35990,14 @@
         "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-4",
         "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-5",
         "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-item-6",
-        "level-6-sec-6-1-6-1-3-sample-complexity-and-effective-sample-size-gate-7",
+        "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-1",
+        "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-2",
+        "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-3",
+        "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-4",
+        "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-5",
+        "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-6",
+        "level-6-sec-6-1-6-1-4-learning-theory-essentials-item-7",
+        "level-6-sec-6-1-6-1-4-learning-theory-essentials-gate-8",
         "level-6-sec-6-2-6-2-1-holdout-k-fold-and-repeats-item-1",
         "level-6-sec-6-2-6-2-1-holdout-k-fold-and-repeats-item-2",
         "level-6-sec-6-2-6-2-1-holdout-k-fold-and-repeats-item-3",
@@ -36050,6 +36172,7 @@
         "level-6-assess-knowledge-item-6",
         "level-6-assess-knowledge-item-7",
         "level-6-assess-knowledge-item-8",
+        "level-6-assess-knowledge-item-9",
         "level-6-assess-practical-skills-item-1",
         "level-6-assess-practical-skills-item-2",
         "level-6-assess-practical-skills-item-3",
@@ -36060,7 +36183,7 @@
         "level-6-assess-project-item-3",
         "level-6-assess-project-gate-4"
       ],
-      "totalModules": 20,
+      "totalModules": 21,
       "totalSections": 10
     },
     {
@@ -77624,6 +77747,20 @@
               "question": "Why can a model with lower training error generalise worse?",
               "category": "Generalization",
               "type": "Debugging"
+            },
+            {
+              "id": "level-6-q-19",
+              "number": 19,
+              "question": "What is VC dimension, and why are classical generalisation bounds loose for deep neural networks?",
+              "category": "Generalization",
+              "type": "Concept"
+            },
+            {
+              "id": "level-6-q-20",
+              "number": 20,
+              "question": "How does Hoeffding's inequality determine the test-set size needed to estimate accuracy within a target margin?",
+              "category": "Generalization",
+              "type": "Concept"
             }
           ]
         },
@@ -77632,43 +77769,43 @@
           "rawHeading": "D. Comparison and error analysis",
           "questions": [
             {
-              "id": "level-6-q-19",
-              "number": 19,
+              "id": "level-6-q-21",
+              "number": 21,
               "question": "How do you decide whether model A is significantly better than model B?",
               "category": "Comparison and error analysis",
               "type": "Concept"
             },
             {
-              "id": "level-6-q-20",
-              "number": 20,
+              "id": "level-6-q-22",
+              "number": 22,
               "question": "What is a corrected resampled $t$-test, and why does the naive one fail?",
               "category": "Comparison and error analysis",
               "type": "Debugging"
             },
             {
-              "id": "level-6-q-21",
-              "number": 21,
+              "id": "level-6-q-23",
+              "number": 23,
               "question": "How do you build an error taxonomy, and what do you do with it?",
               "category": "Comparison and error analysis",
               "type": "Debugging"
             },
             {
-              "id": "level-6-q-22",
-              "number": 22,
+              "id": "level-6-q-24",
+              "number": 24,
               "question": "What is worst-group accuracy, and why should it be a headline metric?",
               "category": "Comparison and error analysis",
               "type": "Concept"
             },
             {
-              "id": "level-6-q-23",
-              "number": 23,
+              "id": "level-6-q-25",
+              "number": 25,
               "question": "How do you evaluate a slice with only 30 examples?",
               "category": "Comparison and error analysis",
               "type": "Concept"
             },
             {
-              "id": "level-6-q-24",
-              "number": 24,
+              "id": "level-6-q-26",
+              "number": 26,
               "question": "Which fairness criterion would you choose, and what do you give up?",
               "category": "Comparison and error analysis",
               "type": "Scenario"
@@ -77680,43 +77817,43 @@
           "rawHeading": "E. Uncertainty and deployment",
           "questions": [
             {
-              "id": "level-6-q-25",
-              "number": 25,
-              "question": "What is the difference between a confidence interval and a prediction interval?",
-              "category": "Uncertainty and deployment",
-              "type": "Concept"
-            },
-            {
-              "id": "level-6-q-26",
-              "number": 26,
-              "question": "How does conformal prediction provide coverage guarantees?",
-              "category": "Uncertainty and deployment",
-              "type": "Concept"
-            },
-            {
               "id": "level-6-q-27",
               "number": 27,
-              "question": "What are the limits of conformal methods?",
+              "question": "What is the difference between a confidence interval and a prediction interval?",
               "category": "Uncertainty and deployment",
               "type": "Concept"
             },
             {
               "id": "level-6-q-28",
               "number": 28,
+              "question": "How does conformal prediction provide coverage guarantees?",
+              "category": "Uncertainty and deployment",
+              "type": "Concept"
+            },
+            {
+              "id": "level-6-q-29",
+              "number": 29,
+              "question": "What are the limits of conformal methods?",
+              "category": "Uncertainty and deployment",
+              "type": "Concept"
+            },
+            {
+              "id": "level-6-q-30",
+              "number": 30,
               "question": "Why do offline improvements often fail to appear online?",
               "category": "Uncertainty and deployment",
               "type": "Debugging"
             },
             {
-              "id": "level-6-q-29",
-              "number": 29,
+              "id": "level-6-q-31",
+              "number": 31,
               "question": "How would you design a frozen evaluation set and govern it?",
               "category": "Uncertainty and deployment",
               "type": "Design"
             },
             {
-              "id": "level-6-q-30",
-              "number": 30,
+              "id": "level-6-q-32",
+              "number": 32,
               "question": "What would make you distrust a 0.99 AUC result on a new dataset?",
               "category": "Uncertainty and deployment",
               "type": "Concept"
@@ -77754,7 +77891,9 @@
         "level-6-q-27",
         "level-6-q-28",
         "level-6-q-29",
-        "level-6-q-30"
+        "level-6-q-30",
+        "level-6-q-31",
+        "level-6-q-32"
       ]
     },
     {

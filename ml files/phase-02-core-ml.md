@@ -1625,6 +1625,27 @@ $$
 
 ---
 
+### Module 6.1.4 — Learning theory essentials
+
+- The PAC framework: what "probably approximately correct" promises.
+- VC dimension and shattering; why capacity, not parameter count, controls generalisation.
+- Generalisation bounds and why they are loose for deep networks (link forward to 8.8).
+- Concentration for evaluation: Hoeffding's inequality and how big a test set must be.
+- Rademacher complexity at a conceptual level.
+
+$$
+P\big(|\hat R_n - R| > \epsilon\big)\le 2e^{-2n\epsilon^2}
+\quad\Rightarrow\quad
+n \ge \frac{\ln(2/\delta)}{2\epsilon^2}
+$$
+
+**Practice tasks**
+
+- Compute the test-set size needed to estimate accuracy within ±1% at 95% confidence, and check it by simulation.
+- Show that a linear classifier in 2-D shatters 3 points but not 4.
+
+---
+
 > **Module completion gate (6.1).** You can explain what your evaluation estimates, what assumptions it needs, and how noisy the estimate is.
 
 ---
@@ -2137,6 +2158,8 @@ eval-forge/
 - When does more data stop helping?
 - What is double descent, and does it change how you should work?
 - Why can a model with lower training error generalise worse?
+- What is VC dimension, and why are classical generalisation bounds loose for deep neural networks?
+- How does Hoeffding's inequality determine the test-set size needed to estimate accuracy within a target margin?
 
 ### D. Comparison and error analysis
 
@@ -2178,6 +2201,7 @@ eval-forge/
 - I can build an error taxonomy and evaluate slices.
 - I can attach calibrated uncertainty to predictions.
 - I understand why offline evaluation does not guarantee online success.
+- I can explain PAC learning, VC dimension, and Hoeffding's inequality for test-set sizing.
 
 ### Practical skills
 
@@ -2374,6 +2398,7 @@ Answer these out loud, without notes. If any answer takes more than 60 seconds, 
 | Effective $n$ (clustered) | $n_{\text{eff}}\approx\frac{n}{1+(m-1)\rho}$ |
 | Conformal quantile | $\hat q$ at level $\lceil (n+1)(1-\alpha)\rceil/n$ |
 | GMM responsibilities (EM) | $\gamma_{ik}=\frac{\pi_k\,\mathcal N(x_i\mid\mu_k,\Sigma_k)}{\sum_j \pi_j\,\mathcal N(x_i\mid\mu_j,\Sigma_j)}$ |
+| Hoeffding bound | $P(\lvert\hat R_n - R\rvert > \epsilon)\le 2e^{-2n\epsilon^2} \Rightarrow n \ge \frac{\ln(2/\delta)}{2\epsilon^2}$ |
 
 ## B. Twelve-week schedule
 
