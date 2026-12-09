@@ -5,10 +5,10 @@
     "totalPhases": 7,
     "totalLevels": 20,
     "totalSections": 188,
-    "totalModules": 415,
-    "totalCheckables": 4150,
+    "totalModules": 417,
+    "totalCheckables": 4165,
     "totalProjects": 26,
-    "totalQuestions": 534
+    "totalQuestions": 537
   },
   "phases": [
     {
@@ -3233,8 +3233,8 @@
           "difficulty": "Intermediate → Advanced",
           "mainProject": "A **tuned, calibrated, interpreted tabular model** that beats a strong baseline",
           "totalSections": 10,
-          "totalModules": 26,
-          "checkableCount": 240,
+          "totalModules": 28,
+          "checkableCount": 255,
           "checkableIds": [
             "level-5-sec-5-1-5-1-1-from-decision-to-prediction-item-1",
             "level-5-sec-5-1-5-1-1-from-decision-to-prediction-item-2",
@@ -3375,7 +3375,21 @@
             "level-5-sec-5-6-5-6-3-anomaly-detection-item-5",
             "level-5-sec-5-6-5-6-3-anomaly-detection-item-6",
             "level-5-sec-5-6-5-6-3-anomaly-detection-item-7",
-            "level-5-sec-5-6-5-6-3-anomaly-detection-gate-8",
+            "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-1",
+            "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-2",
+            "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-3",
+            "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-4",
+            "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-5",
+            "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-6",
+            "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-7",
+            "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-1",
+            "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-2",
+            "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-3",
+            "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-4",
+            "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-5",
+            "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-6",
+            "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-7",
+            "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-gate-8",
             "level-5-sec-5-7-5-7-1-search-strategies-item-1",
             "level-5-sec-5-7-5-7-1-search-strategies-item-2",
             "level-5-sec-5-7-5-7-1-search-strategies-item-3",
@@ -3467,6 +3481,7 @@
             "level-5-assess-knowledge-item-5",
             "level-5-assess-knowledge-item-6",
             "level-5-assess-knowledge-item-7",
+            "level-5-assess-knowledge-item-8",
             "level-5-assess-practical-skills-item-1",
             "level-5-assess-practical-skills-item-2",
             "level-5-assess-practical-skills-item-3",
@@ -4340,6 +4355,10 @@
                     [
                       "Conformal quantile",
                       "$\\hat q$ at level $\\lceil (n+1)(1-\\alpha)\\rceil/n$"
+                    ],
+                    [
+                      "GMM responsibilities (EM)",
+                      "$\\gamma_{ik}=\\frac{\\pi_k\\,\\mathcal N(x_i\\mid\\mu_k,\\Sigma_k)}{\\sum_j \\pi_j\\,\\mathcal N(x_i\\mid\\mu_j,\\Sigma_j)}$"
                     ]
                   ]
                 }
@@ -4388,7 +4407,7 @@
                     ],
                     [
                       "7",
-                      "L5: unsupervised methods, tuning, nested CV",
+                      "L5: unsupervised methods (GMM/EM, HMMs, Kalman), tuning, nested CV",
                       "Unbiased tuned score"
                     ],
                     [
@@ -4864,7 +4883,21 @@
         "level-5-sec-5-6-5-6-3-anomaly-detection-item-5",
         "level-5-sec-5-6-5-6-3-anomaly-detection-item-6",
         "level-5-sec-5-6-5-6-3-anomaly-detection-item-7",
-        "level-5-sec-5-6-5-6-3-anomaly-detection-gate-8",
+        "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-1",
+        "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-2",
+        "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-3",
+        "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-4",
+        "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-5",
+        "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-6",
+        "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-7",
+        "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-1",
+        "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-2",
+        "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-3",
+        "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-4",
+        "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-5",
+        "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-6",
+        "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-7",
+        "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-gate-8",
         "level-5-sec-5-7-5-7-1-search-strategies-item-1",
         "level-5-sec-5-7-5-7-1-search-strategies-item-2",
         "level-5-sec-5-7-5-7-1-search-strategies-item-3",
@@ -4956,6 +4989,7 @@
         "level-5-assess-knowledge-item-5",
         "level-5-assess-knowledge-item-6",
         "level-5-assess-knowledge-item-7",
+        "level-5-assess-knowledge-item-8",
         "level-5-assess-practical-skills-item-1",
         "level-5-assess-practical-skills-item-2",
         "level-5-assess-practical-skills-item-3",
@@ -31582,12 +31616,6 @@
                       "text": "Compare three detectors' precision–recall trade-offs."
                     }
                   ]
-                },
-                {
-                  "type": "callout",
-                  "variant": "gate",
-                  "text": "**Module completion gate (5.6).** You can cluster, reduce, or detect anomalies with a method you can justify, and show the result is stable and useful.",
-                  "checkId": "level-5-sec-5-6-5-6-3-anomaly-detection-gate-8"
                 }
               ],
               "checkableIds": [
@@ -31597,8 +31625,144 @@
                 "level-5-sec-5-6-5-6-3-anomaly-detection-item-4",
                 "level-5-sec-5-6-5-6-3-anomaly-detection-item-5",
                 "level-5-sec-5-6-5-6-3-anomaly-detection-item-6",
-                "level-5-sec-5-6-5-6-3-anomaly-detection-item-7",
-                "level-5-sec-5-6-5-6-3-anomaly-detection-gate-8"
+                "level-5-sec-5-6-5-6-3-anomaly-detection-item-7"
+              ]
+            },
+            {
+              "id": "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm",
+              "code": "5.6.4",
+              "title": "Gaussian mixtures and the EM algorithm",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-1",
+                      "text": "Mixture models as soft clustering; how they relate to k-means."
+                    },
+                    {
+                      "id": "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-2",
+                      "text": "The EM algorithm: E-step responsibilities, M-step parameter updates, monotone likelihood increase."
+                    },
+                    {
+                      "id": "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-3",
+                      "text": "Covariance types, initialisation, and local optima."
+                    },
+                    {
+                      "id": "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-4",
+                      "text": "Choosing the number of components with BIC/AIC."
+                    },
+                    {
+                      "id": "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-5",
+                      "text": "EM as a general recipe for missing or latent data."
+                    }
+                  ]
+                },
+                {
+                  "type": "math",
+                  "latex": "\\gamma_{ik}=\\frac{\\pi_k\\,\\mathcal N(x_i\\mid\\mu_k,\\Sigma_k)}{\\sum_j \\pi_j\\,\\mathcal N(x_i\\mid\\mu_j,\\Sigma_j)},\\qquad\n\\mu_k=\\frac{\\sum_i\\gamma_{ik}x_i}{\\sum_i\\gamma_{ik}}"
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-6",
+                      "text": "Implement EM for a 1-D and a 2-D GMM in NumPy and match `sklearn.mixture.GaussianMixture`."
+                    },
+                    {
+                      "id": "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-7",
+                      "text": "Plot the log-likelihood per iteration and show two different local optima from different seeds."
+                    }
+                  ]
+                }
+              ],
+              "checkableIds": [
+                "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-1",
+                "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-2",
+                "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-3",
+                "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-4",
+                "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-5",
+                "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-6",
+                "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-7"
+              ]
+            },
+            {
+              "id": "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering",
+              "code": "5.6.5",
+              "title": "Hidden Markov models and state-space filtering",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-1",
+                      "text": "Hidden states, transition and emission matrices."
+                    },
+                    {
+                      "id": "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-2",
+                      "text": "The forward–backward algorithm and Viterbi decoding."
+                    },
+                    {
+                      "id": "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-3",
+                      "text": "Baum–Welch as EM for HMMs."
+                    },
+                    {
+                      "id": "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-4",
+                      "text": "The Kalman filter as the linear-Gaussian state-space model; predict and update steps."
+                    },
+                    {
+                      "id": "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-5",
+                      "text": "Where these still win: small data, interpretability, sensor and finance signals."
+                    }
+                  ]
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-6",
+                      "text": "Implement Viterbi for a weather/activity HMM and verify it against brute-force enumeration on short sequences."
+                    },
+                    {
+                      "id": "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-7",
+                      "text": "Track a noisy 1-D signal with a Kalman filter and compare its error with a moving average."
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "gate",
+                  "text": "**Module completion gate (5.6).** You can cluster, reduce, or detect anomalies with a method you can justify, and show the result is stable and useful.",
+                  "checkId": "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-gate-8"
+                }
+              ],
+              "checkableIds": [
+                "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-1",
+                "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-2",
+                "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-3",
+                "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-4",
+                "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-5",
+                "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-6",
+                "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-7",
+                "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-gate-8"
               ]
             }
           ],
@@ -31626,7 +31790,21 @@
             "level-5-sec-5-6-5-6-3-anomaly-detection-item-5",
             "level-5-sec-5-6-5-6-3-anomaly-detection-item-6",
             "level-5-sec-5-6-5-6-3-anomaly-detection-item-7",
-            "level-5-sec-5-6-5-6-3-anomaly-detection-gate-8"
+            "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-1",
+            "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-2",
+            "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-3",
+            "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-4",
+            "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-5",
+            "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-6",
+            "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-7",
+            "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-1",
+            "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-2",
+            "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-3",
+            "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-4",
+            "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-5",
+            "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-6",
+            "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-7",
+            "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-gate-8"
           ]
         },
         {
@@ -32704,6 +32882,27 @@
                 "question": "What would make you choose a simpler model despite a lower score?",
                 "category": "Practical modelling",
                 "type": "Scenario"
+              },
+              {
+                "id": "level-5-q-20",
+                "number": 20,
+                "question": "Why is EM guaranteed to never decrease the log-likelihood, and why can it still land in a poor local optimum?",
+                "category": "Practical modelling",
+                "type": "Concept"
+              },
+              {
+                "id": "level-5-q-21",
+                "number": 21,
+                "question": "How does a Gaussian mixture model differ from k-means, and when does each fail?",
+                "category": "Practical modelling",
+                "type": "Debugging"
+              },
+              {
+                "id": "level-5-q-22",
+                "number": 22,
+                "question": "What is the difference between the forward–backward algorithm and Viterbi decoding in an HMM?",
+                "category": "Practical modelling",
+                "type": "Concept"
               }
             ]
           },
@@ -32712,43 +32911,43 @@
             "rawHeading": "D. Calibration and interpretation",
             "questions": [
               {
-                "id": "level-5-q-20",
-                "number": 20,
-                "question": "What does it mean for a model to be calibrated?",
-                "category": "Calibration and interpretation",
-                "type": "Concept"
-              },
-              {
-                "id": "level-5-q-21",
-                "number": 21,
-                "question": "How do you measure calibration, and what are ECE's weaknesses?",
-                "category": "Calibration and interpretation",
-                "type": "Concept"
-              },
-              {
-                "id": "level-5-q-22",
-                "number": 22,
-                "question": "When does calibration matter, and when does it not?",
-                "category": "Calibration and interpretation",
-                "type": "Concept"
-              },
-              {
                 "id": "level-5-q-23",
                 "number": 23,
-                "question": "What is the difference between impurity importance and permutation importance?",
+                "question": "What does it mean for a model to be calibrated?",
                 "category": "Calibration and interpretation",
                 "type": "Concept"
               },
               {
                 "id": "level-5-q-24",
                 "number": 24,
-                "question": "How does SHAP work, and what does it not tell you?",
+                "question": "How do you measure calibration, and what are ECE's weaknesses?",
                 "category": "Calibration and interpretation",
                 "type": "Concept"
               },
               {
                 "id": "level-5-q-25",
                 "number": 25,
+                "question": "When does calibration matter, and when does it not?",
+                "category": "Calibration and interpretation",
+                "type": "Concept"
+              },
+              {
+                "id": "level-5-q-26",
+                "number": 26,
+                "question": "What is the difference between impurity importance and permutation importance?",
+                "category": "Calibration and interpretation",
+                "type": "Concept"
+              },
+              {
+                "id": "level-5-q-27",
+                "number": 27,
+                "question": "How does SHAP work, and what does it not tell you?",
+                "category": "Calibration and interpretation",
+                "type": "Concept"
+              },
+              {
+                "id": "level-5-q-28",
+                "number": 28,
                 "question": "When would you not trust a partial dependence plot?",
                 "category": "Calibration and interpretation",
                 "type": "Scenario"
@@ -32760,36 +32959,36 @@
             "rawHeading": "E. Scenario questions",
             "questions": [
               {
-                "id": "level-5-q-26",
-                "number": 26,
-                "question": "Your model improves offline by 3% but adds 40ms latency. How do you decide?",
-                "category": "Scenario questions",
-                "type": "Concept"
-              },
-              {
-                "id": "level-5-q-27",
-                "number": 27,
-                "question": "A stakeholder asks why a specific customer was rejected. What do you give them?",
-                "category": "Scenario questions",
-                "type": "Concept"
-              },
-              {
-                "id": "level-5-q-28",
-                "number": 28,
-                "question": "Your best model is a stacked ensemble your team cannot maintain. What do you do?",
-                "category": "Scenario questions",
-                "type": "Concept"
-              },
-              {
                 "id": "level-5-q-29",
                 "number": 29,
-                "question": "Your model's calibration degrades over six months. How do you detect and fix it?",
+                "question": "Your model improves offline by 3% but adds 40ms latency. How do you decide?",
                 "category": "Scenario questions",
                 "type": "Concept"
               },
               {
                 "id": "level-5-q-30",
                 "number": 30,
+                "question": "A stakeholder asks why a specific customer was rejected. What do you give them?",
+                "category": "Scenario questions",
+                "type": "Concept"
+              },
+              {
+                "id": "level-5-q-31",
+                "number": 31,
+                "question": "Your best model is a stacked ensemble your team cannot maintain. What do you do?",
+                "category": "Scenario questions",
+                "type": "Concept"
+              },
+              {
+                "id": "level-5-q-32",
+                "number": 32,
+                "question": "Your model's calibration degrades over six months. How do you detect and fix it?",
+                "category": "Scenario questions",
+                "type": "Concept"
+              },
+              {
+                "id": "level-5-q-33",
+                "number": 33,
                 "question": "You need to retrain weekly with 1/10th the compute. How does your model choice change?",
                 "category": "Scenario questions",
                 "type": "Coding"
@@ -32827,7 +33026,10 @@
           "level-5-q-27",
           "level-5-q-28",
           "level-5-q-29",
-          "level-5-q-30"
+          "level-5-q-30",
+          "level-5-q-31",
+          "level-5-q-32",
+          "level-5-q-33"
         ]
       },
       "assessment": {
@@ -32867,6 +33069,10 @@
                   {
                     "id": "level-5-assess-knowledge-item-7",
                     "text": "I can calibrate probabilities and explain the limits of interpretation."
+                  },
+                  {
+                    "id": "level-5-assess-knowledge-item-8",
+                    "text": "I can fit Gaussian mixtures with EM and apply HMMs (Viterbi, forward–backward) and Kalman filters to latent-state sequences."
                   }
                 ]
               }
@@ -32941,6 +33147,7 @@
           "level-5-assess-knowledge-item-5",
           "level-5-assess-knowledge-item-6",
           "level-5-assess-knowledge-item-7",
+          "level-5-assess-knowledge-item-8",
           "level-5-assess-practical-skills-item-1",
           "level-5-assess-practical-skills-item-2",
           "level-5-assess-practical-skills-item-3",
@@ -33092,7 +33299,21 @@
         "level-5-sec-5-6-5-6-3-anomaly-detection-item-5",
         "level-5-sec-5-6-5-6-3-anomaly-detection-item-6",
         "level-5-sec-5-6-5-6-3-anomaly-detection-item-7",
-        "level-5-sec-5-6-5-6-3-anomaly-detection-gate-8",
+        "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-1",
+        "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-2",
+        "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-3",
+        "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-4",
+        "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-5",
+        "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-6",
+        "level-5-sec-5-6-5-6-4-gaussian-mixtures-and-the-em-algorithm-item-7",
+        "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-1",
+        "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-2",
+        "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-3",
+        "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-4",
+        "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-5",
+        "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-6",
+        "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-item-7",
+        "level-5-sec-5-6-5-6-5-hidden-markov-models-and-state-space-filtering-gate-8",
         "level-5-sec-5-7-5-7-1-search-strategies-item-1",
         "level-5-sec-5-7-5-7-1-search-strategies-item-2",
         "level-5-sec-5-7-5-7-1-search-strategies-item-3",
@@ -33184,6 +33405,7 @@
         "level-5-assess-knowledge-item-5",
         "level-5-assess-knowledge-item-6",
         "level-5-assess-knowledge-item-7",
+        "level-5-assess-knowledge-item-8",
         "level-5-assess-practical-skills-item-1",
         "level-5-assess-practical-skills-item-2",
         "level-5-assess-practical-skills-item-3",
@@ -33194,7 +33416,7 @@
         "level-5-assess-project-item-3",
         "level-5-assess-project-gate-4"
       ],
-      "totalModules": 26,
+      "totalModules": 28,
       "totalSections": 10
     },
     {
@@ -77095,6 +77317,27 @@
               "question": "What would make you choose a simpler model despite a lower score?",
               "category": "Practical modelling",
               "type": "Scenario"
+            },
+            {
+              "id": "level-5-q-20",
+              "number": 20,
+              "question": "Why is EM guaranteed to never decrease the log-likelihood, and why can it still land in a poor local optimum?",
+              "category": "Practical modelling",
+              "type": "Concept"
+            },
+            {
+              "id": "level-5-q-21",
+              "number": 21,
+              "question": "How does a Gaussian mixture model differ from k-means, and when does each fail?",
+              "category": "Practical modelling",
+              "type": "Debugging"
+            },
+            {
+              "id": "level-5-q-22",
+              "number": 22,
+              "question": "What is the difference between the forward–backward algorithm and Viterbi decoding in an HMM?",
+              "category": "Practical modelling",
+              "type": "Concept"
             }
           ]
         },
@@ -77103,43 +77346,43 @@
           "rawHeading": "D. Calibration and interpretation",
           "questions": [
             {
-              "id": "level-5-q-20",
-              "number": 20,
-              "question": "What does it mean for a model to be calibrated?",
-              "category": "Calibration and interpretation",
-              "type": "Concept"
-            },
-            {
-              "id": "level-5-q-21",
-              "number": 21,
-              "question": "How do you measure calibration, and what are ECE's weaknesses?",
-              "category": "Calibration and interpretation",
-              "type": "Concept"
-            },
-            {
-              "id": "level-5-q-22",
-              "number": 22,
-              "question": "When does calibration matter, and when does it not?",
-              "category": "Calibration and interpretation",
-              "type": "Concept"
-            },
-            {
               "id": "level-5-q-23",
               "number": 23,
-              "question": "What is the difference between impurity importance and permutation importance?",
+              "question": "What does it mean for a model to be calibrated?",
               "category": "Calibration and interpretation",
               "type": "Concept"
             },
             {
               "id": "level-5-q-24",
               "number": 24,
-              "question": "How does SHAP work, and what does it not tell you?",
+              "question": "How do you measure calibration, and what are ECE's weaknesses?",
               "category": "Calibration and interpretation",
               "type": "Concept"
             },
             {
               "id": "level-5-q-25",
               "number": 25,
+              "question": "When does calibration matter, and when does it not?",
+              "category": "Calibration and interpretation",
+              "type": "Concept"
+            },
+            {
+              "id": "level-5-q-26",
+              "number": 26,
+              "question": "What is the difference between impurity importance and permutation importance?",
+              "category": "Calibration and interpretation",
+              "type": "Concept"
+            },
+            {
+              "id": "level-5-q-27",
+              "number": 27,
+              "question": "How does SHAP work, and what does it not tell you?",
+              "category": "Calibration and interpretation",
+              "type": "Concept"
+            },
+            {
+              "id": "level-5-q-28",
+              "number": 28,
               "question": "When would you not trust a partial dependence plot?",
               "category": "Calibration and interpretation",
               "type": "Scenario"
@@ -77151,36 +77394,36 @@
           "rawHeading": "E. Scenario questions",
           "questions": [
             {
-              "id": "level-5-q-26",
-              "number": 26,
-              "question": "Your model improves offline by 3% but adds 40ms latency. How do you decide?",
-              "category": "Scenario questions",
-              "type": "Concept"
-            },
-            {
-              "id": "level-5-q-27",
-              "number": 27,
-              "question": "A stakeholder asks why a specific customer was rejected. What do you give them?",
-              "category": "Scenario questions",
-              "type": "Concept"
-            },
-            {
-              "id": "level-5-q-28",
-              "number": 28,
-              "question": "Your best model is a stacked ensemble your team cannot maintain. What do you do?",
-              "category": "Scenario questions",
-              "type": "Concept"
-            },
-            {
               "id": "level-5-q-29",
               "number": 29,
-              "question": "Your model's calibration degrades over six months. How do you detect and fix it?",
+              "question": "Your model improves offline by 3% but adds 40ms latency. How do you decide?",
               "category": "Scenario questions",
               "type": "Concept"
             },
             {
               "id": "level-5-q-30",
               "number": 30,
+              "question": "A stakeholder asks why a specific customer was rejected. What do you give them?",
+              "category": "Scenario questions",
+              "type": "Concept"
+            },
+            {
+              "id": "level-5-q-31",
+              "number": 31,
+              "question": "Your best model is a stacked ensemble your team cannot maintain. What do you do?",
+              "category": "Scenario questions",
+              "type": "Concept"
+            },
+            {
+              "id": "level-5-q-32",
+              "number": 32,
+              "question": "Your model's calibration degrades over six months. How do you detect and fix it?",
+              "category": "Scenario questions",
+              "type": "Concept"
+            },
+            {
+              "id": "level-5-q-33",
+              "number": 33,
               "question": "You need to retrain weekly with 1/10th the compute. How does your model choice change?",
               "category": "Scenario questions",
               "type": "Coding"
@@ -77218,7 +77461,10 @@
         "level-5-q-27",
         "level-5-q-28",
         "level-5-q-29",
-        "level-5-q-30"
+        "level-5-q-30",
+        "level-5-q-31",
+        "level-5-q-32",
+        "level-5-q-33"
       ]
     },
     {

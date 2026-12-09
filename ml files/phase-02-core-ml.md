@@ -1143,6 +1143,41 @@ $$
 
 ---
 
+### Module 5.6.4 — Gaussian mixtures and the EM algorithm
+
+- Mixture models as soft clustering; how they relate to k-means.
+- The EM algorithm: E-step responsibilities, M-step parameter updates, monotone likelihood increase.
+- Covariance types, initialisation, and local optima.
+- Choosing the number of components with BIC/AIC.
+- EM as a general recipe for missing or latent data.
+
+$$
+\gamma_{ik}=\frac{\pi_k\,\mathcal N(x_i\mid\mu_k,\Sigma_k)}{\sum_j \pi_j\,\mathcal N(x_i\mid\mu_j,\Sigma_j)},\qquad
+\mu_k=\frac{\sum_i\gamma_{ik}x_i}{\sum_i\gamma_{ik}}
+$$
+
+**Practice tasks**
+
+- Implement EM for a 1-D and a 2-D GMM in NumPy and match `sklearn.mixture.GaussianMixture`.
+- Plot the log-likelihood per iteration and show two different local optima from different seeds.
+
+---
+
+### Module 5.6.5 — Hidden Markov models and state-space filtering
+
+- Hidden states, transition and emission matrices.
+- The forward–backward algorithm and Viterbi decoding.
+- Baum–Welch as EM for HMMs.
+- The Kalman filter as the linear-Gaussian state-space model; predict and update steps.
+- Where these still win: small data, interpretability, sensor and finance signals.
+
+**Practice tasks**
+
+- Implement Viterbi for a weather/activity HMM and verify it against brute-force enumeration on short sequences.
+- Track a noisy 1-D signal with a Kalman filter and compare its error with a moving average.
+
+---
+
 > **Module completion gate (5.6).** You can cluster, reduce, or detect anomalies with a method you can justify, and show the result is stable and useful.
 
 ---
@@ -1445,6 +1480,9 @@ tabular-arena/
 - Grid, random, or Bayesian search — how do you choose and why?
 - How do you decide when to stop tuning?
 - What would make you choose a simpler model despite a lower score?
+- Why is EM guaranteed to never decrease the log-likelihood, and why can it still land in a poor local optimum?
+- How does a Gaussian mixture model differ from k-means, and when does each fail?
+- What is the difference between the forward–backward algorithm and Viterbi decoding in an HMM?
 
 ### D. Calibration and interpretation
 
@@ -1484,6 +1522,7 @@ tabular-arena/
 - I can cluster, reduce dimensions, and detect anomalies with justified choices.
 - I understand hyperparameter search and nested validation.
 - I can calibrate probabilities and explain the limits of interpretation.
+- I can fit Gaussian mixtures with EM and apply HMMs (Viterbi, forward–backward) and Kalman filters to latent-state sequences.
 
 ### Practical skills
 
@@ -2333,6 +2372,7 @@ Answer these out loud, without notes. If any answer takes more than 60 seconds, 
 | Bias–variance | $\mathbb{E}[(y-\hat f)^2]=\text{bias}^2+\text{variance}+\sigma^2$ |
 | Effective $n$ (clustered) | $n_{\text{eff}}\approx\frac{n}{1+(m-1)\rho}$ |
 | Conformal quantile | $\hat q$ at level $\lceil (n+1)(1-\alpha)\rceil/n$ |
+| GMM responsibilities (EM) | $\gamma_{ik}=\frac{\pi_k\,\mathcal N(x_i\mid\mu_k,\Sigma_k)}{\sum_j \pi_j\,\mathcal N(x_i\mid\mu_j,\Sigma_j)}$ |
 
 ## B. Twelve-week schedule
 
@@ -2344,7 +2384,7 @@ Answer these out loud, without notes. If any answer takes more than 60 seconds, 
 | 4 | L4: leakage audit, imbalance, versioning **+ L4 capstone** | `feature-forge` signed off |
 | 5 | L5: framing, baselines, linear models, regularisation | Baseline table with intervals |
 | 6 | L5: trees, forests, boosting, libraries | Boosted model beats baseline |
-| 7 | L5: unsupervised methods, tuning, nested CV | Unbiased tuned score |
+| 7 | L5: unsupervised methods (GMM/EM, HMMs, Kalman), tuning, nested CV | Unbiased tuned score |
 | 8 | L5: model selection, interpretation, calibration **+ L5 capstone** | `tabular-arena` complete |
 | 9 | L6: generalization, splits, metrics | Protocol frozen in Git |
 | 10 | L6: comparison tests, slice analysis, error taxonomy | Slice table + taxonomy |
