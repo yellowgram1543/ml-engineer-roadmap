@@ -36,14 +36,18 @@
 
 ### Learn — checklist
 
-- [ ] Define the DP state in one clear English sentence before touching code.
-- [ ] Identify base cases and boundary offsets explicitly (dp[0], dp[1]).
-- [ ] Compress space from O(n) array to O(1) variables whenever only previous 2 states are needed.
-- [ ] Top-down → bottom-up conversion: memo keys become table indices, and recursion order becomes loop order.
-- [ ] Memoisation in Python: `@functools.lru_cache(None)`, and `sys.setrecursionlimit` for deep recursion.
-- [ ] LIS in O(n log n) with `bisect_left` on a "tails" array; know that `tails` is not the LIS itself.
-- [ ] Kadane's algorithm is 1D DP: `dp[i] = max(nums[i], dp[i-1] + nums[i])`.
-- [ ] Counting DP versus optimisation DP: sum over transitions versus min/max; take results modulo `10^9+7`.
+- [ ] **Concept** — Explain DP as recursion + overlapping subproblems + optimal substructure.
+- [ ] **Concept** — State the five parts of every DP: state, transition, base cases, evaluation order, final answer.
+- [ ] **Operations** — State complexity = number of states × transitions per state; count both before coding.
+- [ ] **Templates** — Write top-down memoisation with `@lru_cache(None)` (and raise the recursion limit).
+- [ ] **Templates** — Write the conversion from top-down to a bottom-up table (memo keys become indices; recursion order becomes loop order).
+- [ ] **Templates** — Write O(1) space compression when only the last 2 states are needed.
+- [ ] **Variants** — Recognise the triggers: "number of ways", "minimum/maximum cost", "can you reach", "longest increasing".
+- [ ] **Variants** — Know the 1D families: Fibonacci-like (stairs), take/skip (robber), Kadane as DP, split a prefix into words.
+- [ ] **Variants** — Write LIS in O(n²) and in O(n log n) with `bisect` on a tails array.
+- [ ] **Pitfalls** — State the DP state in one English sentence before coding.
+- [ ] **Pitfalls** — Write base cases and offsets explicitly (`dp[0]`, `dp[1]`); take counting answers mod 10⁹+7.
+- [ ] **Proof** — Derive each recurrence from "what was the last decision?", and show with an example why greedy fails.
 
 ### Concept drill
 
@@ -98,14 +102,16 @@
 
 ### Learn — checklist
 
-- [ ] Distinguish 0/1 knapsack (backwards loop) from unbounded knapsack (forwards loop).
-- [ ] Transform Target Sum into a positive subset sum target: P = (sum + S) / 2.
-- [ ] Space-optimize 2D knapsack matrix dp[n][W] into a 1D rolling array dp[W].
-- [ ] Loop order decides counting: coins outer gives combinations (Coin Change II); amount outer gives permutations (Combination Sum IV).
-- [ ] Unreachable states: initialise with infinity and check before returning; return -1 if still infinite.
-- [ ] Recognising disguised knapsack: "split into two groups", "reach exactly target", "pick items under a budget".
-- [ ] Multi-dimensional capacity (Ones and Zeroes): a 2D capacity array, still looped backwards.
-- [ ] Complexity is pseudo-polynomial, O(n·W); say why it is not polynomial in input size.
+- [ ] **Concept** — Explain the knapsack state (items × capacity), and 0/1 vs unbounded vs bounded.
+- [ ] **Operations** — State O(n·W) and why it is **pseudo-polynomial**; know that a huge W means DP is the wrong tool.
+- [ ] **Templates** — Write the 2D table, then compress it to a 1D rolling array.
+- [ ] **Templates** — Write 0/1 knapsack (capacity loop **backwards**) and unbounded (capacity loop **forwards**).
+- [ ] **Templates** — Write counting loops correctly: combinations (items outer) vs permutations (amount outer).
+- [ ] **Variants** — Recognise the triggers: "split into two equal-sum groups", "reach exactly target", "assign + or −", "fewest coins", "number of ways to make change", "two budgets".
+- [ ] **Variants** — Derive the ± assignment reduction to subset sum with P = (sum + target) / 2.
+- [ ] **Variants** — Use a 2D array (still looping backwards) for a 2D capacity (two budgets).
+- [ ] **Pitfalls** — Avoid uninitialised states: set unreachable states to ∞, return −1 if still ∞, and check parity and feasibility before building the table.
+- [ ] **Proof** — Explain why backward iteration prevents reusing an item.
 
 ### Concept drill
 
@@ -161,14 +167,16 @@
 
 ### Learn — checklist
 
-- [ ] Handle 0-indexed string matrix offsets with dummy 0-th row and column.
-- [ ] Recognize when grid constraints require reverse DP (bottom-right to top-left).
-- [ ] Space-optimize 2D string DP from O(M×N) to O(N) using two rows or one rolling row.
-- [ ] Palindrome DP: `is_pal[i][j] = s[i]==s[j] and is_pal[i+1][j-1]`; fill by increasing length.
-- [ ] Longest palindromic subsequence equals LCS of `s` and `reversed(s)`; know both derivations.
-- [ ] Reconstructing the answer (the actual LCS or edit script) by walking the table backwards.
-- [ ] Distinct subsequences: counting DP with an "include or skip" transition.
-- [ ] Grids with obstacles: zero out blocked cells and still handle the first row and column.
+- [ ] **Concept** — Explain the two-index state `dp[i][j]` over two prefixes, or a grid cell.
+- [ ] **Operations** — State O(mn) time and how to reduce space to O(n) with one or two rows.
+- [ ] **Templates** — Write grid-path DP (unique paths / minimum path sum).
+- [ ] **Templates** — Write LCS and edit distance, with a dummy 0-th row and column.
+- [ ] **Templates** — Write palindrome DP filled by increasing length.
+- [ ] **Variants** — Recognise the triggers: "two strings", "paths in a grid", "palindromic substring/subsequence", "count distinct subsequences", "pattern with `.`/`*`/`?`".
+- [ ] **Variants** — Use reverse fill (bottom-right to top-left) when the constraint depends on the future (minimum health to survive).
+- [ ] **Variants** — Know longest palindromic subsequence = LCS(s, reverse(s)), and regex/wildcard matching as 2D DP.
+- [ ] **Pitfalls** — Avoid index-offset bugs, mishandled obstacles in the first row/column, and filling in the wrong order.
+- [ ] **Proof** — Derive transitions from the last characters (match, insert, delete, replace), and reconstruct the answer by walking back.
 
 ### Concept drill
 
@@ -224,14 +232,16 @@
 
 ### Learn — checklist
 
-- [ ] Order interval DP loops by increasing interval length to guarantee subproblems are solved.
-- [ ] Use postorder traversal on trees so children return answers before parent processes.
-- [ ] State machine DP: identify valid state transitions and handle cooldown days cleanly.
-- [ ] Stock problems as a state machine: hold / not-hold (plus cooldown or transactions-left); one transition table covers all six variants.
-- [ ] Tree DP returns a tuple from each child (e.g. rob / not-rob) and combines at the parent in post-order.
-- [ ] Interval DP template: `for length in 2..n`, `for i`, `j = i+length-1`, `for k in (i, j)`: split.
-- [ ] "Last operation" thinking (Burst Balloons): choose which element goes last in the interval, not first.
-- [ ] Sort-then-LIS problems (Russian Doll): sort by one key ascending and the other descending, then LIS.
+- [ ] **Concept** — State the three state shapes: an interval `[i, j]`, a tree node (returns a tuple), a finite state over time.
+- [ ] **Operations** — State the costs: interval DP O(n³); tree DP O(n); state machine O(n × states).
+- [ ] **Templates** — Write interval DP looped by increasing length, with a split point k.
+- [ ] **Templates** — Write tree DP in post-order, returning a tuple per node (e.g. rob / skip).
+- [ ] **Templates** — Write a state-machine DP as a transition table (hold / sold / rest).
+- [ ] **Variants** — Recognise the triggers: "burst / merge / cut / triangulate" → interval; "choose nodes with neighbour constraints" → tree; "buy/sell with limits, cooldown or fee" → state machine.
+- [ ] **Variants** — Choose the element that goes **last** in an interval, not first (burst balloons).
+- [ ] **Variants** — Use sort-then-LIS for 2D nesting (sort one key ascending, the other descending).
+- [ ] **Pitfalls** — Avoid wrong loop order (by `i` instead of length), wrong range for k, and too many states.
+- [ ] **Proof** — Explain why choosing the "last" operation makes subproblems independent.
 
 ### Concept drill
 
@@ -288,14 +298,16 @@
 
 ### Learn — checklist
 
-- [ ] Recognize when n ≤ 20 indicates an exponential bitmask DP representation.
-- [ ] Master binary exponentiation in O(log n) for fast power computation.
-- [ ] Use memoized minimax recursion with bitmask visited states for game theory problems.
-- [ ] TSP-style bitmask DP: `dp[mask][last]`, O(n²·2ⁿ); feasible up to n ≈ 16–20.
-- [ ] Enumerating submasks: `sub = (sub - 1) & mask`; total cost over all masks is O(3ⁿ).
-- [ ] Game DP with "score difference": `dp = max` over moves of `(gain − opponent's best difference)`.
-- [ ] `nCr mod p`: precompute factorials and inverse factorials (Fermat's little theorem, `p` prime).
-- [ ] Recognising combinatorics shortcuts: Unique Paths is `C(m+n−2, m−1)`.
+- [ ] **Concept** — Explain a mask as a set of used items, and game DP as "the best result for the player to move".
+- [ ] **Operations** — State O(2ⁿ · n) (or O(2ⁿ · n²) for TSP-style), and that n ≤ 20 is the signal.
+- [ ] **Templates** — Write `dp[mask][last]` (TSP-style) and submask enumeration (`sub = (sub − 1) & mask`, O(3ⁿ) total).
+- [ ] **Templates** — Write memoised minimax over `(state, mask)`.
+- [ ] **Templates** — Write nCr mod p with precomputed factorials and inverse factorials (fast power from C6).
+- [ ] **Variants** — Recognise the triggers: "assign n people to n tasks", "visit all nodes", "two players play optimally", "count arrangements".
+- [ ] **Variants** — Use the score-difference trick for two-player games.
+- [ ] **Variants** — Recognise combinatorics shortcuts (e.g. Unique Paths is `C(m+n−2, m−1)`) when counts admit a closed form.
+- [ ] **Pitfalls** — Avoid bit-index mistakes, memory blow-up (2²⁰ × 20 states), and forgetting the base mask.
+- [ ] **Proof** — Explain why score difference captures both players' best play.
 
 ### Concept drill
 
@@ -352,15 +364,16 @@
 
 ### Learn — checklist
 
-- [ ] Apply the 7-step OOD blueprint: Requirements → Entities → Interfaces → Relationships → Patterns → Concurrency → Tests.
-- [ ] Favor Composition over Inheritance to keep classes loosely coupled and testable.
-- [ ] Use Sentinel dummy nodes to eliminate boundary null checks in tree and list hierarchies.
-- [ ] State thread safety considerations (granular locks vs global lock) for all in-memory stores.
-- [ ] SOLID, one sentence each, with one violation example per principle.
-- [ ] Four patterns that cover most LLD rounds: Strategy, Observer, Factory, State; plus why Singleton is usually a smell.
-- [ ] Draw the class diagram (entities, relationships, key methods) before writing any code.
-- [ ] Thread safety basics: lock granularity, a thread-safe bounded queue, and why check-then-act is a race.
-- [ ] Extensibility question: "how would you add X?" should need a new class, not edits to five.
+- [ ] **Concept** — Explain the four OOP pillars and SOLID in one line each.
+- [ ] **Concept** — Choose composition over inheritance, and explain why (looser coupling, easier tests).
+- [ ] **Operations** — Use the 7-step process: Requirements → Entities → Interfaces → Relationships → Patterns → Concurrency → Tests.
+- [ ] **Operations** — Write the class diagram (entities, relationships, key methods) before writing any code.
+- [ ] **Templates** — Write the skeletons of Strategy, Observer, Factory and State, and explain why Singleton is usually a smell.
+- [ ] **Templates** — Write a thread-safe bounded blocking queue with a lock and condition variables (`while` wait loop).
+- [ ] **Variants** — Recognise the classic designs and their core structure: parking lot, LRU cache, rate limiter, elevator, library, vending machine.
+- [ ] **Pitfalls** — Avoid god classes and adding patterns too early; use sentinel nodes to remove boundary checks.
+- [ ] **Pitfalls** — State thread safety for every shared store: lock granularity, and check-then-act races.
+- [ ] **Proof** — Prove extensibility (a new feature needs a new class, not five edits) and testability.
 
 ### Concept drill
 
@@ -416,11 +429,16 @@
 
 ### Learn — checklist
 
-- [ ] State brute force in the first 2 minutes before attempting complex multi-data-structure solutions.
-- [ ] Maintain continuous narration while writing complex multi-pointer / heap loops.
-- [ ] Execute the 9-step interview script under realistic 45-minute countdown constraints.
-- [ ] Triage a hard problem: split it into known sub-patterns before coding (e.g. "binary search on answer + BFS check").
-- [ ] Partial credit: when stuck at 30 minutes, code the brute force cleanly and state the optimisation you would make.
+- [ ] **Concept** — Explain that most hard problems are two known patterns combined.
+- [ ] **Operations** — State the brute force within the first 2 minutes, before any complex solution.
+- [ ] **Operations** — Use the 9-step interview script under a 45-minute countdown.
+- [ ] **Templates** — Use the decomposition checklist: list the sub-questions the answer needs, map each to a pattern, then combine.
+- [ ] **Templates** — Write a clean brute-force fallback if stuck at minute 30, then state the bottleneck and the next optimisation.
+- [ ] **Variants** — Recognise the common combinations: binary search + BFS/greedy check, heap + greedy, prefix sums + monotonic deque, merge sort + counting, DP + bitmask.
+- [ ] **Pitfalls** — Avoid going silent while writing complex loops (keep narrating).
+- [ ] **Pitfalls** — Avoid sunk-cost debugging: abandon an approach if you can't state its invariant or complexity after 5 minutes, and fall back to a clean brute force.
+- [ ] **Proof** — State the invariant and complexity aloud before coding.
+- [ ] **Proof** — Explain edge-case correctness (empty, length-1, duplicates, max constraints) by dry-running aloud before finishing.
 
 ### Concept drill
 
