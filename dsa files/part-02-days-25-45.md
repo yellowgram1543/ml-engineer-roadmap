@@ -39,15 +39,18 @@
 
 ### Learn — checklist
 
-- [ ] **The order rule:** hold `nxt = cur.next` before `cur.next = prev`. Every reversal bug is this rule violated.
-- [ ] Dummy node: use it for *every* problem where the head can change (remove Nth, merge, partition, reverse II).
-- [ ] Reverse a linked list iteratively (4 lines) and recursively, and know the recursion's O(n) stack cost.
-- [ ] Floyd's cycle detection: why the meeting point exists, and why resetting one pointer to `head` and advancing both by one finds the entry.
-- [ ] Middle of the list: even-length behaviour differs between `fast = head` and `fast = head.next`; choose deliberately.
-- [ ] Remove Nth from end with a single pass using a gap of `n`.
-- [ ] Copy List with Random Pointer: hashmap of old→new, or interleaved weaved nodes (O(1) space).
-- [ ] LRU Cache = hashmap + doubly linked list with sentinel head and tail.
-- [ ] Equality vs identity: use `is None`, never `== None`; and never mutate a node you still need.
+- [ ] **Concept** — Explain a node (value + `next`) and singly vs doubly vs circular lists, and why there is no random access.
+- [ ] **Operations** — State the costs: insert/delete at head O(1); at a known node O(1) (doubly) or O(1) with its predecessor (singly); search/index O(n). Compare with arrays.
+- [ ] **Templates** — Write traversal and the dummy (sentinel) head for any problem where the head can change.
+- [ ] **Templates** — Write iterative reversal (4 lines) and recursive reversal.
+- [ ] **Templates** — Write fast/slow pointers for the middle node, and choose deliberately between `fast = head` and `fast = head.next` for even lengths.
+- [ ] **Templates** — Write a gap of n between two pointers (nth node from the end in one pass).
+- [ ] **Variants** — Recognise the triggers: "reverse (part of) a list / in k-groups", "cycle", "middle / palindrome list", "merge sorted lists", "nth from end", "reorder".
+- [ ] **Variants** — Use Floyd's cycle detection and find the entry.
+- [ ] **Variants** — Use a hash map plus a doubly linked list with sentinels to design an O(1) LRU cache.
+- [ ] **Pitfalls** — Avoid violating the order rule: save `nxt = cur.next` before `cur.next = prev`.
+- [ ] **Pitfalls** — Use `is None`; avoid losing the head or mutating a node you still need.
+- [ ] **Proof** — Prove why Floyd's pointers meet, and why resetting one to `head` finds the entry. State the O(n) stack cost of recursive solutions.
 
 ### Concept drill
 
@@ -75,7 +78,7 @@
 | Medium | Linked List Cycle II (LC 142) | Floyd cycle detection and meeting node | 20 min |
 | Medium | Rotate List (LC 61) | Connect tail to head, break at k | 20 min |
 | Medium | Add Two Numbers (LC 2) | Traverse with carry propagation | 20 min |
-| Medium | Copy List with Random Pointer (LC 138) | Interweave nodes or hash map clone | 30 min |
+| Medium | Copy List with Random Pointer (LC 138) | Interweave nodes or hash map clone · old→new map, or interleaving for O(1) space | 30 min |
 | Medium | Flattening a Linked List (GFG / LC 430 Var) | Merge sorted sublists recursively | 30 min |
 | Hard | LRU Cache (LC 146) | Hash map + Doubly Linked List in O(1) | 35 min |
 | Hard | Reverse Nodes in k-Group (LC 25) | Segment reversal with count lookahead | 35 min |
@@ -110,15 +113,18 @@
 
 ### Learn — checklist
 
-- [ ] Valid parentheses: a closing bracket must match the top; a mismatched stack is the failure mode, not just an empty one.
-- [ ] Min stack: store `(value, running_min)` pairs, or a second stack. Know both.
-- [ ] Evaluate RPN: pop order is `b` then `a`, and the operation is `a op b` — get this backwards once and you never will again.
-- [ ] Monotonic stack template: `while stack and cond: pop and record; push i`.
-- [ ] Next greater element: circular array handled by iterating `2n` with `i % n`.
-- [ ] Largest Rectangle in Histogram: sentinel `0` appended, width = `i - stack[-1] - 1` after popping.
-- [ ] Remove K Digits: pop while the top is larger and `k > 0`; then strip leading zeros and handle the empty result.
-- [ ] Decode String: two stacks (counts, strings) — or recursion.
-- [ ] When a stack is the wrong tool: you need min/max *and* arbitrary removal (use a heap or a balanced structure).
+- [ ] **Concept** — Explain LIFO and the two signals for a stack: nesting (last opened closes first) and "nearest previous/next greater or smaller".
+- [ ] **Operations** — State O(1) push/pop/peek with a Python list; store **indices**, not values, when widths or distances matter.
+- [ ] **Templates** — Write the matching/nesting stack.
+- [ ] **Templates** — Write a min-stack (value + running min pairs, or two stacks).
+- [ ] **Templates** — Write the monotonic stack: `while stack and cond: pop and record; push i`.
+- [ ] **Templates** — Write postfix (RPN) evaluation.
+- [ ] **Variants** — Recognise the triggers: "valid/balanced", "next greater/smaller", "span", "largest area/histogram", "smallest result after removing k", "decode nested".
+- [ ] **Variants** — Use a `2n` loop with `i % n` for circular arrays.
+- [ ] **Variants** — Use an increasing stack with a removal budget for "lexicographically smallest after k removals" (strip leading zeros, empty → `"0"`).
+- [ ] **Variants** — Use two stacks (counts and partial strings) or recursion to decode nested encoded strings.
+- [ ] **Pitfalls** — Avoid popping operands in the wrong order (`b` then `a`, compute `a op b`) and guard every pop against an empty stack.
+- [ ] **Proof** — Prove the monotonic stack is O(n) amortised (each index is pushed and popped once). Know when a stack is the wrong tool (arbitrary removal plus min/max → heap).
 
 ### Concept drill
 
@@ -145,7 +151,7 @@
 | Medium | Asteroid Collision (LC 735) | Stack collision resolution with signs | 25 min |
 | Medium | The Celebrity Problem (LC 277) | Stack elimination or two-pointer candidate | 25 min |
 | Medium | Sort a Stack (GFG / Recursion) | Recursion-based insertion sort | 20 min |
-| Hard | Largest Rectangle in Histogram (LC 84) | Monotonic stack with sentinel zero | 35 min |
+| Hard | Largest Rectangle in Histogram (LC 84) | Monotonic stack with sentinel zero · sentinel 0; width i − stack[-1] − 1 | 35 min |
 | Hard | LFU Cache (LC 460) | Frequency map + DLL per frequency tier | 40 min |
 
 ### What interviewers probe
@@ -175,13 +181,16 @@
 
 ### Learn — checklist
 
-- [ ] BFS template: queue holds states, `visited` set added **on enqueue** (not on dequeue) to avoid duplicates in the queue.
-- [ ] Level-order processing: track `len(queue)` at the start of each level for depth.
-- [ ] Monotonic deque for window maximum: store indices, remove from the back while smaller, remove from the front when out of range.
-- [ ] Why a deque beats a heap for a fixed window: O(1) amortised per element instead of O(log k).
-- [ ] Circular queue: `(head + count) % capacity`, and why you need a count or a sentinel slot.
-- [ ] Queue from two stacks: amortised O(1) — the push stack pours into the pop stack only when the latter is empty.
-- [ ] State-space BFS: define the state precisely (position, keys held, remaining budget) before coding.
+- [ ] **Concept** — Explain FIFO, a deque as double-ended, and why BFS finds shortest paths in **unweighted** graphs (it explores by distance).
+- [ ] **Operations** — State `deque.append`/`popleft` O(1) versus `list.pop(0)` O(n).
+- [ ] **Templates** — Write BFS with `visited` marked **on enqueue**.
+- [ ] **Templates** — Write level-by-level BFS using `len(queue)` at the start of each level.
+- [ ] **Templates** — Write the monotonic deque for window maximum (indices; pop smaller from the back, expired from the front).
+- [ ] **Templates** — Write a queue from two stacks, and a circular queue (head + count modulo capacity).
+- [ ] **Variants** — Recognise the triggers: "minimum steps/moves", "shortest transformation", "nearest X from many sources" (multi-source BFS), "maximum in every window".
+- [ ] **Variants** — Use explicit state tuples for state-space BFS (position, keys, remaining budget).
+- [ ] **Pitfalls** — Avoid marking visited on dequeue (duplicate work) and leaving needed fields out of the state.
+- [ ] **Proof** — Explain why a deque beats a heap for a fixed window (O(1) amortised vs O(log k)), and why the two-stack queue is O(1) amortised.
 
 ### Concept drill
 
@@ -235,15 +244,16 @@
 
 ### Learn — checklist
 
-- [ ] Size-k min-heap for k largest: push everything, pop when `len > k`; the root is the k-th largest.
-- [ ] Why min-heap for largest-k (and not the reverse) — the heap must be able to evict the weakest survivor.
-- [ ] Negation trick for max-heaps; tuples for tie-breaking; a counter to break ties between unorderable objects.
-- [ ] `heapify` is O(n); `n` successive pushes is O(n log n).
-- [ ] Two-heap median: invariant `len(low) == len(high)` or `len(low) == len(high) + 1`, and rebalancing after each insert.
-- [ ] Merge k sorted lists: heap of `(value, list_index, node)`.
-- [ ] Heap vs sorting: when `k << n`, heap wins; when you need all elements ordered, sort.
-- [ ] Heap vs quickselect: quickselect is O(n) average but destroys the array and degrades adversarially; heaps are streaming-friendly.
-- [ ] Greedy-with-heap: Course Schedule III (drop the longest course when over capacity).
+- [ ] **Concept** — Explain a binary heap: a complete tree stored in an array (children at 2i+1 and 2i+2), with the heap property; `heapq` is a min-heap.
+- [ ] **Operations** — State push/pop O(log n), peek O(1), `heapify` O(n) vs n pushes O(n log n), and that arbitrary deletion needs lazy deletion.
+- [ ] **Templates** — Write a size-k heap for the k largest (pop when `len > k`).
+- [ ] **Templates** — Write a max-heap by negation, with tie-breaking tuples and a counter for unorderable items.
+- [ ] **Templates** — Write the two-heap running median, with its size invariant and rebalancing.
+- [ ] **Templates** — Write k-way merge with `(value, list_index, node)`.
+- [ ] **Variants** — Recognise the triggers: "k largest/smallest/closest/most frequent", "running median", "merge k sorted", "always process the cheapest next", "drop the worst so far".
+- [ ] **Variants** — Use greedy with a heap: keep chosen items in a heap and evict the worst when a limit is exceeded (e.g. drop the longest course when over capacity).
+- [ ] **Pitfalls** — Explain why the k **largest** use a **min**-heap (to evict the weakest survivor).
+- [ ] **Proof** — State when a heap beats sorting (k ≪ n, streaming), and when quickselect beats a heap (one-off, O(n) average, mutates the array).
 
 ### Concept drill
 
@@ -299,16 +309,18 @@
 
 ### Learn — checklist
 
-- [ ] All four traversals recursively (pre/in/post/level), in one file, from memory.
-- [ ] Iterative inorder with an explicit stack; iterative preorder; iterative postorder via two stacks or a reversed preorder.
-- [ ] The "return value vs global variable" split: a node can contribute to a path *or* pass a value upward, not always both.
-- [ ] Maximum Path Sum: return `max(0, ...)` to discard negative branches, update the global with the split path.
-- [ ] Diameter: same shape as max path sum, with an edge counter instead of weights.
-- [ ] BFS level processing with `len(queue)`; zigzag with a direction flag.
-- [ ] Serialize/deserialize with preorder and null markers — the framing matters.
-- [ ] Lowest common ancestor: if both subtrees return non-null, the current node is the LCA.
-- [ ] Reconstruct from preorder + inorder: index map for O(1) root lookup.
-- [ ] Recursion depth: a degenerate tree of 10⁴ nodes will blow Python's default limit — convert to iterative BFS/DFS or raise the limit.
+- [ ] **Concept** — Explain root, leaf, depth, height, and full / complete / perfect / balanced trees, and that height ranges from log n to n.
+- [ ] **Operations** — State traversal as O(n) time and O(h) space, and what h is for balanced vs skewed trees.
+- [ ] **Templates** — Write all four traversals recursively (pre, in, post, level).
+- [ ] **Templates** — Write iterative inorder, preorder and postorder.
+- [ ] **Templates** — Write BFS level processing with `len(queue)` (and a direction flag for zigzag).
+- [ ] **Templates** — Write the return-value DFS: each call returns one value upward and may update a global answer.
+- [ ] **Variants** — Recognise the triggers: "path sum", "diameter / longest path", "depth", "LCA", "serialise", "build from traversals", "left/right view".
+- [ ] **Variants** — Use "global answer + return a single branch" (maximum path sum, diameter), returning `max(0, child)` to drop negative branches.
+- [ ] **Variants** — Write LCA: if both subtrees return non-null, the current node is the LCA.
+- [ ] **Variants** — Write serialisation with preorder plus null markers, and tree reconstruction from preorder + inorder with an index map.
+- [ ] **Pitfalls** — Avoid recursion-depth overflow on skewed trees; handle null children; don't mix up depth and height.
+- [ ] **Proof** — Explain why preorder + inorder determine a unique tree.
 
 ### Concept drill
 
@@ -371,15 +383,16 @@
 
 ### Learn — checklist
 
-- [ ] Validate BST with `(low, high)` bounds — the parent-only check fails on the classic counterexample; be able to draw it.
-- [ ] Inorder traversal of a BST is sorted; that single fact solves a third of BST questions.
-- [ ] Delete a node with two children: replace with the inorder successor (leftmost of the right subtree), then delete that.
-- [ ] kth smallest: iterative inorder with a counter; know the O(1) amortised iterator version.
-- [ ] BST Iterator: explicit stack, `hasNext`/`next` in amortised O(1).
-- [ ] Sorted array → balanced BST: mid as root, recurse on halves.
-- [ ] Range sum with pruning: skip a subtree entirely when its bounds fall outside the range.
-- [ ] Why a BST is O(n) worst case: insertion of a sorted sequence degenerates to a linked list.
-- [ ] When a BST beats a hash map: ordered operations, range queries, successor/predecessor.
+- [ ] **Concept** — Explain that the BST property holds for **whole subtrees**, so an inorder traversal is sorted.
+- [ ] **Operations** — State search/insert/delete as O(h), worst O(n) on sorted inserts; know that balanced trees (AVL, red-black) keep it O(log n), and that Python has no built-in one (use `bisect` or `sortedcontainers`).
+- [ ] **Templates** — Write validation with `(low, high)` bounds.
+- [ ] **Templates** — Write insert, and delete with the inorder successor for two children.
+- [ ] **Templates** — Write the BST iterator (explicit stack, amortised O(1)).
+- [ ] **Templates** — Write balanced BST construction from a sorted array (middle as root).
+- [ ] **Variants** — Recognise the triggers: "kth smallest", "range sum/count", "successor/predecessor", "closest value", "two-sum in a BST".
+- [ ] **Variants** — Use an inorder counter for kth smallest, and prune whole subtrees for range queries.
+- [ ] **Pitfalls** — Avoid parent-only validation (draw the counterexample); decide a policy for duplicates.
+- [ ] **Proof** — State when a BST beats a hash map: ordered operations, ranges, successor/predecessor.
 
 ### Concept drill
 
@@ -439,17 +452,17 @@
 
 ### Learn — checklist
 
-- [ ] The universal template above, written from memory with `append` / recurse / `pop`.
-- [ ] Subsets: `2^n` results, so the complexity is Ω(2^n) — say it explicitly.
-- [ ] Permutations with `used[]` and the dedupe condition `a[i] == a[i-1] and not used[i-1]` — derive why.
-- [ ] Combination Sum with reuse: recurse on `i`, not `i+1`; prune when the remaining target goes negative.
-- [ ] Pruning rules that turn a timeout into a pass: sort first, break early when `a[i] > remaining`.
-- [ ] Generate Parentheses: prune on `close > open` and on exceeding `n`.
-- [ ] Word Search: mark visited in place (`board[r][c] = '#'`) and restore on the way out.
-- [ ] N-Queens: three sets (columns, diagonals `r - c`, anti-diagonals `r + c`).
-- [ ] Complexity discipline: state the size of the output tree, not a vague "exponential".
-- [ ] Memoisation preview: add `@lru_cache` to a recursive function whose subproblems repeat (Fibonacci, grid paths) and watch exponential time become linear. This is Phase D's starting point.
-- [ ] Spot overlapping subproblems in a recursion tree: the same arguments appearing in two branches.
+- [ ] **Concept** — Explain backtracking as DFS over a decision tree: choose → explore → un-choose, where the state is the path plus the remaining choices.
+- [ ] **Operations** — State complexity as (nodes in the decision tree) × (work per node): subsets 2ⁿ, permutations n!, combinations C(n, k).
+- [ ] **Templates** — Write the universal template (`append`, recurse, `pop`).
+- [ ] **Templates** — Write subsets (start index), combinations (start index plus size check) and permutations (`used[]`).
+- [ ] **Variants** — Recognise the triggers: "all possible", "generate every", "all combinations/permutations/partitions", "place n items under constraints".
+- [ ] **Variants** — Use sorting plus duplicate skipping (`a[i] == a[i−1]`, with `not used[i−1]` for permutations) to deduplicate.
+- [ ] **Variants** — Use `i` instead of `i + 1` in the recursive call when element reuse is allowed.
+- [ ] **Variants** — Use constraint sets (N-Queens: columns, `r − c`, `r + c`) and in-place mark/restore on grids.
+- [ ] **Pitfalls** — Avoid aliasing the path: append a **copy** (`path[:]`) and always undo state on return.
+- [ ] **Proof** — Explain pruning (sort, break when `a[i] > remaining`) and how much of the tree it cuts.
+- [ ] **Proof** — Recognise overlapping subproblems in a recursion tree and add `@lru_cache`; this is the doorway to Phase D.
 
 ### Concept drill
 
@@ -474,7 +487,7 @@
 | Medium | Combination Sum II (LC 40) | Use-once, sort + dedupe at breadth | 25 min |
 | Medium | Combinations (LC 77) | Fixed size k, prune when remaining elements cannot satisfy | 20 min |
 | Medium | Letter Combinations of a Phone Number (LC 17) | Digit-to-letters mapping DFS | 15 min |
-| Medium | Generate Parentheses (LC 22) | Count open < n and close < open | 20 min |
+| Medium | Generate Parentheses (LC 22) | Count open < n and close < open · prune on close > open | 20 min |
 | Medium | Word Search (LC 79) | Grid DFS + in-place visited marking | 30 min |
 | Hard | N-Queens (LC 51) | Three conflict sets: col, diag1, diag2 | 35 min |
 | Hard | Palindrome Partitioning (LC 131) | Prefix is-palindrome check + recurse | 30 min |
