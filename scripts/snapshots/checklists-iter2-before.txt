@@ -1,0 +1,310 @@
+=== A1 (block-a1) — The Python floor [11 items] ===
+1. [block-a1-chk-1] Complexity of the operations you use daily: `list.append` O(1) amortised, `list.insert(0, x)` O(n), `x in list` O(n), `x in set` / `x in dict` O(1) average, `list.sort` O(n log n), `min`/`max` O(n), slicing O(k).
+2. [block-a1-chk-2] `collections`: `Counter`, `defaultdict`, `deque` (`popleft` O(1)), `OrderedDict`, `namedtuple`.
+3. [block-a1-chk-3] `heapq`: it is a **min**-heap; max-heap via negation; `heapq.heapify` is O(n); pushing tuples sorts lexicographically and breaks ties on the second element (which is what you usually want, unless the second element is unorderable).
+4. [block-a1-chk-4] `bisect_left` vs `bisect_right`: `left` returns the first index where `a[i] >= x`; `right` returns the first index where `a[i] > x`. `right - left` is the count of `x`.
+5. [block-a1-chk-5] Sorted containers: `sorted(..., key=...)` is stable; sorting tuples sorts by first then second.
+6. [block-a1-chk-6] Recursion limit is ~1000 by default; iterative DFS or `sys.setrecursionlimit` for deep graphs.
+7. [block-a1-chk-7] Integer division and modulo with negatives: `-7 // 2 == -4`, `-7 % 2 == 1`. This bites in binary search and in index arithmetic.
+8. [block-a1-chk-8] Strings are immutable: `s += c` in a loop is O(n²). Use a list and `''.join`.
+9. [block-a1-chk-9] `float('inf')` and `-float('inf')` as sentinels; `math.inf`.
+10. [block-a1-chk-10] Mutable default arguments — `def f(x, acc=[])` is a classic interview-code bug.
+11. [block-a1-chk-11] Aliasing: `b = a` shares the list; `b = a[:]` or `a.copy()` does not. Nested lists need `copy.deepcopy`.
+
+=== A2 (block-a2) — Arrays and strings [8 items] ===
+1. [block-a2-chk-1] Two-pointer pair search on a sorted array: why moving the smaller side is safe.
+2. [block-a2-chk-2] Three-pointer generalisation (3Sum) with duplicate skipping — the exact skip conditions.
+3. [block-a2-chk-3] Read/write two pointers for in-place removal (`move zeroes`, `remove duplicates`).
+4. [block-a2-chk-4] Dutch national flag: three regions, why the loop must not advance after a swap with `high`.
+5. [block-a2-chk-5] In-place reversal and the three-step rotation (reverse whole, reverse first k, reverse rest).
+6. [block-a2-chk-6] Strings vs lists: when you need mutability, convert once.
+7. [block-a2-chk-7] Character arithmetic: `ord(c) - ord('a')` for a 26-slot array instead of a dict — faster and interview-friendly.
+8. [block-a2-chk-8] Boundary discipline: `while l < r` vs `while l <= r` — decide by whether a single element can be the answer.
+
+=== A3 (block-a3) — Hashing [9 items] ===
+1. [block-a3-chk-1] The one-pass complement trick in Two Sum: store *before* you check, or check *before* you store — know which and why.
+2. [block-a3-chk-2] Canonical keys: `''.join(sorted(s))` for anagrams, `tuple(counts)` when sorting is too slow.
+3. [block-a3-chk-3] Prefix-sum + hashmap: `prefix[j] - prefix[i] = k` becomes "have I seen `prefix[j] - k`".
+4. [block-a3-chk-4] Storing the **earliest** index is required for longest-subarray variants; storing the latest is required for shortest.
+5. [block-a3-chk-5] Longest Consecutive Sequence: only start counting at a run's beginning (`x-1 not in set`) — that is what makes it O(n).
+6. [block-a3-chk-6] Bijective mapping needs two maps or a set, otherwise `ab` → `cc` passes incorrectly.
+7. [block-a3-chk-7] `Counter` arithmetic: `+`, `-`, `&`, `|` and `Counter() == Counter()`.
+8. [block-a3-chk-8] Hash collisions: why worst case is O(n) and what an interviewer wants to hear ("average O(1), worst case O(n) with chaining").
+9. [block-a3-chk-9] Cyclic sort / index-as-hash: when values lie in 1..n, place each value at index value−1 (or mark by negating) for O(1) extra space.
+
+=== A4 (block-a4) — Sliding window [8 items] ===
+1. [block-a4-chk-1] Write the variable-window template from memory: `l = 0; for r in range(n): add(r); while invalid: remove(l); l += 1; best = max(best, r - l + 1)`.
+2. [block-a4-chk-2] Know the difference between shrinking *while invalid* (longest) and shrinking *while valid* (shortest).
+3. [block-a4-chk-3] Maintain a `need`/`have` counter rather than recomputing validity — this is what keeps it O(n).
+4. [block-a4-chk-4] Minimum Window Substring: `formed == required` bookkeeping and why the answer is only updated after shrinking.
+5. [block-a4-chk-5] Longest Repeating Character Replacement: window is valid when `len - max_freq <= k`.
+6. [block-a4-chk-6] "At most K distinct" reduction to "exactly K": `atMost(K) - atMost(K-1)`.
+7. [block-a4-chk-7] Prove O(n): each index enters and leaves the window at most once.
+8. [block-a4-chk-8] Recognise when a window does NOT apply: negative numbers (use prefix sums instead), or non-monotone validity.
+
+=== A5 (block-a5) — Prefix sums and Kadane [8 items] ===
+1. [block-a5-chk-1] Prefix with a leading zero so `l = 0` needs no special case.
+2. [block-a5-chk-2] 2D inclusion–exclusion: `P[r2][c2] - P[r1][c2] - P[r2][c1] + P[r1][c1]` — derive it once on paper, never memorise blindly.
+3. [block-a5-chk-3] Kadane's recurrence: `cur = max(x, cur + x)`; `best = max(best, cur)`.
+4. [block-a5-chk-4] Maximum Product Subarray needs *both* running max and running min because a negative flips them.
+5. [block-a5-chk-5] Difference arrays for "add v to every element in [l, r]" queries; the prefix scan reconstructs.
+6. [block-a5-chk-6] Subarray sums divisible by k: store `prefix % k`, and remember Python's `%` is non-negative.
+7. [block-a5-chk-7] Prefix XOR for subarray XOR queries; the same hashmap trick works.
+8. [block-a5-chk-8] When prefix sums beat sliding window: negatives present, or queries are offline and repeated.
+
+=== A6 (block-a6) — Binary search [9 items] ===
+1. [block-a6-chk-1] Write the half-open template from memory: `lo, hi = 0, len(a)`; `while lo < hi: mid = (lo + hi) // 2; ...`.
+2. [block-a6-chk-2] Explain the three classic off-by-ones: `<=` vs `<`, `hi = mid` vs `hi = mid - 1`, returning `lo` vs `hi` vs `-1`.
+3. [block-a6-chk-3] Lower-bound vs upper-bound semantics, and the identity `count(x) = upper(x) - lower(x)`.
+4. [block-a6-chk-4] Rotated array: determine which half is sorted, then decide which half can contain the target; handle duplicates by narrowing one step.
+5. [block-a6-chk-5] Binary search on the answer: **write the feasibility predicate first**, prove it monotone, then search over the answer range. This is the highest-value sub-skill in the block.
+6. [block-a6-chk-6] Range for "search on answer": often `lo = 1`, `hi = max(arr)` or `sum(arr)`; the loop returns `lo`.
+7. [block-a6-chk-7] `bisect_left`/`bisect_right` usage when the library is allowed.
+8. [block-a6-chk-8] Real-number binary search: fixed iteration count (100) instead of convergence on equality.
+9. [block-a6-chk-9] Median of Two Sorted Arrays: partition-based O(log min(m, n)) — the only genuinely hard variant, and worth memorising structurally.
+
+=== A7 (block-a7) — Sorting, selection, and intervals [9 items] ===
+1. [block-a7-chk-1] Merge sort: divide, merge, O(n log n) time, O(n) space, stable. Write it from memory once.
+2. [block-a7-chk-2] Quickselect: average O(n), worst O(n²), random pivot. Use it for kth-largest.
+3. [block-a7-chk-3] Counting/bucket sort when keys are bounded — O(n + k), and the reason `Sort Colors` can be O(n).
+4. [block-a7-chk-4] Stability matters: sorting tuples or using a two-key comparator.
+5. [block-a7-chk-5] Custom comparator in Python: `functools.cmp_to_key`, and why `key=` is preferred when possible.
+6. [block-a7-chk-6] Interval merge: sort by start, then a single pass.
+7. [block-a7-chk-7] Sweep line for rooms/meetings: sort starts and ends separately, or build events.
+8. [block-a7-chk-8] "Largest number" comparator: compare `a+b` vs `b+a`, not `a` vs `b`.
+9. [block-a7-chk-9] `n log n` is the floor for comparison sorting — say so when asked.
+
+=== A8 (block-a8) — String algorithms [9 items] ===
+1. [block-a8-chk-1] Expand-around-centre for palindromes: `2n-1` centres, and why it beats DP here.
+2. [block-a8-chk-2] KMP failure function (`lps`): build it once, explain what it encodes, and use it for `strStr`.
+3. [block-a8-chk-3] Z-function as an alternative to KMP — same complexity, often easier to write.
+4. [block-a8-chk-4] Rabin–Karp rolling hash and the collision caveat.
+5. [block-a8-chk-5] Parsing discipline: read digits, handle sign, clamp to 32-bit range (`atoi`).
+6. [block-a8-chk-6] Roman numerals: subtractive pairs (`IV`, `IX`, `XL`, `XC`, `CD`, `CM`).
+7. [block-a8-chk-7] Encode/Decode Strings: `len#payload` framing survives arbitrary delimiters.
+8. [block-a8-chk-8] `str.isalnum()`, `.lower()`, `.strip()` and the fact that `s[::-1]` is O(n) each call.
+9. [block-a8-chk-9] When a regex-like question is really DP (save it for D3: regex matching, wildcard matching).
+
+=== B1 (block-b1) — Linked lists [9 items] ===
+1. [block-b1-chk-1] **The order rule:** hold `nxt = cur.next` before `cur.next = prev`. Every reversal bug is this rule violated.
+2. [block-b1-chk-2] Dummy node: use it for *every* problem where the head can change (remove Nth, merge, partition, reverse II).
+3. [block-b1-chk-3] Reverse a linked list iteratively (4 lines) and recursively, and know the recursion's O(n) stack cost.
+4. [block-b1-chk-4] Floyd's cycle detection: why the meeting point exists, and why resetting one pointer to `head` and advancing both by one finds the entry.
+5. [block-b1-chk-5] Middle of the list: even-length behaviour differs between `fast = head` and `fast = head.next`; choose deliberately.
+6. [block-b1-chk-6] Remove Nth from end with a single pass using a gap of `n`.
+7. [block-b1-chk-7] Copy List with Random Pointer: hashmap of old→new, or interleaved weaved nodes (O(1) space).
+8. [block-b1-chk-8] LRU Cache = hashmap + doubly linked list with sentinel head and tail.
+9. [block-b1-chk-9] Equality vs identity: use `is None`, never `== None`; and never mutate a node you still need.
+
+=== B2 (block-b2) — Stacks and the monotonic stack [9 items] ===
+1. [block-b2-chk-1] Valid parentheses: a closing bracket must match the top; a mismatched stack is the failure mode, not just an empty one.
+2. [block-b2-chk-2] Min stack: store `(value, running_min)` pairs, or a second stack. Know both.
+3. [block-b2-chk-3] Evaluate RPN: pop order is `b` then `a`, and the operation is `a op b` — get this backwards once and you never will again.
+4. [block-b2-chk-4] Monotonic stack template: `while stack and cond: pop and record; push i`.
+5. [block-b2-chk-5] Next greater element: circular array handled by iterating `2n` with `i % n`.
+6. [block-b2-chk-6] Largest Rectangle in Histogram: sentinel `0` appended, width = `i - stack[-1] - 1` after popping.
+7. [block-b2-chk-7] Remove K Digits: pop while the top is larger and `k > 0`; then strip leading zeros and handle the empty result.
+8. [block-b2-chk-8] Decode String: two stacks (counts, strings) — or recursion.
+9. [block-b2-chk-9] When a stack is the wrong tool: you need min/max *and* arbitrary removal (use a heap or a balanced structure).
+
+=== B3 (block-b3) — Queues, deques, and BFS on implicit graphs [7 items] ===
+1. [block-b3-chk-1] BFS template: queue holds states, `visited` set added **on enqueue** (not on dequeue) to avoid duplicates in the queue.
+2. [block-b3-chk-2] Level-order processing: track `len(queue)` at the start of each level for depth.
+3. [block-b3-chk-3] Monotonic deque for window maximum: store indices, remove from the back while smaller, remove from the front when out of range.
+4. [block-b3-chk-4] Why a deque beats a heap for a fixed window: O(1) amortised per element instead of O(log k).
+5. [block-b3-chk-5] Circular queue: `(head + count) % capacity`, and why you need a count or a sentinel slot.
+6. [block-b3-chk-6] Queue from two stacks: amortised O(1) — the push stack pours into the pop stack only when the latter is empty.
+7. [block-b3-chk-7] State-space BFS: define the state precisely (position, keys held, remaining budget) before coding.
+
+=== B4 (block-b4) — Heaps and top-k [9 items] ===
+1. [block-b4-chk-1] Size-k min-heap for k largest: push everything, pop when `len > k`; the root is the k-th largest.
+2. [block-b4-chk-2] Why min-heap for largest-k (and not the reverse) — the heap must be able to evict the weakest survivor.
+3. [block-b4-chk-3] Negation trick for max-heaps; tuples for tie-breaking; a counter to break ties between unorderable objects.
+4. [block-b4-chk-4] `heapify` is O(n); `n` successive pushes is O(n log n).
+5. [block-b4-chk-5] Two-heap median: invariant `len(low) == len(high)` or `len(low) == len(high) + 1`, and rebalancing after each insert.
+6. [block-b4-chk-6] Merge k sorted lists: heap of `(value, list_index, node)`.
+7. [block-b4-chk-7] Heap vs sorting: when `k << n`, heap wins; when you need all elements ordered, sort.
+8. [block-b4-chk-8] Heap vs quickselect: quickselect is O(n) average but destroys the array and degrades adversarially; heaps are streaming-friendly.
+9. [block-b4-chk-9] Greedy-with-heap: Course Schedule III (drop the longest course when over capacity).
+
+=== B5 (block-b5) — Binary trees [10 items] ===
+1. [block-b5-chk-1] All four traversals recursively (pre/in/post/level), in one file, from memory.
+2. [block-b5-chk-2] Iterative inorder with an explicit stack; iterative preorder; iterative postorder via two stacks or a reversed preorder.
+3. [block-b5-chk-3] The "return value vs global variable" split: a node can contribute to a path *or* pass a value upward, not always both.
+4. [block-b5-chk-4] Maximum Path Sum: return `max(0, ...)` to discard negative branches, update the global with the split path.
+5. [block-b5-chk-5] Diameter: same shape as max path sum, with an edge counter instead of weights.
+6. [block-b5-chk-6] BFS level processing with `len(queue)`; zigzag with a direction flag.
+7. [block-b5-chk-7] Serialize/deserialize with preorder and null markers — the framing matters.
+8. [block-b5-chk-8] Lowest common ancestor: if both subtrees return non-null, the current node is the LCA.
+9. [block-b5-chk-9] Reconstruct from preorder + inorder: index map for O(1) root lookup.
+10. [block-b5-chk-10] Recursion depth: a degenerate tree of 10⁴ nodes will blow Python's default limit — convert to iterative BFS/DFS or raise the limit.
+
+=== B6 (block-b6) — Binary search trees [9 items] ===
+1. [block-b6-chk-1] Validate BST with `(low, high)` bounds — the parent-only check fails on the classic counterexample; be able to draw it.
+2. [block-b6-chk-2] Inorder traversal of a BST is sorted; that single fact solves a third of BST questions.
+3. [block-b6-chk-3] Delete a node with two children: replace with the inorder successor (leftmost of the right subtree), then delete that.
+4. [block-b6-chk-4] kth smallest: iterative inorder with a counter; know the O(1) amortised iterator version.
+5. [block-b6-chk-5] BST Iterator: explicit stack, `hasNext`/`next` in amortised O(1).
+6. [block-b6-chk-6] Sorted array → balanced BST: mid as root, recurse on halves.
+7. [block-b6-chk-7] Range sum with pruning: skip a subtree entirely when its bounds fall outside the range.
+8. [block-b6-chk-8] Why a BST is O(n) worst case: insertion of a sorted sequence degenerates to a linked list.
+9. [block-b6-chk-9] When a BST beats a hash map: ordered operations, range queries, successor/predecessor.
+
+=== B7 (block-b7) — Backtracking I [11 items] ===
+1. [block-b7-chk-1] The universal template above, written from memory with `append` / recurse / `pop`.
+2. [block-b7-chk-2] Subsets: `2^n` results, so the complexity is Ω(2^n) — say it explicitly.
+3. [block-b7-chk-3] Permutations with `used[]` and the dedupe condition `a[i] == a[i-1] and not used[i-1]` — derive why.
+4. [block-b7-chk-4] Combination Sum with reuse: recurse on `i`, not `i+1`; prune when the remaining target goes negative.
+5. [block-b7-chk-5] Pruning rules that turn a timeout into a pass: sort first, break early when `a[i] > remaining`.
+6. [block-b7-chk-6] Generate Parentheses: prune on `close > open` and on exceeding `n`.
+7. [block-b7-chk-7] Word Search: mark visited in place (`board[r][c] = '#'`) and restore on the way out.
+8. [block-b7-chk-8] N-Queens: three sets (columns, diagonals `r - c`, anti-diagonals `r + c`).
+9. [block-b7-chk-9] Complexity discipline: state the size of the output tree, not a vague "exponential".
+10. [block-b7-chk-10] Memoisation preview: add `@lru_cache` to a recursive function whose subproblems repeat (Fibonacci, grid paths) and watch exponential time become linear. This is Phase D's starting point.
+11. [block-b7-chk-11] Spot overlapping subproblems in a recursion tree: the same arguments appearing in two branches.
+
+=== C1 (block-c1) — Tries and backtracking II [9 items] ===
+1. [block-c1-chk-1] Trie node shape: `{children: dict, is_end: bool}` — and why a dict beats a 26-array in Python for sparse branches.
+2. [block-c1-chk-2] `search` versus `startsWith`: the only difference is the `is_end` check.
+3. [block-c1-chk-3] Wildcard (`.`) search: branching DFS over all children at a dot.
+4. [block-c1-chk-4] Word Search II: trie + grid DFS, and the optimisation of removing matched words from the trie to prune.
+5. [block-c1-chk-5] Bitwise trie for Maximum XOR: insert 32-bit paths, greedily take the opposite bit.
+6. [block-c1-chk-6] Backtracking II discipline: *prune before recursing*, not after. Sudoku's constraint sets and Matchsticks' descending sort are the two canonical examples.
+7. [block-c1-chk-7] Restore IP Addresses: four segments, each 0–255, no leading zeros — the validation is the whole problem.
+8. [block-c1-chk-8] Partition to K Equal Sum Subsets: sort descending, skip equal failures at the same level.
+9. [block-c1-chk-9] Complexity statement for trie + grid: `O(cells · 4^L)` bounded by the trie, and why the trie makes it tractable.
+
+=== C2 (block-c2) — Graph traversal [12 items] ===
+1. [block-c2-chk-1] Build adjacency lists from edge lists, and decide directed vs undirected explicitly before coding.
+2. [block-c2-chk-2] BFS template with level tracking; multi-source BFS by seeding all sources first.
+3. [block-c2-chk-3] DFS template — recursive and iterative — with a `visited` set added on entry.
+4. [block-c2-chk-4] Grid traversal: four-direction deltas, boundary checks, and in-place marking.
+5. [block-c2-chk-5] Topological sort two ways: **Kahn's** (indegree queue) and **DFS postorder reversed**. Know that Kahn's also detects cycles (`len(order) < n`).
+6. [block-c2-chk-6] Directed cycle detection needs three colours (unvisited / in-stack / done) — two colours produce false positives.
+7. [block-c2-chk-7] Undirected cycle detection: a visited neighbour that is not the parent.
+8. [block-c2-chk-8] Bipartite check: 2-colour BFS; a conflict at any edge means not bipartite.
+9. [block-c2-chk-9] Clone Graph: map old node → new node, then copy neighbours.
+10. [block-c2-chk-10] Flood fill / surrounded regions: boundary-first marking is the trick that avoids a visited matrix.
+11. [block-c2-chk-11] Disconnected graphs: loop over all nodes, do not assume connectivity.
+12. [block-c2-chk-12] Complexity statement: always `O(V + E)`, and say what V and E are for a grid (`V = mn`, `E = 4mn`).
+
+=== C3 (block-c3) — Union-find and minimum spanning trees [10 items] ===
+1. [block-c3-chk-1] DSU with path compression **and** union by size, written from memory in ten lines.
+2. [block-c3-chk-2] α(n) — inverse Ackermann — and why you can call it "effectively O(1)" out loud.
+3. [block-c3-chk-3] Why you must union on *roots*, not on the nodes passed in.
+4. [block-c3-chk-4] Redundant Connection: the first edge whose endpoints are already connected.
+5. [block-c3-chk-5] Accounts Merge: union by email, then group by root; sort for determinism.
+6. [block-c3-chk-6] Weighted DSU for Evaluate Division (ratios), or a graph BFS doing the same job — know both.
+7. [block-c3-chk-7] Kruskal: sort edges, union while it does not create a cycle.
+8. [block-c3-chk-8] Prim: grow from a seed using a min-heap of edges — this is Dijkstra with a different relaxation.
+9. [block-c3-chk-9] When DSU beats a graph traversal: incremental edges, "are these connected after each operation", MST.
+10. [block-c3-chk-10] When DSU cannot help: directed graphs, shortest paths, anything needing order.
+
+=== C4 (block-c4) — Shortest paths [10 items] ===
+1. [block-c4-chk-1] Dijkstra with a lazy heap: push `(dist, node)`, skip stale entries with `if d > dist[node]: continue`.
+2. [block-c4-chk-2] Why Dijkstra fails with negative edges — construct the counterexample out loud.
+3. [block-c4-chk-3] 0-1 BFS: `appendleft` for weight 0, `append` for weight 1.
+4. [block-c4-chk-4] Bellman-Ford: `V-1` relaxation rounds; a further improvement means a negative cycle.
+5. [block-c4-chk-5] Cheapest Flights Within K Stops: Bellman-Ford bounded by `K+1` rounds, or a BFS over `(node, stops)`.
+6. [block-c4-chk-6] Dijkstra on a grid: the "distance" is the maximum edge on the path in Path With Minimum Effort, not the sum.
+7. [block-c4-chk-7] Floyd-Warshall: three loops with `k` outermost — getting that order wrong is the classic bug.
+8. [block-c4-chk-8] A* and when it helps (heuristic must be admissible) — a bonus answer, not required.
+9. [block-c4-chk-9] Path reconstruction: parent array, then walk backwards.
+10. [block-c4-chk-10] Complexity on grids: `O(mn log(mn))` for Dijkstra, and say it explicitly.
+
+=== C5 (block-c5) — Greedy and intervals [6 items] ===
+1. [block-c5-chk-1] The exchange argument, stated in one sentence: "if an optimal solution differs from the greedy choice at the first step, swapping in the greedy choice does not make it worse".
+2. [block-c5-chk-2] When greedy fails and DP is required — coin change is the canonical counterexample.
+3. [block-c5-chk-3] Jump Game II: BFS-on-intervals framing; the `current_end` / `farthest` two-pointer loop.
+4. [block-c5-chk-4] Gas Station: total-sum check plus the restart rule.
+5. [block-c5-chk-5] Interval scheduling by end time versus by start time — know why one fails.
+6. [block-c5-chk-6] Two-pass greedy (Candy) and why a single pass is insufficient.
+
+=== C6 (block-c6) — Bit manipulation, number theory, and randomisation [11 items] ===
+1. [block-c6-chk-1] Bit properties: XOR is associative and self-inverse; two's complement and `x & -x`.
+2. [block-c6-chk-2] Single Number II (every element appears three times) — bitwise counting mod 3.
+3. [block-c6-chk-3] Single Number III — partition by a set bit of the XOR.
+4. [block-c6-chk-4] Bitmask enumeration: `for mask in range(1 << n)` and why it is `O(2^n · n)` when you iterate the bits.
+5. [block-c6-chk-5] Python ints are unbounded: mask with `& 0xFFFFFFFF` and convert back to simulate 32-bit behaviour (Sum of Two Integers, Reverse Bits).
+6. [block-c6-chk-6] Shifts: `x << k` multiplies by `2^k`; `x >> 1` halves; test bit `k` with `(x >> k) & 1`.
+7. [block-c6-chk-7] Euclid's GCD and why it terminates in `O(log n)` steps.
+8. [block-c6-chk-8] Sieve of Eratosthenes: start crossing out at `p*p`.
+9. [block-c6-chk-9] Modular arithmetic rules: `(a+b)%m`, `(a*b)%m`, and why division needs an inverse.
+10. [block-c6-chk-10] Reservoir sampling: state the `1/i` rule and prove each item survives with probability `1/n`.
+11. [block-c6-chk-11] Fisher–Yates shuffle, and why "swap with any index" is biased.
+
+=== D1 (block-d1) — DP Foundations · 1D & Recurrences [8 items] ===
+1. [block-d1-chk-1] Define the DP state in one clear English sentence before touching code.
+2. [block-d1-chk-2] Identify base cases and boundary offsets explicitly (dp[0], dp[1]).
+3. [block-d1-chk-3] Compress space from O(n) array to O(1) variables whenever only previous 2 states are needed.
+4. [block-d1-chk-4] Top-down → bottom-up conversion: memo keys become table indices, and recursion order becomes loop order.
+5. [block-d1-chk-5] Memoisation in Python: `@functools.lru_cache(None)`, and `sys.setrecursionlimit` for deep recursion.
+6. [block-d1-chk-6] LIS in O(n log n) with `bisect_left` on a "tails" array; know that `tails` is not the LIS itself.
+7. [block-d1-chk-7] Kadane's algorithm is 1D DP: `dp[i] = max(nums[i], dp[i-1] + nums[i])`.
+8. [block-d1-chk-8] Counting DP versus optimisation DP: sum over transitions versus min/max; take results modulo `10^9+7`.
+
+=== D2 (block-d2) — Knapsack & Unbounded Variations [8 items] ===
+1. [block-d2-chk-1] Distinguish 0/1 knapsack (backwards loop) from unbounded knapsack (forwards loop).
+2. [block-d2-chk-2] Transform Target Sum into a positive subset sum target: P = (sum + S) / 2.
+3. [block-d2-chk-3] Space-optimize 2D knapsack matrix dp[n][W] into a 1D rolling array dp[W].
+4. [block-d2-chk-4] Loop order decides counting: coins outer gives combinations (Coin Change II); amount outer gives permutations (Combination Sum IV).
+5. [block-d2-chk-5] Unreachable states: initialise with infinity and check before returning; return -1 if still infinite.
+6. [block-d2-chk-6] Recognising disguised knapsack: "split into two groups", "reach exactly target", "pick items under a budget".
+7. [block-d2-chk-7] Multi-dimensional capacity (Ones and Zeroes): a 2D capacity array, still looped backwards.
+8. [block-d2-chk-8] Complexity is pseudo-polynomial, O(n·W); say why it is not polynomial in input size.
+
+=== D3 (block-d3) — 2D, Grid & String DP [8 items] ===
+1. [block-d3-chk-1] Handle 0-indexed string matrix offsets with dummy 0-th row and column.
+2. [block-d3-chk-2] Recognize when grid constraints require reverse DP (bottom-right to top-left).
+3. [block-d3-chk-3] Space-optimize 2D string DP from O(M×N) to O(N) using two rows or one rolling row.
+4. [block-d3-chk-4] Palindrome DP: `is_pal[i][j] = s[i]==s[j] and is_pal[i+1][j-1]`; fill by increasing length.
+5. [block-d3-chk-5] Longest palindromic subsequence equals LCS of `s` and `reversed(s)`; know both derivations.
+6. [block-d3-chk-6] Reconstructing the answer (the actual LCS or edit script) by walking the table backwards.
+7. [block-d3-chk-7] Distinct subsequences: counting DP with an "include or skip" transition.
+8. [block-d3-chk-8] Grids with obstacles: zero out blocked cells and still handle the first row and column.
+
+=== D4 (block-d4) — Advanced DP · Intervals, Trees & State Machines [8 items] ===
+1. [block-d4-chk-1] Order interval DP loops by increasing interval length to guarantee subproblems are solved.
+2. [block-d4-chk-2] Use postorder traversal on trees so children return answers before parent processes.
+3. [block-d4-chk-3] State machine DP: identify valid state transitions and handle cooldown days cleanly.
+4. [block-d4-chk-4] Stock problems as a state machine: hold / not-hold (plus cooldown or transactions-left); one transition table covers all six variants.
+5. [block-d4-chk-5] Tree DP returns a tuple from each child (e.g. rob / not-rob) and combines at the parent in post-order.
+6. [block-d4-chk-6] Interval DP template: `for length in 2..n`, `for i`, `j = i+length-1`, `for k in (i, j)`: split.
+7. [block-d4-chk-7] "Last operation" thinking (Burst Balloons): choose which element goes last in the interval, not first.
+8. [block-d4-chk-8] Sort-then-LIS problems (Russian Doll): sort by one key ascending and the other descending, then LIS.
+
+=== D5 (block-d5) — Bitmask, Game & Combinatorics DP [8 items] ===
+1. [block-d5-chk-1] Recognize when n ≤ 20 indicates an exponential bitmask DP representation.
+2. [block-d5-chk-2] Master binary exponentiation in O(log n) for fast power computation.
+3. [block-d5-chk-3] Use memoized minimax recursion with bitmask visited states for game theory problems.
+4. [block-d5-chk-4] TSP-style bitmask DP: `dp[mask][last]`, O(n²·2ⁿ); feasible up to n ≈ 16–20.
+5. [block-d5-chk-5] Enumerating submasks: `sub = (sub - 1) & mask`; total cost over all masks is O(3ⁿ).
+6. [block-d5-chk-6] Game DP with "score difference": `dp = max` over moves of `(gain − opponent's best difference)`.
+7. [block-d5-chk-7] `nCr mod p`: precompute factorials and inverse factorials (Fermat's little theorem, `p` prime).
+8. [block-d5-chk-8] Recognising combinatorics shortcuts: Unique Paths is `C(m+n−2, m−1)`.
+
+=== D6 (block-d6) — Low-Level Design (LLD) & Object Design [9 items] ===
+1. [block-d6-chk-1] Apply the 7-step OOD blueprint: Requirements → Entities → Interfaces → Relationships → Patterns → Concurrency → Tests.
+2. [block-d6-chk-2] Favor Composition over Inheritance to keep classes loosely coupled and testable.
+3. [block-d6-chk-3] Use Sentinel dummy nodes to eliminate boundary null checks in tree and list hierarchies.
+4. [block-d6-chk-4] State thread safety considerations (granular locks vs global lock) for all in-memory stores.
+5. [block-d6-chk-5] SOLID, one sentence each, with one violation example per principle.
+6. [block-d6-chk-6] Four patterns that cover most LLD rounds: Strategy, Observer, Factory, State; plus why Singleton is usually a smell.
+7. [block-d6-chk-7] Draw the class diagram (entities, relationships, key methods) before writing any code.
+8. [block-d6-chk-8] Thread safety basics: lock granularity, a thread-safe bounded queue, and why check-then-act is a race.
+9. [block-d6-chk-9] Extensibility question: "how would you add X?" should need a new class, not edits to five.
+
+=== D7 (block-d7) — Hard Immersion & Speed Sets [5 items] ===
+1. [block-d7-chk-1] State brute force in the first 2 minutes before attempting complex multi-data-structure solutions.
+2. [block-d7-chk-2] Maintain continuous narration while writing complex multi-pointer / heap loops.
+3. [block-d7-chk-3] Execute the 9-step interview script under realistic 45-minute countdown constraints.
+4. [block-d7-chk-4] Triage a hard problem: split it into known sub-patterns before coding (e.g. "binary search on answer + BFS check").
+5. [block-d7-chk-5] Partial credit: when stuck at 30 minutes, code the brute force cleanly and state the optimisation you would make.
+
+=== E1 (block-e1) — Timed sets [0 items] ===
+
+=== E2 (block-e2) — Mocks, low-level design, HLD primer, and behavioural [0 items] ===
+
+=== E3 (block-e3) — Specialist rounds [0 items] ===
+
+=== E4 (block-e4) — The final loop [0 items] ===
