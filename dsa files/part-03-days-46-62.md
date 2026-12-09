@@ -37,15 +37,17 @@
 
 ### Learn — checklist
 
-- [ ] Trie node shape: `{children: dict, is_end: bool}` — and why a dict beats a 26-array in Python for sparse branches.
-- [ ] `search` versus `startsWith`: the only difference is the `is_end` check.
-- [ ] Wildcard (`.`) search: branching DFS over all children at a dot.
-- [ ] Word Search II: trie + grid DFS, and the optimisation of removing matched words from the trie to prune.
-- [ ] Bitwise trie for Maximum XOR: insert 32-bit paths, greedily take the opposite bit.
-- [ ] Backtracking II discipline: *prune before recursing*, not after. Sudoku's constraint sets and Matchsticks' descending sort are the two canonical examples.
-- [ ] Restore IP Addresses: four segments, each 0–255, no leading zeros — the validation is the whole problem.
-- [ ] Partition to K Equal Sum Subsets: sort descending, skip equal failures at the same level.
-- [ ] Complexity statement for trie + grid: `O(cells · 4^L)` bounded by the trie, and why the trie makes it tractable.
+- [ ] **Concept** — Explain a trie: a prefix tree where each edge is a character and words share prefixes.
+- [ ] **Operations** — State insert/search/prefix as O(L), space as O(total characters), and dict vs 26-array children in Python.
+- [ ] **Templates** — Write `insert`, `search` and `startsWith` (the only difference is the `is_end` check).
+- [ ] **Templates** — Write wildcard search (branch over all children at a `.`).
+- [ ] **Templates** — Write a bitwise trie for maximum XOR (take the opposite bit greedily).
+- [ ] **Variants** — Recognise the triggers: "prefix", "autocomplete", "many words + a grid", "maximum XOR pair".
+- [ ] **Variants** — Use a trie combined with grid DFS, removing found words to prune.
+- [ ] **Variants** — Use pre-recursion pruning with constraint sets and ordering (Sudoku sets; sorting descending for partition problems).
+- [ ] **Variants** — Use early length and value validation when partitioning a string into fixed segments (e.g. 4 segments, 0–255, no leading zeros).
+- [ ] **Pitfalls** — Avoid forgetting `is_end`, returning early before all words are found, or failing to restore the grid cell.
+- [ ] **Proof** — State trie + grid complexity, O(cells × 4^L) bounded by the trie, and why the trie makes it tractable.
 
 ### Concept drill
 
@@ -70,7 +72,7 @@
 | Medium | Word Break II (LC 140) | Trie / memoized DFS sentence construction | 35 min |
 | Hard | Sudoku Solver (LC 37) | Row, col, and 3x3 box constraint sets | 45 min |
 | Hard | Word Search II (LC 212) | Prefix trie + grid DFS with tree pruning | 45 min |
-| Hard | Partition to K Equal Sum Subsets (LC 698) | Sort descending + bucket filling DFS | 40 min |
+| Hard | Partition to K Equal Sum Subsets (LC 698) | Sort descending + bucket filling DFS · sort descending; skip equal failures | 40 min |
 | Hard | Maximum XOR of Two Numbers in an Array (LC 421) | Bitwise binary trie maximum search | 35 min |
 
 ### What interviewers probe
@@ -103,18 +105,19 @@
 
 ### Learn — checklist
 
-- [ ] Build adjacency lists from edge lists, and decide directed vs undirected explicitly before coding.
-- [ ] BFS template with level tracking; multi-source BFS by seeding all sources first.
-- [ ] DFS template — recursive and iterative — with a `visited` set added on entry.
-- [ ] Grid traversal: four-direction deltas, boundary checks, and in-place marking.
-- [ ] Topological sort two ways: **Kahn's** (indegree queue) and **DFS postorder reversed**. Know that Kahn's also detects cycles (`len(order) < n`).
-- [ ] Directed cycle detection needs three colours (unvisited / in-stack / done) — two colours produce false positives.
-- [ ] Undirected cycle detection: a visited neighbour that is not the parent.
-- [ ] Bipartite check: 2-colour BFS; a conflict at any edge means not bipartite.
-- [ ] Clone Graph: map old node → new node, then copy neighbours.
-- [ ] Flood fill / surrounded regions: boundary-first marking is the trick that avoids a visited matrix.
-- [ ] Disconnected graphs: loop over all nodes, do not assume connectivity.
-- [ ] Complexity statement: always `O(V + E)`, and say what V and E are for a grid (`V = mn`, `E = 4mn`).
+- [ ] **Concept** — Explain vertices, edges, directed/undirected, weighted, connected component and DAG.
+- [ ] **Operations** — Choose between adjacency list (O(V+E) space, fast neighbours), adjacency matrix (O(V²) space, O(1) edge check) and edge list per problem.
+- [ ] **Templates** — Write an adjacency list builder from an edge list, deciding directed vs undirected before coding.
+- [ ] **Templates** — Write BFS with levels, and multi-source BFS by seeding every source.
+- [ ] **Templates** — Write recursive and iterative DFS, with visited marked on entry.
+- [ ] **Templates** — Write grid traversal (direction deltas, bounds, in-place marking).
+- [ ] **Templates** — Write topological sort with Kahn's algorithm (which also detects cycles) and with DFS post-order.
+- [ ] **Variants** — Recognise the triggers: "islands/regions", "can all courses be finished / give an order", "connected?", "split into two groups", "copy the graph", "flip regions not touching the border".
+- [ ] **Variants** — Use three colours for directed cycle detection, and a non-parent visited neighbour for undirected graphs.
+- [ ] **Variants** — Use 2-colour BFS to check bipartiteness.
+- [ ] **Variants** — Use boundary-first marking for "regions not connected to the edge".
+- [ ] **Pitfalls** — Avoid assuming connectivity (loop over all nodes) and watch recursion depth on large grids.
+- [ ] **Proof** — State O(V + E), and what V and E are for a grid (V = mn, E ≈ 4mn).
 
 ### Concept drill
 
@@ -135,7 +138,7 @@
 | Medium | Number of Islands (LC 200) | Grid DFS/BFS sink visited land cells | 20 min |
 | Medium | Max Area of Island (LC 695) | Recursive component area counting | 20 min |
 | Medium | Flood Fill (LC 733) | Connected cell color mutation DFS | 15 min |
-| Medium | Clone Graph (LC 133) | Visited hashmap mapping old node to new | 25 min |
+| Medium | Clone Graph (LC 133) | Visited hashmap mapping old node to new · old→new map, then copy neighbours | 25 min |
 | Medium | Is Graph Bipartite? (LC 785) | 2-color BFS/DFS odd-cycle conflict test | 25 min |
 | Medium | Course Schedule (LC 207) | Directed cycle detection (3-state coloring) | 25 min |
 | Medium | Course Schedule II (LC 210) | Kahn's algorithm with indegree queue | 30 min |
@@ -172,16 +175,16 @@
 
 ### Learn — checklist
 
-- [ ] DSU with path compression **and** union by size, written from memory in ten lines.
-- [ ] α(n) — inverse Ackermann — and why you can call it "effectively O(1)" out loud.
-- [ ] Why you must union on *roots*, not on the nodes passed in.
-- [ ] Redundant Connection: the first edge whose endpoints are already connected.
-- [ ] Accounts Merge: union by email, then group by root; sort for determinism.
-- [ ] Weighted DSU for Evaluate Division (ratios), or a graph BFS doing the same job — know both.
-- [ ] Kruskal: sort edges, union while it does not create a cycle.
-- [ ] Prim: grow from a seed using a min-heap of edges — this is Dijkstra with a different relaxation.
-- [ ] When DSU beats a graph traversal: incremental edges, "are these connected after each operation", MST.
-- [ ] When DSU cannot help: directed graphs, shortest paths, anything needing order.
+- [ ] **Concept** — Explain DSU (disjoint sets with `find`/`union`) and an MST (minimum-weight tree connecting all V vertices with V−1 edges).
+- [ ] **Operations** — State "effectively O(1)" per operation via α(n), and why both optimisations are needed for it.
+- [ ] **Templates** — Write DSU with path compression and union by size in about ten lines.
+- [ ] **Templates** — Write Kruskal (sort edges, union while no cycle forms).
+- [ ] **Templates** — Write Prim with a min-heap.
+- [ ] **Variants** — Recognise the triggers: "connected after each added edge", "redundant edge", "number of components/provinces", "merge groups sharing an item", "ratios between variables", "minimum cost to connect all".
+- [ ] **Variants** — Use DSU to find the first edge whose endpoints are already connected (a redundant connection).
+- [ ] **Variants** — Use weighted DSU for ratio queries, or a BFS that does the same job.
+- [ ] **Pitfalls** — Avoid unioning raw nodes instead of **roots**; decrement the component count only on a successful union.
+- [ ] **Proof** — State the cut property in one line (why Kruskal is correct), when DSU beats traversal (incremental edges), and when it can't help (directed graphs, shortest paths).
 
 ### Concept drill
 
@@ -200,7 +203,7 @@
 |---|---|---|---|
 | Medium | Number of Provinces (LC 547) | DSU component counting on adjacency | 20 min |
 | Medium | Redundant Connection (LC 684) | DSU cycle detection on first closed edge | 25 min |
-| Medium | Accounts Merge (LC 721) | Union by shared email address | 35 min |
+| Medium | Accounts Merge (LC 721) | Union by shared email address · union by email, group by root, sort | 35 min |
 | Medium | Number of Connected Components (LC 323) | DSU decrement on successful union | 20 min |
 | Medium | Evaluate Division (LC 399) | Weighted DSU ratios or graph BFS | 40 min |
 | Medium | MST using Prim's Algorithm (GFG / LC 1584 Var) | Priority queue growing tree from seed | 30 min |
@@ -237,16 +240,19 @@
 
 ### Learn — checklist
 
-- [ ] Dijkstra with a lazy heap: push `(dist, node)`, skip stale entries with `if d > dist[node]: continue`.
-- [ ] Why Dijkstra fails with negative edges — construct the counterexample out loud.
-- [ ] 0-1 BFS: `appendleft` for weight 0, `append` for weight 1.
-- [ ] Bellman-Ford: `V-1` relaxation rounds; a further improvement means a negative cycle.
-- [ ] Cheapest Flights Within K Stops: Bellman-Ford bounded by `K+1` rounds, or a BFS over `(node, stops)`.
-- [ ] Dijkstra on a grid: the "distance" is the maximum edge on the path in Path With Minimum Effort, not the sum.
-- [ ] Floyd-Warshall: three loops with `k` outermost — getting that order wrong is the classic bug.
-- [ ] A* and when it helps (heuristic must be admissible) — a bonus answer, not required.
-- [ ] Path reconstruction: parent array, then walk backwards.
-- [ ] Complexity on grids: `O(mn log(mn))` for Dijkstra, and say it explicitly.
+- [ ] **Concept** — Choose the algorithm by edge weights: none → BFS; 0/1 → 0-1 BFS; non-negative → Dijkstra; negative → Bellman-Ford; all pairs → Floyd-Warshall.
+- [ ] **Operations** — State the complexities: BFS and 0-1 BFS O(V+E); Dijkstra O((V+E) log V); Bellman-Ford O(VE); Floyd O(V³).
+- [ ] **Templates** — Write Dijkstra with a lazy heap (skip stale entries).
+- [ ] **Templates** — Write 0-1 BFS (`appendleft` for weight 0, `append` for weight 1).
+- [ ] **Templates** — Write Bellman-Ford with a negative-cycle check.
+- [ ] **Templates** — Write Floyd-Warshall with `k` outermost.
+- [ ] **Templates** — Write path reconstruction with a parent array.
+- [ ] **Variants** — Recognise the triggers: "minimum cost/time/effort", "within k stops", "path whose worst edge is smallest", "maximum probability".
+- [ ] **Variants** — Use k+1 Bellman-Ford rounds or BFS over `(node, stops)` to bound the number of edges.
+- [ ] **Variants** — Use Dijkstra with a modified path cost: maximum edge (minimax) or edge product (probability).
+- [ ] **Variants** — Know A* and admissible heuristics (bonus).
+- [ ] **Pitfalls** — Explain why Dijkstra fails with negative edges, with a counterexample.
+- [ ] **Proof** — State Dijkstra's greedy invariant in one line, and its grid complexity O(mn log mn).
 
 ### Concept drill
 
@@ -301,12 +307,16 @@
 
 ### Learn — checklist
 
-- [ ] The exchange argument, stated in one sentence: "if an optimal solution differs from the greedy choice at the first step, swapping in the greedy choice does not make it worse".
-- [ ] When greedy fails and DP is required — coin change is the canonical counterexample.
-- [ ] Jump Game II: BFS-on-intervals framing; the `current_end` / `farthest` two-pointer loop.
-- [ ] Gas Station: total-sum check plus the restart rule.
-- [ ] Interval scheduling by end time versus by start time — know why one fails.
-- [ ] Two-pass greedy (Candy) and why a single pass is insufficient.
+- [ ] **Concept** — Explain greedy: take the locally best choice and never revisit it; it is correct only with the greedy-choice property and optimal substructure.
+- [ ] **Operations** — State the usual cost: sort O(n log n) + one pass O(n). Know when a heap is needed instead of a sort.
+- [ ] **Templates** — Write interval scheduling by **end** time (maximum non-overlapping / minimum removals).
+- [ ] **Templates** — Write the farthest-reach loop (`current_end`, `farthest`) for jump problems.
+- [ ] **Templates** — Write a two-pass greedy (left-to-right, then right-to-left).
+- [ ] **Variants** — Recognise the triggers: "maximum non-overlapping", "minimum arrows/rooms", "can you reach / minimum jumps", "circular route", "distribute with neighbour constraints", "partition into labels".
+- [ ] **Variants** — Know why sorting by **start** time fails for scheduling, and draw the counterexample.
+- [ ] **Pitfalls** — Know when greedy fails and DP is needed (coin change with arbitrary coins).
+- [ ] **Proof** — State the exchange argument in one sentence.
+- [ ] **Proof** — Use the "greedy stays ahead" argument for interval and jump problems.
 
 ### Concept drill
 
@@ -331,7 +341,7 @@
 | Medium | Greedy Minimum Coins (GFG / Greedy) | Greedy largest denomination decrement | 15 min |
 | Medium | Jump Game (LC 55) | Running farthest reachable boundary | 15 min |
 | Medium | Jump Game II (LC 45) | Interval window boundary BFS jumps | 25 min |
-| Medium | Gas Station (LC 134) | Total fuel deficit and greedy reset start | 25 min |
+| Medium | Gas Station (LC 134) | Total fuel deficit and greedy reset start · total-sum check plus the restart rule | 25 min |
 | Hard | Candy (LC 135) | Two-pass left-to-right and right-to-left | 30 min |
 | Medium | Partition Labels (LC 763) | Extend the end to the farthest last occurrence | 20 min |
 | Medium | Task Scheduler (LC 621) | Idle slots set by the max frequency | 25 min |
@@ -377,17 +387,18 @@
 
 ### Learn — checklist
 
-- [ ] Bit properties: XOR is associative and self-inverse; two's complement and `x & -x`.
-- [ ] Single Number II (every element appears three times) — bitwise counting mod 3.
-- [ ] Single Number III — partition by a set bit of the XOR.
-- [ ] Bitmask enumeration: `for mask in range(1 << n)` and why it is `O(2^n · n)` when you iterate the bits.
-- [ ] Python ints are unbounded: mask with `& 0xFFFFFFFF` and convert back to simulate 32-bit behaviour (Sum of Two Integers, Reverse Bits).
-- [ ] Shifts: `x << k` multiplies by `2^k`; `x >> 1` halves; test bit `k` with `(x >> k) & 1`.
-- [ ] Euclid's GCD and why it terminates in `O(log n)` steps.
-- [ ] Sieve of Eratosthenes: start crossing out at `p*p`.
-- [ ] Modular arithmetic rules: `(a+b)%m`, `(a*b)%m`, and why division needs an inverse.
-- [ ] Reservoir sampling: state the `1/i` rule and prove each item survives with probability `1/n`.
-- [ ] Fisher–Yates shuffle, and why "swap with any index" is biased.
+- [ ] **Concept** — Explain binary representation, two's complement, and that Python ints are unbounded.
+- [ ] **Operations** — State the costs: bit operations O(1); GCD O(log min(a, b)); sieve O(n log log n); fast power O(log b).
+- [ ] **Templates** — Write the bit tricks: test/set/clear/toggle bit k, `x & (x − 1)`, `x & −x`, popcount.
+- [ ] **Templates** — Write bitmask enumeration (`for mask in range(1 << n)`), noting O(2ⁿ · n).
+- [ ] **Templates** — Write Euclid's GCD and LCM, the sieve of Eratosthenes, and fast modular power.
+- [ ] **Templates** — Write reservoir sampling (keep item i with probability 1/i) and the Fisher–Yates shuffle.
+- [ ] **Variants** — Recognise the triggers: "appears once / every other twice or thrice", "all subsets, n ≤ 20", "count set bits", "primes up to n", "answer modulo 10⁹+7", "random pick from a stream".
+- [ ] **Variants** — Use bit counting mod 3 to solve "one element appears once, others three times".
+- [ ] **Variants** — Use a set bit of the total XOR to separate two unique numbers.
+- [ ] **Pitfalls** — Avoid unbounded-int loops: mask with `& 0xFFFFFFFF` for 32-bit maths, bracket bit expressions (`(x & 1) == 0`), and keep results non-negative under modulo.
+- [ ] **Proof** — Explain why XOR cancels pairs (associative, self-inverse).
+- [ ] **Proof** — Explain why reservoir sampling keeps each item with probability 1/n, and why Euclid takes O(log n) steps.
 
 ### Concept drill
 
