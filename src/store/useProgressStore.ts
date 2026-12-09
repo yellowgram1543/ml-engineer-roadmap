@@ -97,16 +97,23 @@ export const useProgressStore = create<ProgressState>()(
       name: 'ml-roadmap-progress-v1',
       version: 2,
       migrate: (persistedState, version) => {
-        const state = (persistedState || {}) as Partial<ProgressState>;
+        const state = (persistedState || {}) as Partial<
+          Pick<ProgressState, 'checked' | 'notes' | 'selectedRole'>
+        >;
+        const base = {
+          checked: state.checked ?? {},
+          notes: state.notes ?? {},
+          selectedRole: state.selectedRole ?? 'General ML Engineer',
+        };
         if (version < 2) {
-          const migrated = migrateProgressRecords(state.checked, state.notes);
+          const migrated = migrateProgressRecords(base.checked, base.notes);
           return {
-            ...state,
+            ...base,
             checked: migrated.checked,
             notes: migrated.notes,
           };
         }
-        return state;
+        return base;
       },
       partialize: (state) => ({
         checked: state.checked,
