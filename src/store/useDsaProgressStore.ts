@@ -2,36 +2,103 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import dsaIdMigrationJson from '../data/dsaIdMigration.json';
 
-interface DsaIdMigrationData {
+interface DsaMigrationStep {
   migrate: Record<string, string>;
+  keep?: string[];
   drop: string[];
 }
 
-const DSA_MIGRATION = dsaIdMigrationJson as DsaIdMigrationData;
-const DSA_DROP_SET = new Set<string>(DSA_MIGRATION.drop || []);
+interface DsaIdMigrationData {
+  migrate: Record<string, string>;
+  drop: string[];
+  iter1?: DsaMigrationStep;
+  iter2?: DsaMigrationStep;
+}
 
-export function migrateDsaProgressRecords(
-  checked: Record<string, boolean> = {},
-  notes: Record<string, string> = {}
+const DSA_MIGRATION = dsaIdMigrationJson as DsaIdMigrationData;
+const ITER1_STEP: DsaMigrationStep = DSA_MIGRATION.iter1 ?? {
+  migrate: DSA_MIGRATION.migrate || {},
+  drop: DSA_MIGRATION.drop || [],
+};
+const ITER2_STEP: DsaMigrationStep = DSA_MIGRATION.iter2 ?? {
+  migrate: {},
+  keep: [],
+  drop: [],
+};
+
+const BLOCK_CHECKLIST_ID_RE = /^block-[a-d]\d+-chk-\d+$/;
+
+function applyMigrationStep(
+  checked: Record<string, boolean>,
+  notes: Record<string, string>,
+  step: DsaMigrationStep,
+  strictBlockChecklists = false
 ): { checked: Record<string, boolean>; notes: Record<string, string> } {
+  const dropSet = new Set<string>(step.drop || []);
+  const keepSet = new Set<string>(step.keep || []);
+  const migrateMap = step.migrate || {};
+
+  // Build fresh maps: every old block checklist key is cleared first, and only
+  // explicitly mapped or explicitly kept IDs are written. This guarantees a dropped
+  // old position k can never carry its tick onto a new item sitting at position k.
   const nextChecked: Record<string, boolean> = {};
   for (const [id, val] of Object.entries(checked)) {
     if (!val) continue;
-    if (DSA_DROP_SET.has(id)) continue;
-    const mappedId = DSA_MIGRATION.migrate[id] ?? id;
+    if (dropSet.has(id)) continue;
+    if (strictBlockChecklists && BLOCK_CHECKLIST_ID_RE.test(id)) {
+      if (id in migrateMap) {
+        nextChecked[migrateMap[id]] = true;
+      } else if (keepSet.has(id)) {
+        nextChecked[id] = true;
+      }
+      continue;
+    }
+    const mappedId = migrateMap[id] ?? id;
     nextChecked[mappedId] = true;
   }
 
   const nextNotes: Record<string, string> = {};
   for (const [id, note] of Object.entries(notes)) {
-    if (DSA_DROP_SET.has(id)) continue;
-    const mappedId = DSA_MIGRATION.migrate[id] ?? id;
+    if (dropSet.has(id)) continue;
+    if (strictBlockChecklists && BLOCK_CHECKLIST_ID_RE.test(id)) {
+      if (id in migrateMap) {
+        const target = migrateMap[id];
+        if (!nextNotes[target]) nextNotes[target] = note;
+      } else if (keepSet.has(id)) {
+        nextNotes[id] = note;
+      }
+      continue;
+    }
+    const mappedId = migrateMap[id] ?? id;
     if (!nextNotes[mappedId] || id === mappedId) {
       nextNotes[mappedId] = note;
     }
   }
 
   return { checked: nextChecked, notes: nextNotes };
+}
+
+export function migrateDsaProgressRecords(
+  checked: Record<string, boolean> = {},
+  notes: Record<string, string> = {},
+  fromVersion = 1
+): { checked: Record<string, boolean>; notes: Record<string, string> } {
+  let currentChecked = checked;
+  let currentNotes = notes;
+
+  if (fromVersion < 2) {
+    const res = applyMigrationStep(currentChecked, currentNotes, ITER1_STEP);
+    currentChecked = res.checked;
+    currentNotes = res.notes;
+  }
+
+  if (fromVersion < 3) {
+    const res = applyMigrationStep(currentChecked, currentNotes, ITER2_STEP, true);
+    currentChecked = res.checked;
+    currentNotes = res.notes;
+  }
+
+  return { checked: currentChecked, notes: currentNotes };
 }
 
 export interface WeaknessLedgerEntry {
@@ -121,8 +188,8 @@ export const useDsaProgressStore = create<DsaProgressState>()(
       resetAll: () => set({ checked: {}, notes: {}, ledger: [] }),
 
       importProgress: (checked, notes = {}, ledger = [], version = 1) => {
-        if (version < 2) {
-          const migrated = migrateDsaProgressRecords(checked, notes);
+        if (version < 3) {
+          const migrated = migrateDsaProgressRecords(checked, notes, version);
           set({ checked: migrated.checked, notes: migrated.notes, ledger });
         } else {
           set({ checked, notes, ledger });
@@ -156,7 +223,7 @@ export const useDsaProgressStore = create<DsaProgressState>()(
     }),
     {
       name: 'dsa-roadmap-progress-v1',
-      version: 2,
+      version: 3,
       migrate: (persistedState, version) => {
         const state = (persistedState || {}) as Partial<
           Pick<DsaProgressState, 'checked' | 'notes' | 'selectedRole' | 'ledger'>
@@ -167,8 +234,8 @@ export const useDsaProgressStore = create<DsaProgressState>()(
           selectedRole: state.selectedRole ?? 'Applied Scientist',
           ledger: state.ledger ?? [],
         };
-        if (version < 2) {
-          const migrated = migrateDsaProgressRecords(base.checked, base.notes);
+        if (version < 3) {
+          const migrated = migrateDsaProgressRecords(base.checked, base.notes, version);
           return {
             ...base,
             checked: migrated.checked,

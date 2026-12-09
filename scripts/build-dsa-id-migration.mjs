@@ -5,8 +5,10 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
-const beforePath = path.join(rootDir, 'scripts', 'snapshots', 'dsaRoadmapData.before.json');
+const v1BeforePath = path.join(rootDir, 'scripts', 'snapshots', 'dsaRoadmapData.before.json');
+const v2BeforePath = path.join(rootDir, 'scripts', 'snapshots', 'dsaRoadmapData.iter2-before.json');
 const afterPath = path.join(rootDir, 'src', 'data', 'dsaRoadmapData.json');
+const remapPath = path.join(rootDir, 'scripts', 'checklist-remap.json');
 const outPath = path.join(rootDir, 'src', 'data', 'dsaIdMigration.json');
 
 function normaliseText(text) {
@@ -128,82 +130,214 @@ function collectAllDsaCheckables(data) {
   return items;
 }
 
-const beforeData = JSON.parse(fs.readFileSync(beforePath, 'utf-8'));
-const afterData = JSON.parse(fs.readFileSync(afterPath, 'utf-8'));
+function buildTextBasedMigration(beforeData, afterData) {
+  const beforeItems = collectAllDsaCheckables(beforeData);
+  const afterItems = collectAllDsaCheckables(afterData);
 
-const beforeItems = collectAllDsaCheckables(beforeData);
-const afterItems = collectAllDsaCheckables(afterData);
-
-const afterById = new Map();
-const afterByNormText = new Map();
-for (const item of afterItems) {
-  afterById.set(item.id, item);
-  if (!afterByNormText.has(item.normText)) {
-    afterByNormText.set(item.normText, []);
+  const afterById = new Map();
+  const afterByNormText = new Map();
+  for (const item of afterItems) {
+    afterById.set(item.id, item);
+    if (!afterByNormText.has(item.normText)) {
+      afterByNormText.set(item.normText, []);
+    }
+    afterByNormText.get(item.normText).push(item);
   }
-  afterByNormText.get(item.normText).push(item);
+
+  const migrate = {};
+  const drop = [];
+  let unchanged = 0;
+
+  for (const oldItem of beforeItems) {
+    const sameIdNew = afterById.get(oldItem.id);
+
+    // 1. Exact same ID + exact same normalised text -> unchanged
+    if (sameIdNew && sameIdNew.normText === oldItem.normText) {
+      unchanged++;
+      continue;
+    }
+
+    // 2. Look for an exact normalised-text match in the new dataset (prefer same phase/scope & kind)
+    const candidates = afterByNormText.get(oldItem.normText) || [];
+    const match =
+      candidates.find((c) => c.scope === oldItem.scope && c.kind === oldItem.kind) ||
+      candidates.find((c) => c.scope === oldItem.scope) ||
+      candidates.find((c) => c.kind === oldItem.kind) ||
+      candidates[0];
+
+    if (match && match.id !== oldItem.id) {
+      migrate[oldItem.id] = match.id;
+      continue;
+    }
+
+    // 3. Same ID exists and is a slightly reworded gate / review-day / appliedTrack item
+    if (
+      sameIdNew &&
+      (oldItem.kind === 'gate' || oldItem.kind === 'review' || oldItem.kind === 'appliedTrack') &&
+      tokenOverlap(oldItem.normText, sameIdNew.normText) >= 0.35
+    ) {
+      unchanged++;
+      continue;
+    }
+
+    // 4. Otherwise, item was replaced or removed -> drop
+    drop.push(oldItem.id);
+  }
+
+  return { migrate, drop, unchanged, beforeItems, afterItems };
 }
 
-const migrate = {};
-const drop = [];
-let unchanged = 0;
+function buildIter2ChecklistMigration(v2Data, v3Data, checklistRemap) {
+  const v3Checkables = new Set(collectAllDsaCheckables(v3Data).map((x) => x.id));
+  const migrate = {};
+  const keep = [];
+  const drop = [];
+  let unchanged = 0;
 
-for (const oldItem of beforeItems) {
-  const sameIdNew = afterById.get(oldItem.id);
+  for (const phase of v2Data.phases || []) {
+    for (const block of phase.blocks || []) {
+      const blockRemap = checklistRemap[block.id] || {};
+      const oldChecklist = block.checklist || [];
+      if (oldChecklist.length === 0) continue;
 
-  // 1. Exact same ID + exact same normalised text -> unchanged
-  if (sameIdNew && sameIdNew.normText === oldItem.normText) {
-    unchanged++;
-    continue;
+      for (let idx = 0; idx < oldChecklist.length; idx++) {
+        const pos = idx + 1;
+        const oldId = oldChecklist[idx].id;
+        const mappedPos = blockRemap[String(pos)];
+
+        if (mappedPos === undefined || mappedPos === null) {
+          drop.push(oldId);
+          continue;
+        }
+
+        const newId = `${block.id}-chk-${mappedPos}`;
+        if (!v3Checkables.has(newId)) {
+          throw new Error(`Invalid checklist remap target: ${oldId} -> ${newId} does not exist in v3 data.`);
+        }
+
+        if (newId === oldId) {
+          keep.push(oldId);
+          unchanged++;
+        } else {
+          migrate[oldId] = newId;
+        }
+      }
+    }
   }
 
-  // 2. Look for an exact normalised-text match in the new dataset (prefer same phase/scope & kind)
-  const candidates = afterByNormText.get(oldItem.normText) || [];
-  let match =
-    candidates.find((c) => c.scope === oldItem.scope && c.kind === oldItem.kind) ||
-    candidates.find((c) => c.scope === oldItem.scope) ||
-    candidates.find((c) => c.kind === oldItem.kind) ||
-    candidates[0];
-
-  if (match && match.id !== oldItem.id) {
-    migrate[oldItem.id] = match.id;
-    continue;
+  // Count unchanged non-checklist items from v2 -> v3
+  const v2Items = collectAllDsaCheckables(v2Data);
+  for (const item of v2Items) {
+    if (item.kind !== 'checklist') {
+      if (v3Checkables.has(item.id)) {
+        unchanged++;
+      } else {
+        drop.push(item.id);
+      }
+    }
   }
 
-  // 3. Same ID exists and is a slightly reworded gate / review-day / appliedTrack item (high token overlap)
-  if (
-    sameIdNew &&
-    (oldItem.kind === 'gate' || oldItem.kind === 'review' || oldItem.kind === 'appliedTrack') &&
-    tokenOverlap(oldItem.normText, sameIdNew.normText) >= 0.35
-  ) {
-    unchanged++;
-    continue;
-  }
-
-  // 4. Otherwise, item was replaced or removed -> drop (never keep tick on changed item)
-  drop.push(oldItem.id);
+  return { migrate, keep, drop, unchanged };
 }
 
-const output = { migrate, drop };
+function composeMigrations(iter1, iter2, v1Items, v3Checkables) {
+  const iter1DropSet = new Set(iter1.drop);
+  const iter2DropSet = new Set(iter2.drop);
+
+  const migrate = {};
+  const drop = [];
+  let unchanged = 0;
+
+  for (const item of v1Items) {
+    const id = item.id;
+
+    // Hop 1: v1 -> v2
+    if (iter1DropSet.has(id)) {
+      drop.push(id);
+      continue;
+    }
+    const v2Id = iter1.migrate[id] ?? id;
+
+    // Hop 2: v2 -> v3
+    if (iter2DropSet.has(v2Id)) {
+      drop.push(id);
+      continue;
+    }
+    const v3Id = iter2.migrate[v2Id] ?? v2Id;
+
+    if (!v3Checkables.has(v3Id)) {
+      drop.push(id);
+      continue;
+    }
+
+    if (v3Id === id) {
+      unchanged++;
+    } else {
+      migrate[id] = v3Id;
+    }
+  }
+
+  // Also include v2-only IDs (e.g. Iteration-1 new checklist items) in top-level migrate/drop
+  // ONLY if they aren't already v1 IDs — wait: keep composed v1->v3 clean, while iter2 holds all v2->v3!
+  // Let's verify: any v2 user runs `iter2`, any v1 user runs `iter1` then `iter2` (identical to composed v1->v3).
+  return { migrate, drop, unchanged };
+}
+
+const v1Data = JSON.parse(fs.readFileSync(v1BeforePath, 'utf-8'));
+const v2Data = JSON.parse(fs.readFileSync(v2BeforePath, 'utf-8'));
+const v3Data = JSON.parse(fs.readFileSync(afterPath, 'utf-8'));
+const checklistRemap = JSON.parse(fs.readFileSync(remapPath, 'utf-8'));
+
+const v3Items = collectAllDsaCheckables(v3Data);
+const v3Checkables = new Set(v3Items.map((x) => x.id));
+
+const iter1 = buildTextBasedMigration(v1Data, v2Data);
+const iter2 = buildIter2ChecklistMigration(v2Data, v3Data, checklistRemap);
+const composed = composeMigrations(iter1, iter2, iter1.beforeItems, v3Checkables);
+
+// Safety check: every value in migrate, iter2.migrate must exist in v3Checkables
+for (const [k, v] of Object.entries(composed.migrate)) {
+  if (!v3Checkables.has(v)) {
+    throw new Error(`Composed migrate target missing in v3: ${k} -> ${v}`);
+  }
+}
+for (const [k, v] of Object.entries(iter2.migrate)) {
+  if (!v3Checkables.has(v)) {
+    throw new Error(`Iter2 migrate target missing in v3: ${k} -> ${v}`);
+  }
+}
+
+const output = {
+  migrate: composed.migrate,
+  drop: composed.drop,
+  iter1: {
+    migrate: iter1.migrate,
+    drop: iter1.drop,
+  },
+  iter2: {
+    migrate: iter2.migrate,
+    keep: iter2.keep,
+    drop: iter2.drop,
+  },
+};
+
 fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n', 'utf-8');
 
 console.log('DSA ID migration generated:', outPath);
-console.log(`- Before checkables: ${beforeItems.length}`);
-console.log(`- After checkables:  ${afterItems.length}`);
-console.log(`- Unchanged:         ${unchanged}`);
-console.log(`- Migrated:          ${Object.keys(migrate).length}`);
-console.log(`- Dropped:           ${drop.length}`);
-if (Object.keys(migrate).length > 0) {
-  console.log('\nMigrated mappings:');
-  for (const [k, v] of Object.entries(migrate)) {
-    const oldText = beforeItems.find((x) => x.id === k)?.text || '';
-    console.log(`  ${k} -> ${v}  ("${oldText.slice(0, 60)}")`);
-  }
-}
-if (drop.length > 0) {
-  console.log('\nDropped IDs:');
-  for (const id of drop) {
-    const oldText = beforeItems.find((x) => x.id === id)?.text || '';
-    console.log(`  ${id}  ("${oldText.slice(0, 60)}")`);
+console.log(`- v1 checkables: ${iter1.beforeItems.length}`);
+console.log(`- v2 checkables: ${iter1.afterItems.length}`);
+console.log(`- v3 checkables: ${v3Items.length}`);
+console.log('\nIteration 1 (v1 -> v2):');
+console.log(`  migrated: ${Object.keys(iter1.migrate).length}, dropped: ${iter1.drop.length}, unchanged: ${iter1.unchanged}`);
+console.log('\nIteration 2 (v2 -> v3):');
+console.log(`  migrated: ${Object.keys(iter2.migrate).length}, dropped: ${iter2.drop.length}, unchanged: ${iter2.unchanged}`);
+console.log('\nComposed (v1 -> v3, single-hop):');
+console.log(`  migrated: ${Object.keys(composed.migrate).length}, dropped: ${composed.drop.length}, unchanged: ${composed.unchanged}`);
+
+if (iter2.drop.length > 0) {
+  const v2ById = new Map(collectAllDsaCheckables(v2Data).map((x) => [x.id, x.text]));
+  console.log('\nDropped in Iteration 2:');
+  for (const id of iter2.drop) {
+    console.log(`  ${id}  ("${(v2ById.get(id) || '').slice(0, 70)}")`);
   }
 }

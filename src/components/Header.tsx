@@ -119,7 +119,7 @@ export const Header: React.FC<HeaderProps> = ({ data, dsaData, koreanData }) => 
     } else if (isDsa) {
       const payload = {
         roadmap: 'dsa',
-        version: 2,
+        version: 3,
         exportedAt: new Date().toISOString(),
         checked: dsaChecked,
         notes: dsaNotes,
