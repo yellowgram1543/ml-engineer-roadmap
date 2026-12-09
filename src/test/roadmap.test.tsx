@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { AppRoutes } from '../App';
 import { useProgressStore, computeCompletion } from '../store/useProgressStore';
 import roadmapJson from '../data/roadmapData.json';
+import idMigrationJson from '../data/idMigration.json';
 
 describe('ML Engineer & Applied Scientist Roadmap Application', () => {
   beforeEach(() => {
@@ -91,5 +92,35 @@ describe('ML Engineer & Applied Scientist Roadmap Application', () => {
     expect(
       screen.getByText(/What is the difference between a list and a tuple\?/i)
     ).toBeInTheDocument();
+  });
+
+  it('validates that every target ID in idMigration.json exists in roadmapData.json and importProgress remaps old keys', () => {
+    const validIds = new Set<string>();
+    for (const lvl of roadmapJson.levels) {
+      for (const id of lvl.checkableIds) validIds.add(id);
+      if (lvl.interviewBank) {
+        for (const id of lvl.interviewBank.checkableIds) validIds.add(id);
+      }
+    }
+    for (const ph of roadmapJson.phases) {
+      for (const id of ph.checkableIds) validIds.add(id);
+      for (const app of ph.appendix || []) {
+        for (const id of app.checkableIds || []) validIds.add(id);
+      }
+    }
+
+    const entries = Object.entries(idMigrationJson as Record<string, string>);
+    expect(entries.length).toBeGreaterThan(0);
+    for (const [, newId] of entries) {
+      expect(validIds.has(newId)).toBe(true);
+    }
+
+    const [sampleOldId, sampleNewId] = entries[0];
+    useProgressStore.getState().importProgress(
+      { [sampleOldId]: true },
+      { [sampleOldId]: 'saved note' }
+    );
+    expect(useProgressStore.getState().checked[sampleNewId]).toBe(true);
+    expect(useProgressStore.getState().notes[sampleNewId]).toBe('saved note');
   });
 });
