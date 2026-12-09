@@ -1,5 +1,38 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import dsaIdMigrationJson from '../data/dsaIdMigration.json';
+
+interface DsaIdMigrationData {
+  migrate: Record<string, string>;
+  drop: string[];
+}
+
+const DSA_MIGRATION = dsaIdMigrationJson as DsaIdMigrationData;
+const DSA_DROP_SET = new Set<string>(DSA_MIGRATION.drop || []);
+
+export function migrateDsaProgressRecords(
+  checked: Record<string, boolean> = {},
+  notes: Record<string, string> = {}
+): { checked: Record<string, boolean>; notes: Record<string, string> } {
+  const nextChecked: Record<string, boolean> = {};
+  for (const [id, val] of Object.entries(checked)) {
+    if (!val) continue;
+    if (DSA_DROP_SET.has(id)) continue;
+    const mappedId = DSA_MIGRATION.migrate[id] ?? id;
+    nextChecked[mappedId] = true;
+  }
+
+  const nextNotes: Record<string, string> = {};
+  for (const [id, note] of Object.entries(notes)) {
+    if (DSA_DROP_SET.has(id)) continue;
+    const mappedId = DSA_MIGRATION.migrate[id] ?? id;
+    if (!nextNotes[mappedId] || id === mappedId) {
+      nextNotes[mappedId] = note;
+    }
+  }
+
+  return { checked: nextChecked, notes: nextNotes };
+}
 
 export interface WeaknessLedgerEntry {
   id: string;
@@ -9,6 +42,7 @@ export interface WeaknessLedgerEntry {
   whatBroke: string;
   firstResolveDate?: string;
   secondResolveDate?: string;
+  thirdResolveDate?: string;
   status: 'open' | 'closed';
 }
 
@@ -27,7 +61,12 @@ interface DsaProgressState {
   setFilterStatus: (status: 'all' | 'todo' | 'done') => void;
   setSelectedRole: (role: string) => void;
   resetAll: () => void;
-  importProgress: (checked: Record<string, boolean>, notes?: Record<string, string>, ledger?: WeaknessLedgerEntry[]) => void;
+  importProgress: (
+    checked: Record<string, boolean>,
+    notes?: Record<string, string>,
+    ledger?: WeaknessLedgerEntry[],
+    version?: number
+  ) => void;
 
   addLedgerEntry: (entry: Omit<WeaknessLedgerEntry, 'id'>) => void;
   toggleLedgerStatus: (id: string) => void;
@@ -81,7 +120,14 @@ export const useDsaProgressStore = create<DsaProgressState>()(
 
       resetAll: () => set({ checked: {}, notes: {}, ledger: [] }),
 
-      importProgress: (checked, notes = {}, ledger = []) => set({ checked, notes, ledger }),
+      importProgress: (checked, notes = {}, ledger = [], version = 1) => {
+        if (version < 2) {
+          const migrated = migrateDsaProgressRecords(checked, notes);
+          set({ checked: migrated.checked, notes: migrated.notes, ledger });
+        } else {
+          set({ checked, notes, ledger });
+        }
+      },
 
       addLedgerEntry: (entry) =>
         set((state) => ({
@@ -110,6 +156,27 @@ export const useDsaProgressStore = create<DsaProgressState>()(
     }),
     {
       name: 'dsa-roadmap-progress-v1',
+      version: 2,
+      migrate: (persistedState, version) => {
+        const state = (persistedState || {}) as Partial<
+          Pick<DsaProgressState, 'checked' | 'notes' | 'selectedRole' | 'ledger'>
+        >;
+        const base = {
+          checked: state.checked ?? {},
+          notes: state.notes ?? {},
+          selectedRole: state.selectedRole ?? 'Applied Scientist',
+          ledger: state.ledger ?? [],
+        };
+        if (version < 2) {
+          const migrated = migrateDsaProgressRecords(base.checked, base.notes);
+          return {
+            ...base,
+            checked: migrated.checked,
+            notes: migrated.notes,
+          };
+        }
+        return base;
+      },
       partialize: (state) => ({
         checked: state.checked,
         notes: state.notes,

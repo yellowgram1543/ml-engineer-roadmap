@@ -190,7 +190,8 @@ export const DsaPatternsPage: React.FC<DsaPatternsPageProps> = ({ data }) => {
               return (
                 <div
                   key={tpl.id}
-                  className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-2xs hover:shadow-sm transition"
+                  id={tpl.id}
+                  className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-2xs hover:shadow-sm transition scroll-mt-24"
                 >
                   <div className="flex items-center justify-between px-4 py-3 bg-slate-50 border-b border-slate-200 text-xs">
                     <span className="font-bold text-slate-900 font-display text-base">

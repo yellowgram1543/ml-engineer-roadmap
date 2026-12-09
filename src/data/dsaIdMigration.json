@@ -1,0 +1,27 @@
+{
+  "migrate": {
+    "block-c5-chk-7": "block-c6-chk-1",
+    "block-c5-chk-8": "block-c6-chk-2",
+    "block-c5-chk-9": "block-c6-chk-3",
+    "block-c5-chk-10": "block-c6-chk-4",
+    "block-c5-ladder-1": "block-c6-ladder-1",
+    "block-c5-ladder-2": "block-c6-ladder-2",
+    "block-c5-ladder-3": "block-c6-ladder-3",
+    "block-c5-ladder-4": "block-c5-ladder-1",
+    "block-c5-ladder-5": "block-c5-ladder-2",
+    "block-c5-ladder-6": "block-c5-ladder-3",
+    "block-c5-ladder-7": "block-c5-ladder-4",
+    "block-c5-ladder-8": "block-c5-ladder-5",
+    "block-c5-ladder-9": "block-c5-ladder-6",
+    "block-c5-ladder-10": "block-c5-ladder-7",
+    "block-c5-ladder-11": "block-c5-ladder-8",
+    "block-c5-ladder-12": "block-c5-ladder-9",
+    "block-c5-ladder-13": "block-c6-ladder-4",
+    "block-c5-ladder-14": "block-c6-ladder-5",
+    "block-c5-ladder-15": "block-c5-ladder-10",
+    "block-d7-ladder-2": "block-d4-ladder-4"
+  },
+  "drop": [
+    "applied-sec-7-gate-1"
+  ]
+}

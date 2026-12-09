@@ -550,7 +550,7 @@ export const DsaBlockPage: React.FC<DsaBlockPageProps> = ({ data }) => {
               </div>
 
               <p className="text-xs text-slate-500">
-                Solve against the clock. Stop when the timer expires. Click <strong>+ Ledger</strong> to track failed problems for D+2/D+7 spaced repetition.
+                Solve against the clock. Stop when the timer expires. Click <strong>+ Ledger</strong> to track failed problems for D+2/D+7/D+21 spaced repetition.
               </p>
 
               <div className="overflow-x-auto rounded-xl border border-slate-200">
@@ -647,6 +647,31 @@ export const DsaBlockPage: React.FC<DsaBlockPageProps> = ({ data }) => {
           </div>
         );
       })()}
+
+        {/* ───────────────── WHAT INTERVIEWERS PROBE ───────────────── */}
+        {currentBlock.interviewProbes && currentBlock.interviewProbes.length > 0 && (
+          <div className="rounded-2xl border border-indigo-200/80 bg-indigo-50/40 p-6 shadow-xs space-y-3">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-indigo-600" />
+              <h2 className="font-display text-lg font-bold text-slate-900">
+                What Interviewers Probe
+              </h2>
+            </div>
+            <p className="text-xs text-slate-600">
+              Expect these follow-ups once your initial solution works. Practise answering each in 30–45 seconds out loud.
+            </p>
+            <ul className="space-y-2 text-sm text-slate-800">
+              {currentBlock.interviewProbes.map((probe, idx) => (
+                <li key={idx} className="flex items-start gap-2.5 p-2.5 rounded-xl bg-white/90 border border-indigo-100">
+                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-indigo-500 shrink-0" />
+                  <span className="leading-relaxed">
+                    <RichText text={probe} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {/* ───────────────── PRACTICE TASKS (IF ANY) ───────────────── */}
         {currentBlock.practiceTasks && currentBlock.practiceTasks.length > 0 && (

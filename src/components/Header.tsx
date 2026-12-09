@@ -42,6 +42,7 @@ export const Header: React.FC<HeaderProps> = ({ data, dsaData, koreanData }) => 
   // DSA Store
   const dsaChecked = useDsaProgressStore((s) => s.checked);
   const dsaNotes = useDsaProgressStore((s) => s.notes);
+  const dsaLedger = useDsaProgressStore((s) => s.ledger);
   const dsaResetAll = useDsaProgressStore((s) => s.resetAll);
   const dsaImportProgress = useDsaProgressStore((s) => s.importProgress);
 
@@ -118,10 +119,11 @@ export const Header: React.FC<HeaderProps> = ({ data, dsaData, koreanData }) => 
     } else if (isDsa) {
       const payload = {
         roadmap: 'dsa',
-        version: 1,
+        version: 2,
         exportedAt: new Date().toISOString(),
         checked: dsaChecked,
         notes: dsaNotes,
+        ledger: dsaLedger,
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -159,7 +161,12 @@ export const Header: React.FC<HeaderProps> = ({ data, dsaData, koreanData }) => 
           if (isKorean) {
             koreanImportProgress(parsed.checked, parsed.notes || {});
           } else if (isDsa) {
-            dsaImportProgress(parsed.checked, parsed.notes || {});
+            dsaImportProgress(
+              parsed.checked,
+              parsed.notes || {},
+              Array.isArray(parsed.ledger) ? parsed.ledger : [],
+              typeof parsed.version === 'number' ? parsed.version : 1
+            );
           } else {
             mlImportProgress(parsed.checked, parsed.notes || {});
           }

@@ -49,6 +49,8 @@ export const DsaCheckpointsPage: React.FC<DsaCheckpointsPageProps> = ({ data }) 
     d2.setDate(today.getDate() + 2);
     const d7 = new Date();
     d7.setDate(today.getDate() + 7);
+    const d21 = new Date();
+    d21.setDate(today.getDate() + 21);
 
     addLedgerEntry({
       date: today.toISOString().slice(0, 10),
@@ -57,6 +59,7 @@ export const DsaCheckpointsPage: React.FC<DsaCheckpointsPageProps> = ({ data }) 
       whatBroke: whatBroke.trim(),
       firstResolveDate: d2.toISOString().slice(0, 10),
       secondResolveDate: d7.toISOString().slice(0, 10),
+      thirdResolveDate: d21.toISOString().slice(0, 10),
       status: 'open',
     });
 
@@ -147,7 +150,7 @@ export const DsaCheckpointsPage: React.FC<DsaCheckpointsPageProps> = ({ data }) 
                   Interactive Weakness Ledger (Rule 4 &amp; 10)
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Log every failed problem. Re-solve at D+2 and D+7 until closed.
+                  Log every failed problem. Re-solve at D+2, D+7, and D+21 until closed.
                 </p>
               </div>
             </div>
@@ -303,7 +306,7 @@ export const DsaCheckpointsPage: React.FC<DsaCheckpointsPageProps> = ({ data }) 
                     <th className="px-4 py-2.5 font-bold">Problem</th>
                     <th className="px-3 py-2.5">Pattern</th>
                     <th className="px-4 py-2.5">What Broke</th>
-                    <th className="px-3 py-2.5 w-24">D+2 / D+7</th>
+                    <th className="px-3 py-2.5 w-28">D+2 / D+7 / D+21</th>
                     <th className="px-3 py-2.5 w-10 text-right">Delete</th>
                   </tr>
                 </thead>
@@ -340,6 +343,7 @@ export const DsaCheckpointsPage: React.FC<DsaCheckpointsPageProps> = ({ data }) 
                         <td className="px-3 py-3 font-mono-code text-[10px] text-slate-500 leading-tight">
                           <div>D+2: {row.firstResolveDate || '—'}</div>
                           <div>D+7: {row.secondResolveDate || '—'}</div>
+                          <div>D+21: {row.thirdResolveDate || '—'}</div>
                         </td>
                         <td className="px-3 py-3 text-right">
                           <button
@@ -360,12 +364,12 @@ export const DsaCheckpointsPage: React.FC<DsaCheckpointsPageProps> = ({ data }) 
           )}
         </div>
 
-        {/* ───────────────── 14-WEEK SCHEDULE TABLE ───────────────── */}
+        {/* ───────────────── WEEK-BY-WEEK SCHEDULE TABLE ───────────────── */}
         <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-4">
           <div className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-emerald-600" />
             <h2 className="font-display text-xl font-bold text-slate-900">
-              The 14-Week Schedule at a Glance
+              Week-by-Week Schedule at a Glance (17 Weeks + Buffer)
             </h2>
           </div>
 
@@ -377,7 +381,7 @@ export const DsaCheckpointsPage: React.FC<DsaCheckpointsPageProps> = ({ data }) 
                   <th className="px-4 py-2.5 w-24">Days</th>
                   <th className="px-3 py-2.5 w-16 text-center">Phase</th>
                   <th className="px-4 py-2.5">Blocks Covered</th>
-                  <th className="px-4 py-2.5 w-44 font-semibold text-right">Checkpoint</th>
+                  <th className="px-4 py-2.5 w-52 font-semibold text-right">Checkpoint / Weekly Review</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 bg-white text-slate-700 font-sans">
