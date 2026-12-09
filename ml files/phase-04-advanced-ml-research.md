@@ -564,6 +564,7 @@ repr-lab/
 | **Fairness** | Compute matched or reported, supervised baseline included |
 | **Insight** | A clear claim about which design choice mattered and why |
 | **Reproducibility** | One command rebuilds the tables and figures |
+| **Shipped** | Public repo, reproducible with one command, results table and figures in README |
 
 > Level 10 is complete when you can defend the claim "this representation is better" with a frozen probe, seed variance, and a stated compute budget.
 
@@ -1159,6 +1160,7 @@ adv-ml-lab/
 | **Judgement** | Adopt/reject decisions with explicit reasoning |
 | **Honesty** | At least one negative or mixed result reported plainly |
 | **Reproducibility** | Full regeneration from config and seeds |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 11 is complete when you can defend an advanced method's assumptions, cost, and failure modes against a simpler alternative — and admit when the simple one wins.
 
@@ -1766,6 +1768,7 @@ research-repro/
 | **Critical thinking** | Claim–evidence table with verdicts, including disagreements |
 | **Communication** | Report that a reviewer could verify in 20 minutes |
 | **Engineering** | Artefact that runs from a clean clone |
+| **Shipped** | Public repo, reproducible with one command, results table and figures in README |
 
 > Level 12 is complete when a reader can verify your reproduction, disagree with your critique on the evidence, and still respect the work.
 
@@ -1925,6 +1928,7 @@ research-sprint/
 | **Honesty** | Only successes reported | Failures mentioned | Null results analysed, deviations documented |
 | **Communication** | Numbers only | Clear report | A paper a reviewer could verify in 20 minutes |
 | **Artefact** | Notebook | Repo with README | One-command reproduction from a clean clone |
+| **Shipped** | Private or laptop-only | Public repo, reproducible with one command, results table and figures in README | Public repo with README per 17.3 template, Dockerfile, CI green, results table and figures |
 
 **Pass mark.** At least 3 in every dimension, with **Protocol**, **Execution**, and **Honesty** at 4 or above.
 
@@ -1986,6 +1990,7 @@ Complete this before starting Phase 5 (Specialization).
 - [ ] I have written a pre-registration and honoured it.
 - [ ] I have published an artefact a stranger can run.
 - [ ] I have written a review of someone else's work in a standard format.
+- [ ] Every capstone in this phase is public, with a README and a 300-word write-up of what you learned (this feeds Level 17 directly).
 
 ## The self-honesty test
 

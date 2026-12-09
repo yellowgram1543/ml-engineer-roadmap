@@ -597,6 +597,7 @@ mlops-platform/
 | **Economics** | Cost per prediction with a stated driver and a saving plan |
 | **Operability** | Runbooks that another person used successfully |
 | **Documentation** | Design doc, SLO doc, and incident report |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 15 is complete when someone else can operate your system for a week without escalating to you.
 
@@ -1141,6 +1142,7 @@ system-design-vault/
 | **Reality** | One design implemented and load tested |
 | **Failure** | Degradation ladder defined and partially tested |
 | **Communication** | Diagrams a reviewer can redraw |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 16 is complete when you can deliver any of your three designs cold, in 45 minutes, with numbers, and survive the follow-ups.
 
@@ -1290,6 +1292,7 @@ client ─► gateway ─► service (canary / blue-green) ◄──────
 | **Scale** | Untested | Load tested at expected traffic | Load tested at 10× with the bottleneck identified |
 | **Economics** | Unknown cost | Cost per prediction | Cost model with sensitivity and a saving plan |
 | **Handover** | README | Runbooks | A teammate operated it for a week without escalation |
+| **Shipped** | Private or laptop-only | Public repo with README per 17.3 template, Dockerfile, CI green | Public repo with README per 17.3 template, Dockerfile, CI green; served behind a live API or demo |
 
 **Pass mark.** At least 3 in every dimension, with **Operations**, **Reliability**, and **Economics** at 4 or above.
 
@@ -1341,6 +1344,7 @@ Complete this before starting Phase 7 (Career preparation).
 - [ ] I have induced an incident and written an honest post-incident review.
 - [ ] A teammate operated my system without escalating to me.
 - [ ] I can deliver three system designs cold in 45 minutes.
+- [ ] Every capstone in this phase is public, with a README and a 300-word write-up of what you learned (this feeds Level 17 directly).
 
 ## The self-honesty test
 

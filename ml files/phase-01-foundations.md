@@ -3087,6 +3087,7 @@ Complete this before starting Phase 2 (Core ML).
 - [ ] I have solved 25–35 algorithm problems and kept notes on each.
 - [ ] I have a Git history that shows incremental, meaningful commits.
 - [ ] I can run every project from a clean clone with one documented command.
+- [ ] Every capstone in this phase is public, with a README and a 300-word write-up of what you learned (this feeds Level 17 directly).
 
 ## The self-honesty test
 

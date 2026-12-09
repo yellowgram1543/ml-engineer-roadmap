@@ -746,6 +746,7 @@ foundation-suite/
 | **Adaptation judgement** | Clear evidence for or against fine-tuning |
 | **Safety** | Threat model, red-team results, residual risks |
 | **Operations** | Runbook with tested rollback and fallback |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 13 is complete when a reviewer can see, for both systems, what it costs, how good it is, where it fails, and what happens when a dependency goes down.
 
@@ -1245,6 +1246,7 @@ specialist-thesis/
 | **Reusability** | Artefact a stranger can run and extend |
 | **Communication** | Paper and talk that a specialist respects and a practitioner understands |
 | **Trajectory** | A clear next question, not a dead end |
+| **Shipped** | Public repo, reproducible with one command, results table and figures in README |
 
 > Level 14 is complete when someone in your subfield reads your work, trusts the numbers, and can build on it.
 
@@ -1399,6 +1401,7 @@ specialization-thesis/
 | **Honesty** | Only successes | Failures listed | Negative result analysed and its implications stated |
 | **Artefact** | Private repo | Public repo with README | Reproducible release with cards, harness, and demo |
 | **Communication** | Numbers only | Clear paper | Paper and talk that a specialist respects and a practitioner can act on |
+| **Shipped** | Private or laptop-only | Public repo with README per 17.3 template, Dockerfile, CI green | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo |
 
 **Pass mark.** At least 3 in every dimension, with **Research rigour**, **Evaluation**, and **Honesty** at 4 or above.
 
@@ -1450,6 +1453,7 @@ Complete this before starting Phase 6 (Engineering).
 - [ ] My cost per successful task is measured, not estimated.
 - [ ] I have a pre-registration and a decision log I actually followed.
 - [ ] I have received external feedback and recorded what I changed.
+- [ ] Every capstone in this phase is public, with a README and a 300-word write-up of what you learned (this feeds Level 17 directly).
 
 ## The self-honesty test
 

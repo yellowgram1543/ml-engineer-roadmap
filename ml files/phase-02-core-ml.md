@@ -645,6 +645,7 @@ feature-forge/
 | **Measured value** | Each feature group's lift is reported with intervals |
 | **Documentation** | Feature dictionary and data card complete |
 | **Maintainability** | Config-driven, typed, tested, and readable by a teammate |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 4 is complete when the feature matrix can be regenerated bit-for-bit from the config and raw data, and the leakage audit is signed off.
 
@@ -1396,7 +1397,6 @@ tabular-arena/
 - Compare against a small MLP using the same features.
 - Add conformal prediction intervals or prediction sets.
 - Quantify the cost of dropping the five most important features.
-- Serve the final model behind a minimal API with latency measurement.
 
 ### E. Acceptance criteria
 
@@ -1408,7 +1408,9 @@ tabular-arena/
 | **Calibration** | ECE and reliability diagram reported before and after calibration |
 | **Interpretation** | Two global methods, five local explanations, one caveat |
 | **Decision layer** | Threshold from costs; expected value per 1,000 cases with interval |
+| **Serving** | Final model served behind a minimal API with latency measurement |
 | **Communication** | One-page memo with rejection reasons for the other models |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 5 is complete when your chosen model beats the baseline on an untouched split, its probabilities are calibrated, and you can defend the choice against two alternatives.
 
@@ -2061,6 +2063,7 @@ eval-forge/
 | **Uncertainty** | Conformal coverage demonstrated, not assumed |
 | **Communication** | Executive summary a non-specialist can act on |
 | **Reproducibility** | One command regenerates every number in the dossier |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 6 is complete when a skeptical reviewer can read your protocol, rerun your harness, and arrive at the same conclusion with the same uncertainty.
 
@@ -2220,6 +2223,7 @@ raw data ─► validate ─► clean/dedup ─► features ─► pipeline (fit
 | **Error analysis** | Anecdotes | Taxonomy with counts | Taxonomy → hypothesis → measured fix |
 | **Decision layer** | None | Threshold chosen | Cost matrix, expected value, sensitivity analysis |
 | **Communication** | Notebook dump | Clear README | Memo that changes a decision, with caveats stated |
+| **Shipped** | Private or laptop-only | Public repo with README per 17.3 template, Dockerfile, CI green | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo |
 
 **Pass mark.** At least 3 in every dimension, with **Evaluation** and **Decision layer** at 4 or above.
 
@@ -2276,6 +2280,7 @@ Complete this before starting Phase 3 (Deep Learning).
 - [ ] Every headline number in my reports has an interval and an $n$.
 - [ ] I have read at least 100 model errors and written a taxonomy.
 - [ ] I have written a decision memo a non-specialist could act on.
+- [ ] Every capstone in this phase is public, with a README and a 300-word write-up of what you learned (this feeds Level 17 directly).
 
 ## The self-honesty test
 

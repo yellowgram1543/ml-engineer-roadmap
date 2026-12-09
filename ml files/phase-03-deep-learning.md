@@ -786,6 +786,7 @@ mlp-lab/
 | **Understanding** | README explains every line of the backward pass |
 | **Honesty** | Bugs found and documented, not hidden |
 | **Reproducibility** | One command reproduces every table |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 7 is complete when both implementations train to target, the parity table is green, and you can derive the backward pass from memory.
 
@@ -1523,6 +1524,7 @@ dynamics-lab/
 | **Efficiency** | Speed and memory measured with a profiler |
 | **Decision** | A clear recommendation with trade-offs |
 | **Reproducibility** | Metadata sufficient to rebuild every run |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 8 is complete when you can predict, before running, how an optimiser or schedule change will affect a given training run — and then verify the prediction.
 
@@ -2289,6 +2291,7 @@ arch-zoo/
 | **Compression** | A real trade-off curve, not a single point |
 | **Decision** | A recommendation with rejected alternatives and reasons |
 | **Documentation** | Model card sufficient for a stranger to decide usage |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 9 is complete when you can defend your architecture choice against a cheaper and a stronger alternative, with numbers from your own runs.
 
@@ -2458,6 +2461,7 @@ deep-bench/
 | **Efficiency** | Latency estimated | Latency and memory measured | Compression trade-off curve plus serving benchmark |
 | **Interpretation** | Tables only | Tables with a paragraph | Mechanism explained, prediction verified |
 | **Communication** | Notebook dump | Clear report | Model card and memo a stranger can act on |
+| **Shipped** | Private or laptop-only | Public repo with README per 17.3 template, Dockerfile, CI green | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo |
 
 **Pass mark.** At least 3 in every dimension, with **Experimental control** and **Interpretation** at 4 or above.
 
@@ -2516,6 +2520,7 @@ Complete this before starting Phase 4 (Advanced ML and Research).
 - [ ] I have induced and fixed a training instability, and documented the mechanism.
 - [ ] I have measured latency percentiles, not just accuracy.
 - [ ] I have written a model card for a model I trained.
+- [ ] Every capstone in this phase is public, with a README and a 300-word write-up of what you learned (this feeds Level 17 directly).
 
 ## The self-honesty test
 
