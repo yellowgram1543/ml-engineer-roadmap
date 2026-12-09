@@ -981,8 +981,10 @@ function buildRoadmapData() {
             normalizedTitle = `Week-by-Week Study Schedule — Phase ${pf.phaseNum} (${cleanDur})`;
           } else if (/most common ways to fail/i.test(rawSubTitle)) {
             normalizedTitle = `The 10 Most Common Ways to Fail Phase ${pf.phaseNum} (${pf.shortName})`;
-          } else if (/100-question master bank/i.test(rawSubTitle)) {
-            normalizedTitle = `The 100-Question Oral Defence Master Bank — Phase ${pf.phaseNum}`;
+          } else if (/(\d+)-question master bank/i.test(rawSubTitle)) {
+            const countMatch = rawSubTitle.match(/(\d+)-question master bank/i);
+            const qCount = countMatch ? countMatch[1] : '115';
+            normalizedTitle = `The ${qCount}-Question Oral Defence Master Bank — Phase ${pf.phaseNum}`;
           } else if (/adding your own questions/i.test(rawSubTitle)) {
             normalizedTitle = `How to Add & Track Role-Specific Questions — Phase ${pf.phaseNum}`;
           } else if (/specialisation idea bank/i.test(rawSubTitle)) {

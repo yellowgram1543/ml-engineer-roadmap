@@ -687,13 +687,14 @@ $$
 
 ### Checklist
 
-- The 100-question bank (Appendix A) as the backbone; add your own gaps.
+- The 115-question bank (Appendix A) as the backbone; add your own gaps.
 - Derive on paper: OLS, logistic gradient, softmax cross-entropy, attention, backprop for two layers, DDPM loss, DPO loss.
 - Explain each in 30 seconds, then in 3 minutes.
 - For every method: what it assumes, what it costs, when it fails.
 - Keep a ledger: question, confidence (1–5), last date, and where you learned it.
 - Revisit anything below 4 weekly; below 3, rebuild it from a reference.
 - Practise aloud; silent recall is not interview recall.
+- Latent-variable, learning-theory, and RL drills: EM and Gaussian mixtures, bias–variance versus VC dimension, and Q-learning versus policy gradients.
 
 $$
 \text{mastery}:\ \text{definition}\rightarrow\text{mechanism}\rightarrow\text{cost}\rightarrow\text{failure}\rightarrow\text{alternative}
@@ -840,11 +841,13 @@ $$
 - Cost at three scales.
 - Handling follow-ups: 100× traffic, cold start, feedback loops, privacy.
 - Closing with risks and what you would measure first.
+- Cloud-cost estimation: GPU instance sizing, spot versus on-demand training budgets, Kubernetes versus managed endpoints, and monthly serving spend.
 
 **Practice tasks**
 
 - Two full 45-minute designs per week, recorded and debriefed.
 - One design where the interviewer interrupts every three minutes (train interruption tolerance).
+- Estimate the full monthly cloud cost (GPU training + serving + storage + observability) for one of your system designs under 1× and 10× traffic.
 
 > **Module completion gate (18.6).** Three designs delivered aloud in 45 minutes each, with numbers and follow-ups handled.
 
@@ -863,6 +866,8 @@ $$
 - Safety: injection, data exfiltration, output filtering, red-teaming.
 - Serving economics: tokens, caching, routing, quantisation.
 - A clear answer to "how would you halve the cost?" and "how do you know it is good?"
+- Post-training RL and reasoning: GRPO versus PPO, RL with verifiable rewards (RLVR), and test-time compute scaling (self-consistency, best-of-N).
+- Modern architectures and inference: MoE total versus active parameters, speculative decoding acceptance rate, and state-space models (SSMs) versus attention.
 
 ### Practice tasks
 
@@ -1290,7 +1295,7 @@ Answer these out loud, without notes. If any answer takes over 60 seconds, revis
 
 ---
 
-# APPENDIX A — The 100-question master bank
+# APPENDIX A — The 115-question master bank
 
 The bank is distributed across levels so that every question is answered where it is learned. This is the index, with where each block lives and what it tests.
 
@@ -1307,10 +1312,15 @@ The bank is distributed across levels so that every question is answered where i
 | 79–88 | Research practice | reproducibility, ablations, statistics, writing | Phase 4 · L12 |
 | 89–94 | Applied frontier | LLM systems, adaptation, vision, cost, safety | Phase 5 · L13 |
 | 95–100 | Systems & operations | design, scale, monitoring, incidents, cost | Phase 6 · L15–L16 |
+| 101–103 | Latent variables & theory | EM/GMM, HMM Viterbi vs forward, VC dimension & Hoeffding | Phase 2 · L5–L6 |
+| 104–106 | Frontier architectures | SSMs vs KV cache, MoE active vs total params, Chinchilla scaling | Phase 3 · L9 |
+| 107–110 | Reinforcement learning | Bellman equation, Q-learning vs SARSA, deadly triad, PPO clipping | Phase 4 · L11 |
+| 111–113 | LLM post-training & inference | GRPO vs PPO, RLVR & test-time compute, speculative decoding | Phase 5 · L13 |
+| 114–115 | Cloud & IaC | spot GPU checkpointing, Kubernetes vs managed endpoints, Terraform IaC | Phase 6 · L15 |
 
 **How to use it**
 
-- Load all 100 into your ledger on day one of Level 18.
+- Load all 115 into your ledger on day one of Level 18.
 - Rate confidence 1–5 on the first pass; do not stop to study.
 - Study only items at 1–2, in area order, ten per day.
 - Re-rate weekly; anything below 4 returns to the queue.
@@ -1337,7 +1347,7 @@ Every interview you take adds to the bank:
 |---|---|---|
 | 1 | Portfolio audit; fix the flagship README and quickstart | Flagship reproduces in < 30 min |
 | 2 | Case studies; positioning; resume rewrite | Three case studies, one-page resume |
-| 3 | Fundamentals: ledger setup, 10 questions/day, whiteboard set | Ledger at 100 entries; first rating pass |
+| 3 | Fundamentals: ledger setup, 10 questions/day, whiteboard set | Ledger at 115 entries; first rating pass |
 | 4 | Coding drills: six algorithms, timed | Three under 20 min each |
 | 5 | Statistics + SQL drills; one experiment design per day | 10 designs, 10 SQL problems |
 | 6 | System design: two 45-minute designs per week | Three recorded designs with debriefs |

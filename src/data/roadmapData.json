@@ -6,7 +6,7 @@
     "totalLevels": 20,
     "totalSections": 192,
     "totalModules": 432,
-    "totalCheckables": 4287,
+    "totalCheckables": 4292,
     "totalProjects": 26,
     "totalQuestions": 554
   },
@@ -13707,7 +13707,7 @@
           "mainProject": "**`interview-war-room`** — drills, story bank, question ledger, two recorded mock loops",
           "totalSections": 11,
           "totalModules": 16,
-          "checkableCount": 179,
+          "checkableCount": 184,
           "checkableIds": [
             "level-18-sec-18-1-18-1-1-role-archetypes-and-their-loops-item-1",
             "level-18-sec-18-1-18-1-1-role-archetypes-and-their-loops-item-2",
@@ -13740,6 +13740,7 @@
             "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-7",
             "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-8",
             "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-9",
+            "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-10",
             "level-18-sec-18-2-18-2-1-the-five-minute-whiteboard-set-item-1",
             "level-18-sec-18-2-18-2-1-the-five-minute-whiteboard-set-item-2",
             "level-18-sec-18-2-18-2-1-the-five-minute-whiteboard-set-item-3",
@@ -13790,7 +13791,9 @@
             "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-8",
             "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-9",
             "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-10",
-            "level-18-sec-18-6-18-6-ml-system-design-round-checklist-gate-11",
+            "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-11",
+            "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-12",
+            "level-18-sec-18-6-18-6-ml-system-design-round-checklist-gate-13",
             "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-1",
             "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-2",
             "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-3",
@@ -13798,6 +13801,8 @@
             "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-5",
             "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-6",
             "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-7",
+            "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-8",
+            "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-9",
             "level-18-sec-18-7-practice-practice-tasks-item-1",
             "level-18-sec-18-7-practice-practice-tasks-item-2",
             "level-18-sec-18-7-practice-practice-tasks-gate-3",
@@ -14349,8 +14354,8 @@
       },
       "appendix": [
         {
-          "id": "phase-7-app-appendix-a-the-100-question-master-bank",
-          "title": "APPENDIX A — The 100-question master bank",
+          "id": "phase-7-app-appendix-a-the-115-question-master-bank",
+          "title": "APPENDIX A — The 115-question master bank",
           "subBlocks": [
             {
               "title": "Formula & Metrics Reference Sheet — Phase 7 (Career Preparation)",
@@ -14398,7 +14403,7 @@
               ]
             },
             {
-              "title": "The 100-Question Oral Defence Master Bank — Phase 7",
+              "title": "The 115-Question Oral Defence Master Bank — Phase 7",
               "elements": [
                 {
                   "type": "paragraph",
@@ -14478,6 +14483,36 @@
                       "Systems & operations",
                       "design, scale, monitoring, incidents, cost",
                       "Phase 6 · L15–L16"
+                    ],
+                    [
+                      "101–103",
+                      "Latent variables & theory",
+                      "EM/GMM, HMM Viterbi vs forward, VC dimension & Hoeffding",
+                      "Phase 2 · L5–L6"
+                    ],
+                    [
+                      "104–106",
+                      "Frontier architectures",
+                      "SSMs vs KV cache, MoE active vs total params, Chinchilla scaling",
+                      "Phase 3 · L9"
+                    ],
+                    [
+                      "107–110",
+                      "Reinforcement learning",
+                      "Bellman equation, Q-learning vs SARSA, deadly triad, PPO clipping",
+                      "Phase 4 · L11"
+                    ],
+                    [
+                      "111–113",
+                      "LLM post-training & inference",
+                      "GRPO vs PPO, RLVR & test-time compute, speculative decoding",
+                      "Phase 5 · L13"
+                    ],
+                    [
+                      "114–115",
+                      "Cloud & IaC",
+                      "spot GPU checkpointing, Kubernetes vs managed endpoints, Terraform IaC",
+                      "Phase 6 · L15"
                     ]
                   ]
                 },
@@ -14492,23 +14527,23 @@
                   "groupType": "study",
                   "items": [
                     {
-                      "id": "phase-7-app-appendix-a-the-100-question-master-bank-appendix-a-the-100-question-master-bank-item-1",
-                      "text": "Load all 100 into your ledger on day one of Level 18."
+                      "id": "phase-7-app-appendix-a-the-115-question-master-bank-appendix-a-the-115-question-master-bank-item-1",
+                      "text": "Load all 115 into your ledger on day one of Level 18."
                     },
                     {
-                      "id": "phase-7-app-appendix-a-the-100-question-master-bank-appendix-a-the-100-question-master-bank-item-2",
+                      "id": "phase-7-app-appendix-a-the-115-question-master-bank-appendix-a-the-115-question-master-bank-item-2",
                       "text": "Rate confidence 1–5 on the first pass; do not stop to study."
                     },
                     {
-                      "id": "phase-7-app-appendix-a-the-100-question-master-bank-appendix-a-the-100-question-master-bank-item-3",
+                      "id": "phase-7-app-appendix-a-the-115-question-master-bank-appendix-a-the-115-question-master-bank-item-3",
                       "text": "Study only items at 1–2, in area order, ten per day."
                     },
                     {
-                      "id": "phase-7-app-appendix-a-the-100-question-master-bank-appendix-a-the-100-question-master-bank-item-4",
+                      "id": "phase-7-app-appendix-a-the-115-question-master-bank-appendix-a-the-115-question-master-bank-item-4",
                       "text": "Re-rate weekly; anything below 4 returns to the queue."
                     },
                     {
-                      "id": "phase-7-app-appendix-a-the-100-question-master-bank-appendix-a-the-100-question-master-bank-item-5",
+                      "id": "phase-7-app-appendix-a-the-115-question-master-bank-appendix-a-the-115-question-master-bank-item-5",
                       "text": "Before a real loop, drill only 1–3s and your weakest three areas."
                     }
                   ]
@@ -14559,11 +14594,11 @@
             }
           ],
           "checkableIds": [
-            "phase-7-app-appendix-a-the-100-question-master-bank-appendix-a-the-100-question-master-bank-item-1",
-            "phase-7-app-appendix-a-the-100-question-master-bank-appendix-a-the-100-question-master-bank-item-2",
-            "phase-7-app-appendix-a-the-100-question-master-bank-appendix-a-the-100-question-master-bank-item-3",
-            "phase-7-app-appendix-a-the-100-question-master-bank-appendix-a-the-100-question-master-bank-item-4",
-            "phase-7-app-appendix-a-the-100-question-master-bank-appendix-a-the-100-question-master-bank-item-5"
+            "phase-7-app-appendix-a-the-115-question-master-bank-appendix-a-the-115-question-master-bank-item-1",
+            "phase-7-app-appendix-a-the-115-question-master-bank-appendix-a-the-115-question-master-bank-item-2",
+            "phase-7-app-appendix-a-the-115-question-master-bank-appendix-a-the-115-question-master-bank-item-3",
+            "phase-7-app-appendix-a-the-115-question-master-bank-appendix-a-the-115-question-master-bank-item-4",
+            "phase-7-app-appendix-a-the-115-question-master-bank-appendix-a-the-115-question-master-bank-item-5"
           ]
         },
         {
@@ -14594,7 +14629,7 @@
                     [
                       "3",
                       "Fundamentals: ledger setup, 10 questions/day, whiteboard set",
-                      "Ledger at 100 entries; first rating pass"
+                      "Ledger at 115 entries; first rating pass"
                     ],
                     [
                       "4",
@@ -14911,6 +14946,7 @@
         "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-7",
         "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-8",
         "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-9",
+        "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-10",
         "level-18-sec-18-2-18-2-1-the-five-minute-whiteboard-set-item-1",
         "level-18-sec-18-2-18-2-1-the-five-minute-whiteboard-set-item-2",
         "level-18-sec-18-2-18-2-1-the-five-minute-whiteboard-set-item-3",
@@ -14961,7 +14997,9 @@
         "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-8",
         "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-9",
         "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-10",
-        "level-18-sec-18-6-18-6-ml-system-design-round-checklist-gate-11",
+        "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-11",
+        "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-12",
+        "level-18-sec-18-6-18-6-ml-system-design-round-checklist-gate-13",
         "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-1",
         "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-2",
         "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-3",
@@ -14969,6 +15007,8 @@
         "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-5",
         "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-6",
         "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-7",
+        "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-8",
+        "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-9",
         "level-18-sec-18-7-practice-practice-tasks-item-1",
         "level-18-sec-18-7-practice-practice-tasks-item-2",
         "level-18-sec-18-7-practice-practice-tasks-gate-3",
@@ -67461,7 +67501,7 @@
                   "items": [
                     {
                       "id": "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-1",
-                      "text": "The 100-question bank (Appendix A) as the backbone; add your own gaps."
+                      "text": "The 115-question bank (Appendix A) as the backbone; add your own gaps."
                     },
                     {
                       "id": "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-2",
@@ -67486,6 +67526,10 @@
                     {
                       "id": "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-7",
                       "text": "Practise aloud; silent recall is not interview recall."
+                    },
+                    {
+                      "id": "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-8",
+                      "text": "Latent-variable, learning-theory, and RL drills: EM and Gaussian mixtures, bias–variance versus VC dimension, and Q-learning versus policy gradients."
                     }
                   ]
                 },
@@ -67504,11 +67548,11 @@
                   "groupType": "practice",
                   "items": [
                     {
-                      "id": "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-8",
+                      "id": "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-9",
                       "text": "Answer 10 questions per day aloud and record the confidence after each."
                     },
                     {
-                      "id": "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-9",
+                      "id": "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-10",
                       "text": "Re-derive the five core formulas from memory every Monday."
                     }
                   ]
@@ -67523,7 +67567,8 @@
                 "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-6",
                 "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-7",
                 "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-8",
-                "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-9"
+                "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-9",
+                "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-10"
               ]
             },
             {
@@ -67607,6 +67652,7 @@
             "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-7",
             "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-8",
             "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-9",
+            "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-10",
             "level-18-sec-18-2-18-2-1-the-five-minute-whiteboard-set-item-1",
             "level-18-sec-18-2-18-2-1-the-five-minute-whiteboard-set-item-2",
             "level-18-sec-18-2-18-2-1-the-five-minute-whiteboard-set-item-3",
@@ -68044,6 +68090,10 @@
                     {
                       "id": "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-8",
                       "text": "Closing with risks and what you would measure first."
+                    },
+                    {
+                      "id": "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-9",
+                      "text": "Cloud-cost estimation: GPU instance sizing, spot versus on-demand training budgets, Kubernetes versus managed endpoints, and monthly serving spend."
                     }
                   ]
                 },
@@ -68058,12 +68108,16 @@
                   "groupType": "practice",
                   "items": [
                     {
-                      "id": "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-9",
+                      "id": "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-10",
                       "text": "Two full 45-minute designs per week, recorded and debriefed."
                     },
                     {
-                      "id": "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-10",
+                      "id": "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-11",
                       "text": "One design where the interviewer interrupts every three minutes (train interruption tolerance)."
+                    },
+                    {
+                      "id": "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-12",
+                      "text": "Estimate the full monthly cloud cost (GPU training + serving + storage + observability) for one of your system designs under 1× and 10× traffic."
                     }
                   ]
                 },
@@ -68071,7 +68125,7 @@
                   "type": "callout",
                   "variant": "gate",
                   "text": "**Module completion gate (18.6).** Three designs delivered aloud in 45 minutes each, with numbers and follow-ups handled.",
-                  "checkId": "level-18-sec-18-6-18-6-ml-system-design-round-checklist-gate-11"
+                  "checkId": "level-18-sec-18-6-18-6-ml-system-design-round-checklist-gate-13"
                 }
               ],
               "checkableIds": [
@@ -68085,7 +68139,9 @@
                 "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-8",
                 "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-9",
                 "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-10",
-                "level-18-sec-18-6-18-6-ml-system-design-round-checklist-gate-11"
+                "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-11",
+                "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-12",
+                "level-18-sec-18-6-18-6-ml-system-design-round-checklist-gate-13"
               ]
             }
           ],
@@ -68100,7 +68156,9 @@
             "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-8",
             "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-9",
             "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-10",
-            "level-18-sec-18-6-18-6-ml-system-design-round-checklist-gate-11"
+            "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-11",
+            "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-12",
+            "level-18-sec-18-6-18-6-ml-system-design-round-checklist-gate-13"
           ]
         },
         {
@@ -68146,6 +68204,14 @@
                     {
                       "id": "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-7",
                       "text": "A clear answer to \"how would you halve the cost?\" and \"how do you know it is good?\""
+                    },
+                    {
+                      "id": "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-8",
+                      "text": "Post-training RL and reasoning: GRPO versus PPO, RL with verifiable rewards (RLVR), and test-time compute scaling (self-consistency, best-of-N)."
+                    },
+                    {
+                      "id": "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-9",
+                      "text": "Modern architectures and inference: MoE total versus active parameters, speculative decoding acceptance rate, and state-space models (SSMs) versus attention."
                     }
                   ]
                 },
@@ -68184,6 +68250,8 @@
                 "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-5",
                 "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-6",
                 "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-7",
+                "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-8",
+                "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-9",
                 "level-18-sec-18-7-practice-practice-tasks-item-1",
                 "level-18-sec-18-7-practice-practice-tasks-item-2",
                 "level-18-sec-18-7-practice-practice-tasks-gate-3"
@@ -68198,6 +68266,8 @@
             "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-5",
             "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-6",
             "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-7",
+            "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-8",
+            "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-9",
             "level-18-sec-18-7-practice-practice-tasks-item-1",
             "level-18-sec-18-7-practice-practice-tasks-item-2",
             "level-18-sec-18-7-practice-practice-tasks-gate-3"
@@ -69344,6 +69414,7 @@
         "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-7",
         "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-8",
         "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-9",
+        "level-18-sec-18-2-18-2-ml-fundamentals-drill-checklist-item-10",
         "level-18-sec-18-2-18-2-1-the-five-minute-whiteboard-set-item-1",
         "level-18-sec-18-2-18-2-1-the-five-minute-whiteboard-set-item-2",
         "level-18-sec-18-2-18-2-1-the-five-minute-whiteboard-set-item-3",
@@ -69394,7 +69465,9 @@
         "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-8",
         "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-9",
         "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-10",
-        "level-18-sec-18-6-18-6-ml-system-design-round-checklist-gate-11",
+        "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-11",
+        "level-18-sec-18-6-18-6-ml-system-design-round-checklist-item-12",
+        "level-18-sec-18-6-18-6-ml-system-design-round-checklist-gate-13",
         "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-1",
         "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-2",
         "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-3",
@@ -69402,6 +69475,8 @@
         "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-5",
         "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-6",
         "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-7",
+        "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-8",
+        "level-18-sec-18-7-18-7-llm-and-applied-ai-round-checklist-item-9",
         "level-18-sec-18-7-practice-practice-tasks-item-1",
         "level-18-sec-18-7-practice-practice-tasks-item-2",
         "level-18-sec-18-7-practice-practice-tasks-gate-3",
