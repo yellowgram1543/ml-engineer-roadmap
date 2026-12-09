@@ -4,11 +4,11 @@
     "subtitle": "19 levels across 7 phases — from software fundamentals to research & production",
     "totalPhases": 7,
     "totalLevels": 20,
-    "totalSections": 188,
-    "totalModules": 420,
-    "totalCheckables": 4195,
+    "totalSections": 190,
+    "totalModules": 425,
+    "totalCheckables": 4232,
     "totalProjects": 26,
-    "totalQuestions": 542
+    "totalQuestions": 546
   },
   "phases": [
     {
@@ -7974,9 +7974,9 @@
           "duration": "3–4 weeks",
           "difficulty": "Advanced",
           "mainProject": "**`adv-ml-lab`** — two advanced methods implemented, benchmarked, and reported",
-          "totalSections": 10,
-          "totalModules": 18,
-          "checkableCount": 183,
+          "totalSections": 12,
+          "totalModules": 23,
+          "checkableCount": 220,
           "checkableIds": [
             "level-11-sec-11-1-11-1-1-aleatoric-and-epistemic-uncertainty-item-1",
             "level-11-sec-11-1-11-1-1-aleatoric-and-epistemic-uncertainty-item-2",
@@ -8101,7 +8101,14 @@
             "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-5",
             "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-6",
             "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-7",
-            "level-11-sec-11-7-11-7-3-out-of-distribution-detection-gate-8",
+            "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-1",
+            "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-2",
+            "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-3",
+            "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-4",
+            "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-5",
+            "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-6",
+            "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-7",
+            "level-11-sec-11-7-11-7-4-online-and-continual-learning-gate-8",
             "level-11-sec-11-8-11-8-anomaly-detection-and-rare-events-checklist-item-1",
             "level-11-sec-11-8-11-8-anomaly-detection-and-rare-events-checklist-item-2",
             "level-11-sec-11-8-11-8-anomaly-detection-and-rare-events-checklist-item-3",
@@ -8131,6 +8138,35 @@
             "level-11-sec-11-10-practice-practice-tasks-item-1",
             "level-11-sec-11-10-practice-practice-tasks-item-2",
             "level-11-sec-11-10-practice-practice-tasks-gate-3",
+            "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-1",
+            "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-2",
+            "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-3",
+            "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-4",
+            "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-5",
+            "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-6",
+            "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-7",
+            "level-11-sec-11-11-11-11-2-model-free-value-learning-item-1",
+            "level-11-sec-11-11-11-11-2-model-free-value-learning-item-2",
+            "level-11-sec-11-11-11-11-2-model-free-value-learning-item-3",
+            "level-11-sec-11-11-11-11-2-model-free-value-learning-item-4",
+            "level-11-sec-11-11-11-11-2-model-free-value-learning-item-5",
+            "level-11-sec-11-11-11-11-2-model-free-value-learning-item-6",
+            "level-11-sec-11-11-11-11-2-model-free-value-learning-item-7",
+            "level-11-sec-11-11-11-11-2-model-free-value-learning-gate-8",
+            "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-1",
+            "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-2",
+            "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-3",
+            "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-4",
+            "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-5",
+            "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-6",
+            "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-1",
+            "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-2",
+            "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-3",
+            "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-4",
+            "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-5",
+            "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-6",
+            "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-7",
+            "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-gate-8",
             "level-11-cap-a-functional-requirements-item-1",
             "level-11-cap-a-functional-requirements-item-2",
             "level-11-cap-a-functional-requirements-item-3",
@@ -8152,6 +8188,7 @@
             "level-11-assess-knowledge-item-5",
             "level-11-assess-knowledge-item-6",
             "level-11-assess-knowledge-item-7",
+            "level-11-assess-knowledge-item-8",
             "level-11-assess-practical-skills-item-1",
             "level-11-assess-practical-skills-item-2",
             "level-11-assess-practical-skills-item-3",
@@ -8745,6 +8782,10 @@
                   {
                     "id": "phase-4-assessment-knowledge-checklist-item-14",
                     "text": "I can present multi-objective trade-offs as frontiers."
+                  },
+                  {
+                    "id": "phase-4-assessment-knowledge-checklist-item-15",
+                    "text": "I can formulate sequential decisions as MDPs and implement DQN and PPO from scratch."
                   }
                 ]
               },
@@ -8759,35 +8800,35 @@
                 "groupType": "study",
                 "items": [
                   {
-                    "id": "phase-4-assessment-knowledge-checklist-item-15",
+                    "id": "phase-4-assessment-knowledge-checklist-item-16",
                     "text": "I can write a falsifiable hypothesis and pre-registered plan."
                   },
                   {
-                    "id": "phase-4-assessment-knowledge-checklist-item-16",
+                    "id": "phase-4-assessment-knowledge-checklist-item-17",
                     "text": "I can read a paper at three depths and map a literature."
                   },
                   {
-                    "id": "phase-4-assessment-knowledge-checklist-item-17",
+                    "id": "phase-4-assessment-knowledge-checklist-item-18",
                     "text": "I can name reproducibility levels and the one I have achieved."
                   },
                   {
-                    "id": "phase-4-assessment-knowledge-checklist-item-18",
+                    "id": "phase-4-assessment-knowledge-checklist-item-19",
                     "text": "I can design controlled ablations with controls."
                   },
                   {
-                    "id": "phase-4-assessment-knowledge-checklist-item-19",
+                    "id": "phase-4-assessment-knowledge-checklist-item-20",
                     "text": "I can apply statistical rigour to ML pathologies."
                   },
                   {
-                    "id": "phase-4-assessment-knowledge-checklist-item-20",
+                    "id": "phase-4-assessment-knowledge-checklist-item-21",
                     "text": "I can write a report whose claims match its evidence."
                   },
                   {
-                    "id": "phase-4-assessment-knowledge-checklist-item-21",
+                    "id": "phase-4-assessment-knowledge-checklist-item-22",
                     "text": "I can review and be reviewed."
                   },
                   {
-                    "id": "phase-4-assessment-knowledge-checklist-item-22",
+                    "id": "phase-4-assessment-knowledge-checklist-item-23",
                     "text": "I understand contamination, saturation, and Goodhart's law in evaluation."
                   }
                 ]
@@ -8914,6 +8955,7 @@
           "phase-4-assessment-knowledge-checklist-item-20",
           "phase-4-assessment-knowledge-checklist-item-21",
           "phase-4-assessment-knowledge-checklist-item-22",
+          "phase-4-assessment-knowledge-checklist-item-23",
           "phase-4-assessment-practical-checklist-item-1",
           "phase-4-assessment-practical-checklist-item-2",
           "phase-4-assessment-practical-checklist-item-3",
@@ -9039,6 +9081,19 @@
                     [
                       "Reproduction gap",
                       "$\\lvert \\text{reported}-\\text{reproduced}\\rvert$ / reported"
+                    ],
+                    [
+                      "Bellman optimality",
+                      "$Q^*(s,a)=\\mathbb E\\!\\left[r+\\gamma\\max_{a'}Q^*(s',a')\\,\\middle",
+                      "\\,s,a\\right]$"
+                    ],
+                    [
+                      "Policy gradient",
+                      "$\\nabla_\\theta J(\\theta)=\\mathbb E_{\\pi_\\theta}\\!\\left[\\nabla_\\theta\\log\\pi_\\theta(a\\mid s)\\,A^{\\pi}(s,a)\\right]$"
+                    ],
+                    [
+                      "PPO clipped objective",
+                      "$L^{\\text{CLIP}}=\\mathbb E_t\\!\\left[\\min\\!\\big(\\rho_t A_t,\\ \\operatorname{clip}(\\rho_t,1-\\epsilon,1+\\epsilon)A_t\\big)\\right]$"
                     ]
                   ]
                 }
@@ -9097,31 +9152,41 @@
                     ],
                     [
                       "9",
-                      "L11: shift, robustness, OOD, multi-objective",
+                      "L11: shift, robustness, OOD, online/continual, multi-objective",
                       "Shift simulation and mitigation"
                     ],
                     [
                       "10",
+                      "L11: RL foundations (MDPs, Bellman, Q-learning, DQN)",
+                      "DQN ablations on CartPole"
+                    ],
+                    [
+                      "11",
+                      "L11: policy optimisation (REINFORCE, GAE, PPO)",
+                      "From-scratch PPO solves LunarLander"
+                    ],
+                    [
+                      "12",
                       "L11 capstone **+ L12: research questions and reading**",
                       "`adv-ml-lab` complete; 3 papers mapped"
                     ],
                     [
-                      "11",
+                      "13",
                       "L12: reproducibility, artefacts, experiment design",
                       "Reproduction in progress"
                     ],
                     [
-                      "12",
+                      "14",
                       "L12: statistics, writing, review",
                       "Deviations table and draft report"
                     ],
                     [
-                      "13",
+                      "15",
                       "L12 capstone **+ phase capstone framing**",
                       "`research-repro` report complete"
                     ],
                     [
-                      "14",
+                      "16",
                       "Research sprint execution and writeup",
                       "Paper draft and self-review"
                     ]
@@ -9514,7 +9579,14 @@
         "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-5",
         "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-6",
         "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-7",
-        "level-11-sec-11-7-11-7-3-out-of-distribution-detection-gate-8",
+        "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-1",
+        "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-2",
+        "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-3",
+        "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-4",
+        "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-5",
+        "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-6",
+        "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-7",
+        "level-11-sec-11-7-11-7-4-online-and-continual-learning-gate-8",
         "level-11-sec-11-8-11-8-anomaly-detection-and-rare-events-checklist-item-1",
         "level-11-sec-11-8-11-8-anomaly-detection-and-rare-events-checklist-item-2",
         "level-11-sec-11-8-11-8-anomaly-detection-and-rare-events-checklist-item-3",
@@ -9544,6 +9616,35 @@
         "level-11-sec-11-10-practice-practice-tasks-item-1",
         "level-11-sec-11-10-practice-practice-tasks-item-2",
         "level-11-sec-11-10-practice-practice-tasks-gate-3",
+        "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-1",
+        "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-2",
+        "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-3",
+        "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-4",
+        "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-5",
+        "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-6",
+        "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-7",
+        "level-11-sec-11-11-11-11-2-model-free-value-learning-item-1",
+        "level-11-sec-11-11-11-11-2-model-free-value-learning-item-2",
+        "level-11-sec-11-11-11-11-2-model-free-value-learning-item-3",
+        "level-11-sec-11-11-11-11-2-model-free-value-learning-item-4",
+        "level-11-sec-11-11-11-11-2-model-free-value-learning-item-5",
+        "level-11-sec-11-11-11-11-2-model-free-value-learning-item-6",
+        "level-11-sec-11-11-11-11-2-model-free-value-learning-item-7",
+        "level-11-sec-11-11-11-11-2-model-free-value-learning-gate-8",
+        "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-1",
+        "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-2",
+        "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-3",
+        "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-4",
+        "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-5",
+        "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-6",
+        "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-1",
+        "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-2",
+        "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-3",
+        "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-4",
+        "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-5",
+        "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-6",
+        "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-7",
+        "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-gate-8",
         "level-11-cap-a-functional-requirements-item-1",
         "level-11-cap-a-functional-requirements-item-2",
         "level-11-cap-a-functional-requirements-item-3",
@@ -9565,6 +9666,7 @@
         "level-11-assess-knowledge-item-5",
         "level-11-assess-knowledge-item-6",
         "level-11-assess-knowledge-item-7",
+        "level-11-assess-knowledge-item-8",
         "level-11-assess-practical-skills-item-1",
         "level-11-assess-practical-skills-item-2",
         "level-11-assess-practical-skills-item-3",
@@ -9816,6 +9918,7 @@
         "phase-4-assessment-knowledge-checklist-item-20",
         "phase-4-assessment-knowledge-checklist-item-21",
         "phase-4-assessment-knowledge-checklist-item-22",
+        "phase-4-assessment-knowledge-checklist-item-23",
         "phase-4-assessment-practical-checklist-item-1",
         "phase-4-assessment-practical-checklist-item-2",
         "phase-4-assessment-practical-checklist-item-3",
@@ -48438,7 +48541,7 @@
         "difficulty": "Advanced",
         "suggested duration": "3–4 weeks",
         "study commitment": "15–18 hrs/wk (2.5 hrs/day) part-time · ~2× faster full-time (30–35 hrs/wk)",
-        "core tools": "PyTorch, `statsmodels`, `EconML`/`DoWhy`, `sktime`/`statsforecast`, `scikit-learn`, `PyMC` or `numpyro` (optional)",
+        "core tools": "PyTorch, `Gymnasium`, `statsmodels`, `EconML`/`DoWhy`, `sktime`/`statsforecast`, `scikit-learn`, `PyMC` or `numpyro` (optional)",
         "main project": "**`adv-ml-lab`** — two advanced methods implemented, benchmarked, and reported",
         "final outcome": "Select and correctly apply advanced methods, state their assumptions, and measure whether they beat simpler alternatives."
       },
@@ -49684,12 +49787,6 @@
                       "text": "Calibrate an abstention rule using OOD scores and measure the human-review load."
                     }
                   ]
-                },
-                {
-                  "type": "callout",
-                  "variant": "gate",
-                  "text": "**Module completion gate (11.7).** You can name the shift your system faces, measure it, and choose a mitigation with a stated cost.",
-                  "checkId": "level-11-sec-11-7-11-7-3-out-of-distribution-detection-gate-8"
                 }
               ],
               "checkableIds": [
@@ -49699,8 +49796,77 @@
                 "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-4",
                 "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-5",
                 "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-6",
-                "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-7",
-                "level-11-sec-11-7-11-7-3-out-of-distribution-detection-gate-8"
+                "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-7"
+              ]
+            },
+            {
+              "id": "level-11-sec-11-7-11-7-4-online-and-continual-learning",
+              "code": "11.7.4",
+              "title": "Online and continual learning",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-1",
+                      "text": "Online gradient descent and streaming parameter updates when data arrives sequentially."
+                    },
+                    {
+                      "id": "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-2",
+                      "text": "Catastrophic forgetting: why naive continual updates overwrite earlier knowledge."
+                    },
+                    {
+                      "id": "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-3",
+                      "text": "Replay buffers and rehearsal strategies versus parameter-regularisation methods such as Elastic Weight Consolidation (EWC)."
+                    },
+                    {
+                      "id": "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-4",
+                      "text": "Drift-triggered adaptation versus scheduled full-batch retraining: latency, staleness, and engineering complexity."
+                    },
+                    {
+                      "id": "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-5",
+                      "text": "Evaluating continual learners: backward transfer, forward transfer, and stability–plasticity curves."
+                    }
+                  ]
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-6",
+                      "text": "Train a small classifier sequentially on two split-MNIST tasks; measure accuracy drop on task 1 without mitigation, then recover it with experience replay or EWC and report backward transfer."
+                    },
+                    {
+                      "id": "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-7",
+                      "text": "Compare an online-updated linear model against periodic batch retraining on a drifting data stream; report cumulative regret and compute cost."
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "gate",
+                  "text": "**Module completion gate (11.7).** You can name the shift your system faces, measure it, and choose a mitigation with a stated cost.",
+                  "checkId": "level-11-sec-11-7-11-7-4-online-and-continual-learning-gate-8"
+                }
+              ],
+              "checkableIds": [
+                "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-1",
+                "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-2",
+                "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-3",
+                "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-4",
+                "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-5",
+                "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-6",
+                "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-7",
+                "level-11-sec-11-7-11-7-4-online-and-continual-learning-gate-8"
               ]
             }
           ],
@@ -49728,7 +49894,14 @@
             "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-5",
             "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-6",
             "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-7",
-            "level-11-sec-11-7-11-7-3-out-of-distribution-detection-gate-8"
+            "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-1",
+            "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-2",
+            "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-3",
+            "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-4",
+            "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-5",
+            "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-6",
+            "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-7",
+            "level-11-sec-11-7-11-7-4-online-and-continual-learning-gate-8"
           ]
         },
         {
@@ -50028,12 +50201,334 @@
             "level-11-sec-11-10-practice-practice-tasks-item-2",
             "level-11-sec-11-10-practice-practice-tasks-gate-3"
           ]
+        },
+        {
+          "id": "level-11-sec-11-11",
+          "code": "11.11",
+          "title": "Reinforcement Learning Foundations",
+          "objective": "Model sequential decisions as an MDP and solve it with value-based methods, knowing exactly why each one works and fails.",
+          "modules": [
+            {
+              "id": "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations",
+              "code": "11.11.1",
+              "title": "MDPs and the Bellman equations",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-1",
+                      "text": "States, actions, rewards, transitions, discount factor; the Markov property."
+                    },
+                    {
+                      "id": "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-2",
+                      "text": "Returns, policies, state-value and action-value functions."
+                    },
+                    {
+                      "id": "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-3",
+                      "text": "Bellman expectation and optimality equations."
+                    },
+                    {
+                      "id": "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-4",
+                      "text": "Dynamic programming: policy evaluation, policy iteration, value iteration."
+                    },
+                    {
+                      "id": "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-5",
+                      "text": "How bandits (11.5) are the one-state special case."
+                    }
+                  ]
+                },
+                {
+                  "type": "math",
+                  "latex": "Q^*(s,a)=\\mathbb E\\!\\left[r+\\gamma\\max_{a'}Q^*(s',a')\\,\\middle|\\,s,a\\right]"
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-6",
+                      "text": "Solve a gridworld with value iteration and policy iteration; verify both give the same policy."
+                    },
+                    {
+                      "id": "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-7",
+                      "text": "Show how the discount factor changes the optimal policy."
+                    }
+                  ]
+                }
+              ],
+              "checkableIds": [
+                "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-1",
+                "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-2",
+                "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-3",
+                "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-4",
+                "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-5",
+                "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-6",
+                "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-7"
+              ]
+            },
+            {
+              "id": "level-11-sec-11-11-11-11-2-model-free-value-learning",
+              "code": "11.11.2",
+              "title": "Model-free value learning",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-11-sec-11-11-11-11-2-model-free-value-learning-item-1",
+                      "text": "Monte Carlo versus temporal-difference learning; bias and variance."
+                    },
+                    {
+                      "id": "level-11-sec-11-11-11-11-2-model-free-value-learning-item-2",
+                      "text": "SARSA versus Q-learning: on-policy versus off-policy."
+                    },
+                    {
+                      "id": "level-11-sec-11-11-11-11-2-model-free-value-learning-item-3",
+                      "text": "Exploration: ε-greedy schedules."
+                    },
+                    {
+                      "id": "level-11-sec-11-11-11-11-2-model-free-value-learning-item-4",
+                      "text": "Deep Q-Networks: replay buffer, target network, and why both are needed."
+                    },
+                    {
+                      "id": "level-11-sec-11-11-11-11-2-model-free-value-learning-item-5",
+                      "text": "The deadly triad: function approximation, bootstrapping, off-policy."
+                    }
+                  ]
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-11-sec-11-11-11-11-2-model-free-value-learning-item-6",
+                      "text": "Implement tabular Q-learning on FrozenLake (Gymnasium) and plot the learning curve over 5 seeds."
+                    },
+                    {
+                      "id": "level-11-sec-11-11-11-11-2-model-free-value-learning-item-7",
+                      "text": "Implement DQN on CartPole; ablate the target network and the replay buffer and report what breaks."
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "gate",
+                  "text": "**Module completion gate (11.11).** You can formulate a problem as an MDP, solve it exactly when small, and train a stable DQN when it is not.",
+                  "checkId": "level-11-sec-11-11-11-11-2-model-free-value-learning-gate-8"
+                }
+              ],
+              "checkableIds": [
+                "level-11-sec-11-11-11-11-2-model-free-value-learning-item-1",
+                "level-11-sec-11-11-11-11-2-model-free-value-learning-item-2",
+                "level-11-sec-11-11-11-11-2-model-free-value-learning-item-3",
+                "level-11-sec-11-11-11-11-2-model-free-value-learning-item-4",
+                "level-11-sec-11-11-11-11-2-model-free-value-learning-item-5",
+                "level-11-sec-11-11-11-11-2-model-free-value-learning-item-6",
+                "level-11-sec-11-11-11-11-2-model-free-value-learning-item-7",
+                "level-11-sec-11-11-11-11-2-model-free-value-learning-gate-8"
+              ]
+            }
+          ],
+          "checkableIds": [
+            "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-1",
+            "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-2",
+            "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-3",
+            "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-4",
+            "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-5",
+            "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-6",
+            "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-7",
+            "level-11-sec-11-11-11-11-2-model-free-value-learning-item-1",
+            "level-11-sec-11-11-11-11-2-model-free-value-learning-item-2",
+            "level-11-sec-11-11-11-11-2-model-free-value-learning-item-3",
+            "level-11-sec-11-11-11-11-2-model-free-value-learning-item-4",
+            "level-11-sec-11-11-11-11-2-model-free-value-learning-item-5",
+            "level-11-sec-11-11-11-11-2-model-free-value-learning-item-6",
+            "level-11-sec-11-11-11-11-2-model-free-value-learning-item-7",
+            "level-11-sec-11-11-11-11-2-model-free-value-learning-gate-8"
+          ]
+        },
+        {
+          "id": "level-11-sec-11-12",
+          "code": "11.12",
+          "title": "Policy Optimisation",
+          "objective": "Optimise policies directly with gradients, and understand PPO well enough to use it for language-model post-training.",
+          "modules": [
+            {
+              "id": "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic",
+              "code": "11.12.1",
+              "title": "Policy gradients and actor–critic",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-1",
+                      "text": "The policy-gradient theorem and REINFORCE."
+                    },
+                    {
+                      "id": "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-2",
+                      "text": "Variance reduction: baselines and the advantage function."
+                    },
+                    {
+                      "id": "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-3",
+                      "text": "Actor–critic methods and generalised advantage estimation (GAE)."
+                    },
+                    {
+                      "id": "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-4",
+                      "text": "Continuous versus discrete action spaces."
+                    }
+                  ]
+                },
+                {
+                  "type": "math",
+                  "latex": "\\nabla_\\theta J(\\theta)=\\mathbb E_{\\pi_\\theta}\\!\\left[\\nabla_\\theta\\log\\pi_\\theta(a\\mid s)\\,A^{\\pi}(s,a)\\right]"
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-5",
+                      "text": "Implement REINFORCE with and without a baseline on CartPole; compare gradient variance and learning speed."
+                    },
+                    {
+                      "id": "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-6",
+                      "text": "Add a learned critic and GAE; report the effect of λ."
+                    }
+                  ]
+                }
+              ],
+              "checkableIds": [
+                "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-1",
+                "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-2",
+                "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-3",
+                "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-4",
+                "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-5",
+                "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-6"
+              ]
+            },
+            {
+              "id": "level-11-sec-11-12-11-12-2-ppo-and-trust-regions",
+              "code": "11.12.2",
+              "title": "PPO and trust regions",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-1",
+                      "text": "Why naive policy updates collapse; the trust-region idea."
+                    },
+                    {
+                      "id": "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-2",
+                      "text": "The PPO clipped objective, KL penalty, and entropy bonus."
+                    },
+                    {
+                      "id": "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-3",
+                      "text": "Practical PPO: rollouts, minibatch epochs, advantage normalisation, reward scaling."
+                    },
+                    {
+                      "id": "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-4",
+                      "text": "Sample efficiency and reproducibility problems in RL; reporting across seeds."
+                    },
+                    {
+                      "id": "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-5",
+                      "text": "The bridge to LLMs: the policy is the model, the action is a token, the reward is a reward model or a verifier (continued in 13.12)."
+                    }
+                  ]
+                },
+                {
+                  "type": "math",
+                  "latex": "L^{\\text{CLIP}}=\\mathbb E_t\\!\\left[\\min\\!\\big(\\rho_t A_t,\\ \\operatorname{clip}(\\rho_t,1-\\epsilon,1+\\epsilon)A_t\\big)\\right],\\quad \\rho_t=\\frac{\\pi_\\theta(a_t\\mid s_t)}{\\pi_{\\text{old}}(a_t\\mid s_t)}"
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-6",
+                      "text": "Implement PPO from scratch and solve LunarLander; compare with Stable-Baselines3 over 5 seeds."
+                    },
+                    {
+                      "id": "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-7",
+                      "text": "Remove clipping and show training instability."
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "gate",
+                  "text": "**Module completion gate (11.12).** You can implement PPO from scratch, explain every term in its loss, and report RL results honestly across seeds.",
+                  "checkId": "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-gate-8"
+                }
+              ],
+              "checkableIds": [
+                "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-1",
+                "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-2",
+                "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-3",
+                "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-4",
+                "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-5",
+                "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-6",
+                "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-7",
+                "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-gate-8"
+              ]
+            }
+          ],
+          "checkableIds": [
+            "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-1",
+            "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-2",
+            "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-3",
+            "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-4",
+            "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-5",
+            "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-6",
+            "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-1",
+            "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-2",
+            "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-3",
+            "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-4",
+            "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-5",
+            "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-6",
+            "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-7",
+            "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-gate-8"
+          ]
         }
       ],
       "capstone": {
         "id": "level-11-capstone",
         "title": "Level 11 Capstone: Advanced Methods Lab",
-        "rawHeading": "11.11 — Level 11 Capstone: Advanced Methods Lab",
+        "rawHeading": "11.13 — Level 11 Capstone: Advanced Methods Lab",
         "subBlocks": [
           {
             "title": "Project: `adv-ml-lab` — implement two, benchmark both, report honestly",
@@ -50086,6 +50581,10 @@
                   [
                     "Optimisation",
                     "Pareto frontier, constrained training, cost-aware inference"
+                  ],
+                  [
+                    "Reinforcement learning",
+                    "RL track: a PPO or DQN agent with a seed-variance report"
                   ]
                 ]
               },
@@ -50426,6 +50925,34 @@
                 "question": "What must you log to do off-policy evaluation?",
                 "category": "Sequences and decisions",
                 "type": "Concept"
+              },
+              {
+                "id": "level-11-q-17",
+                "number": 17,
+                "question": "Write the Bellman optimality equation for $Q^*(s,a)$ and explain how value iteration uses it.",
+                "category": "Sequences and decisions",
+                "type": "Coding"
+              },
+              {
+                "id": "level-11-q-18",
+                "number": 18,
+                "question": "What is the difference between Q-learning and SARSA, and when does off-policy learning behave differently from on-policy?",
+                "category": "Sequences and decisions",
+                "type": "Concept"
+              },
+              {
+                "id": "level-11-q-19",
+                "number": 19,
+                "question": "What is the deadly triad in reinforcement learning, and how does DQN mitigate its instability?",
+                "category": "Sequences and decisions",
+                "type": "Concept"
+              },
+              {
+                "id": "level-11-q-20",
+                "number": 20,
+                "question": "Why does PPO clip the probability ratio $\\rho_t$, and what breaks if you remove clipping?",
+                "category": "Sequences and decisions",
+                "type": "Debugging"
               }
             ]
           },
@@ -50434,36 +50961,36 @@
             "rawHeading": "D. Ranking and robustness",
             "questions": [
               {
-                "id": "level-11-q-17",
-                "number": 17,
+                "id": "level-11-q-21",
+                "number": 21,
                 "question": "Why is a two-stage recommender architecture common?",
                 "category": "Ranking and robustness",
                 "type": "Design"
               },
               {
-                "id": "level-11-q-18",
-                "number": 18,
+                "id": "level-11-q-22",
+                "number": 22,
                 "question": "What is position bias, and how does it affect training data?",
                 "category": "Ranking and robustness",
                 "type": "Concept"
               },
               {
-                "id": "level-11-q-19",
-                "number": 19,
+                "id": "level-11-q-23",
+                "number": 23,
                 "question": "Name three types of distribution shift with an example each.",
                 "category": "Ranking and robustness",
                 "type": "Concept"
               },
               {
-                "id": "level-11-q-20",
-                "number": 20,
+                "id": "level-11-q-24",
+                "number": 24,
                 "question": "How does importance weighting correct for covariate shift, and what goes wrong?",
                 "category": "Ranking and robustness",
                 "type": "Debugging"
               },
               {
-                "id": "level-11-q-21",
-                "number": 21,
+                "id": "level-11-q-25",
+                "number": 25,
                 "question": "Why do OOD detection benchmarks fail to transfer?",
                 "category": "Ranking and robustness",
                 "type": "Debugging"
@@ -50475,29 +51002,29 @@
             "rawHeading": "E. Judgement",
             "questions": [
               {
-                "id": "level-11-q-22",
-                "number": 22,
+                "id": "level-11-q-26",
+                "number": 26,
                 "question": "Which advanced method would you use for a decision with asymmetric costs?",
                 "category": "Judgement",
                 "type": "Concept"
               },
               {
-                "id": "level-11-q-23",
-                "number": 23,
+                "id": "level-11-q-27",
+                "number": 27,
                 "question": "When would you deliberately not use an advanced method?",
                 "category": "Judgement",
                 "type": "Scenario"
               },
               {
-                "id": "level-11-q-24",
-                "number": 24,
+                "id": "level-11-q-28",
+                "number": 28,
                 "question": "How do you present a multi-objective trade-off to a product team?",
                 "category": "Judgement",
                 "type": "Concept"
               },
               {
-                "id": "level-11-q-25",
-                "number": 25,
+                "id": "level-11-q-29",
+                "number": 29,
                 "question": "Your causal estimate conflicts with an A/B test. What do you do?",
                 "category": "Judgement",
                 "type": "Debugging"
@@ -50530,7 +51057,11 @@
           "level-11-q-22",
           "level-11-q-23",
           "level-11-q-24",
-          "level-11-q-25"
+          "level-11-q-25",
+          "level-11-q-26",
+          "level-11-q-27",
+          "level-11-q-28",
+          "level-11-q-29"
         ]
       },
       "assessment": {
@@ -50570,6 +51101,10 @@
                   {
                     "id": "level-11-assess-knowledge-item-7",
                     "text": "I can present a multi-objective frontier and defend an operating point."
+                  },
+                  {
+                    "id": "level-11-assess-knowledge-item-8",
+                    "text": "I can formulate sequential problems as MDPs, train DQN and PPO agents from scratch, and explain online/continual learning trade-offs."
                   }
                 ]
               }
@@ -50644,6 +51179,7 @@
           "level-11-assess-knowledge-item-5",
           "level-11-assess-knowledge-item-6",
           "level-11-assess-knowledge-item-7",
+          "level-11-assess-knowledge-item-8",
           "level-11-assess-practical-skills-item-1",
           "level-11-assess-practical-skills-item-2",
           "level-11-assess-practical-skills-item-3",
@@ -50779,7 +51315,14 @@
         "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-5",
         "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-6",
         "level-11-sec-11-7-11-7-3-out-of-distribution-detection-item-7",
-        "level-11-sec-11-7-11-7-3-out-of-distribution-detection-gate-8",
+        "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-1",
+        "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-2",
+        "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-3",
+        "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-4",
+        "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-5",
+        "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-6",
+        "level-11-sec-11-7-11-7-4-online-and-continual-learning-item-7",
+        "level-11-sec-11-7-11-7-4-online-and-continual-learning-gate-8",
         "level-11-sec-11-8-11-8-anomaly-detection-and-rare-events-checklist-item-1",
         "level-11-sec-11-8-11-8-anomaly-detection-and-rare-events-checklist-item-2",
         "level-11-sec-11-8-11-8-anomaly-detection-and-rare-events-checklist-item-3",
@@ -50809,6 +51352,35 @@
         "level-11-sec-11-10-practice-practice-tasks-item-1",
         "level-11-sec-11-10-practice-practice-tasks-item-2",
         "level-11-sec-11-10-practice-practice-tasks-gate-3",
+        "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-1",
+        "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-2",
+        "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-3",
+        "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-4",
+        "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-5",
+        "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-6",
+        "level-11-sec-11-11-11-11-1-mdps-and-the-bellman-equations-item-7",
+        "level-11-sec-11-11-11-11-2-model-free-value-learning-item-1",
+        "level-11-sec-11-11-11-11-2-model-free-value-learning-item-2",
+        "level-11-sec-11-11-11-11-2-model-free-value-learning-item-3",
+        "level-11-sec-11-11-11-11-2-model-free-value-learning-item-4",
+        "level-11-sec-11-11-11-11-2-model-free-value-learning-item-5",
+        "level-11-sec-11-11-11-11-2-model-free-value-learning-item-6",
+        "level-11-sec-11-11-11-11-2-model-free-value-learning-item-7",
+        "level-11-sec-11-11-11-11-2-model-free-value-learning-gate-8",
+        "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-1",
+        "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-2",
+        "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-3",
+        "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-4",
+        "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-5",
+        "level-11-sec-11-12-11-12-1-policy-gradients-and-actor-critic-item-6",
+        "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-1",
+        "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-2",
+        "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-3",
+        "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-4",
+        "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-5",
+        "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-6",
+        "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-item-7",
+        "level-11-sec-11-12-11-12-2-ppo-and-trust-regions-gate-8",
         "level-11-cap-a-functional-requirements-item-1",
         "level-11-cap-a-functional-requirements-item-2",
         "level-11-cap-a-functional-requirements-item-3",
@@ -50830,6 +51402,7 @@
         "level-11-assess-knowledge-item-5",
         "level-11-assess-knowledge-item-6",
         "level-11-assess-knowledge-item-7",
+        "level-11-assess-knowledge-item-8",
         "level-11-assess-practical-skills-item-1",
         "level-11-assess-practical-skills-item-2",
         "level-11-assess-practical-skills-item-3",
@@ -50840,8 +51413,8 @@
         "level-11-assess-project-item-3",
         "level-11-assess-project-gate-4"
       ],
-      "totalModules": 18,
-      "totalSections": 10
+      "totalModules": 23,
+      "totalSections": 12
     },
     {
       "id": "level-12",
@@ -72308,7 +72881,7 @@
       "phaseName": "Advanced ML & Research",
       "difficulty": "Advanced",
       "duration": "1–1.5 weeks (Capstone Build)",
-      "tools": "PyTorch, `statsmodels`, `EconML`/`DoWhy`, `sktime`/`statsforecast`, `scikit-learn`, `PyMC` or `numpyro` (optional)",
+      "tools": "PyTorch, `Gymnasium`, `statsmodels`, `EconML`/`DoWhy`, `sktime`/`statsforecast`, `scikit-learn`, `PyMC` or `numpyro` (optional)",
       "subBlocks": [
         {
           "title": "Project: `adv-ml-lab` — implement two, benchmark both, report honestly",
@@ -72361,6 +72934,10 @@
                 [
                   "Optimisation",
                   "Pareto frontier, constrained training, cost-aware inference"
+                ],
+                [
+                  "Reinforcement learning",
+                  "RL track: a PPO or DQN agent with a seed-variance report"
                 ]
               ]
             },
@@ -79379,6 +79956,34 @@
               "question": "What must you log to do off-policy evaluation?",
               "category": "Sequences and decisions",
               "type": "Concept"
+            },
+            {
+              "id": "level-11-q-17",
+              "number": 17,
+              "question": "Write the Bellman optimality equation for $Q^*(s,a)$ and explain how value iteration uses it.",
+              "category": "Sequences and decisions",
+              "type": "Coding"
+            },
+            {
+              "id": "level-11-q-18",
+              "number": 18,
+              "question": "What is the difference between Q-learning and SARSA, and when does off-policy learning behave differently from on-policy?",
+              "category": "Sequences and decisions",
+              "type": "Concept"
+            },
+            {
+              "id": "level-11-q-19",
+              "number": 19,
+              "question": "What is the deadly triad in reinforcement learning, and how does DQN mitigate its instability?",
+              "category": "Sequences and decisions",
+              "type": "Concept"
+            },
+            {
+              "id": "level-11-q-20",
+              "number": 20,
+              "question": "Why does PPO clip the probability ratio $\\rho_t$, and what breaks if you remove clipping?",
+              "category": "Sequences and decisions",
+              "type": "Debugging"
             }
           ]
         },
@@ -79387,36 +79992,36 @@
           "rawHeading": "D. Ranking and robustness",
           "questions": [
             {
-              "id": "level-11-q-17",
-              "number": 17,
+              "id": "level-11-q-21",
+              "number": 21,
               "question": "Why is a two-stage recommender architecture common?",
               "category": "Ranking and robustness",
               "type": "Design"
             },
             {
-              "id": "level-11-q-18",
-              "number": 18,
+              "id": "level-11-q-22",
+              "number": 22,
               "question": "What is position bias, and how does it affect training data?",
               "category": "Ranking and robustness",
               "type": "Concept"
             },
             {
-              "id": "level-11-q-19",
-              "number": 19,
+              "id": "level-11-q-23",
+              "number": 23,
               "question": "Name three types of distribution shift with an example each.",
               "category": "Ranking and robustness",
               "type": "Concept"
             },
             {
-              "id": "level-11-q-20",
-              "number": 20,
+              "id": "level-11-q-24",
+              "number": 24,
               "question": "How does importance weighting correct for covariate shift, and what goes wrong?",
               "category": "Ranking and robustness",
               "type": "Debugging"
             },
             {
-              "id": "level-11-q-21",
-              "number": 21,
+              "id": "level-11-q-25",
+              "number": 25,
               "question": "Why do OOD detection benchmarks fail to transfer?",
               "category": "Ranking and robustness",
               "type": "Debugging"
@@ -79428,29 +80033,29 @@
           "rawHeading": "E. Judgement",
           "questions": [
             {
-              "id": "level-11-q-22",
-              "number": 22,
+              "id": "level-11-q-26",
+              "number": 26,
               "question": "Which advanced method would you use for a decision with asymmetric costs?",
               "category": "Judgement",
               "type": "Concept"
             },
             {
-              "id": "level-11-q-23",
-              "number": 23,
+              "id": "level-11-q-27",
+              "number": 27,
               "question": "When would you deliberately not use an advanced method?",
               "category": "Judgement",
               "type": "Scenario"
             },
             {
-              "id": "level-11-q-24",
-              "number": 24,
+              "id": "level-11-q-28",
+              "number": 28,
               "question": "How do you present a multi-objective trade-off to a product team?",
               "category": "Judgement",
               "type": "Concept"
             },
             {
-              "id": "level-11-q-25",
-              "number": 25,
+              "id": "level-11-q-29",
+              "number": 29,
               "question": "Your causal estimate conflicts with an A/B test. What do you do?",
               "category": "Judgement",
               "type": "Debugging"
@@ -79483,7 +80088,11 @@
         "level-11-q-22",
         "level-11-q-23",
         "level-11-q-24",
-        "level-11-q-25"
+        "level-11-q-25",
+        "level-11-q-26",
+        "level-11-q-27",
+        "level-11-q-28",
+        "level-11-q-29"
       ]
     },
     {

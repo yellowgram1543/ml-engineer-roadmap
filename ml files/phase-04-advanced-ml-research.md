@@ -46,7 +46,7 @@
 | Level | Title | Sections | Duration | Capstone |
 |---|---|---|---|---|
 | [L10](#level-10--representation-and-self-supervised-learning) | Representation and Self-Supervised Learning | 10.1 – 10.11 | 4–5 weeks | `repr-lab` — SSL pretraining with frozen evaluation |
-| [L11](#level-11--advanced-ml-methods) | Advanced ML Methods | 11.1 – 11.11 | 5–7 weeks | `adv-ml-lab` — two advanced methods, benchmarked |
+| [L11](#level-11--advanced-ml-methods) | Advanced ML Methods | 11.1 – 11.13 | 5–6 weeks | `adv-ml-lab` — two advanced methods, benchmarked |
 | [L12](#level-12--research-methods-and-experimental-science) | Research Methods and Experimental Science | 12.1 – 12.11 | 4–6 weeks | `research-repro` — reproduction, ablation, 4-page report |
 | [Phase capstone](#phase-4-capstone--research-sprint) | Integration project | — | 2–3 weeks | A mini research paper with a full artefact |
 
@@ -660,9 +660,9 @@ repr-lab/
 |---|---|
 | **Level** | 11 — Advanced ML Methods |
 | **Difficulty** | Advanced |
-| **Suggested duration** | 5–7 weeks |
+| **Suggested duration** | 5–6 weeks |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
-| **Core tools** | PyTorch, `statsmodels`, `EconML`/`DoWhy`, `sktime`/`statsforecast`, `scikit-learn`, `PyMC` or `numpyro` (optional) |
+| **Core tools** | PyTorch, `Gymnasium`, `statsmodels`, `EconML`/`DoWhy`, `sktime`/`statsforecast`, `scikit-learn`, `PyMC` or `numpyro` (optional) |
 | **Main project** | **`adv-ml-lab`** — two advanced methods implemented, benchmarked, and reported |
 | **Final outcome** | Select and correctly apply advanced methods, state their assumptions, and measure whether they beat simpler alternatives. |
 
@@ -994,6 +994,23 @@ $$
 - Compare three OOD detectors across two OOD datasets and show rankings changing.
 - Calibrate an abstention rule using OOD scores and measure the human-review load.
 
+---
+
+### Module 11.7.4 — Online and continual learning
+
+- Online gradient descent and streaming parameter updates when data arrives sequentially.
+- Catastrophic forgetting: why naive continual updates overwrite earlier knowledge.
+- Replay buffers and rehearsal strategies versus parameter-regularisation methods such as Elastic Weight Consolidation (EWC).
+- Drift-triggered adaptation versus scheduled full-batch retraining: latency, staleness, and engineering complexity.
+- Evaluating continual learners: backward transfer, forward transfer, and stability–plasticity curves.
+
+**Practice tasks**
+
+- Train a small classifier sequentially on two split-MNIST tasks; measure accuracy drop on task 1 without mitigation, then recover it with experience replay or EWC and report backward transfer.
+- Compare an online-updated linear model against periodic batch retraining on a drifting data stream; report cumulative regret and compute cost.
+
+---
+
 > **Module completion gate (11.7).** You can name the shift your system faces, measure it, and choose a mitigation with a stated cost.
 
 ---
@@ -1071,7 +1088,94 @@ $$
 
 ---
 
-## 11.11 — Level 11 Capstone: Advanced Methods Lab
+## 11.11 — Reinforcement Learning Foundations
+
+**Objective.** Model sequential decisions as an MDP and solve it with value-based methods, knowing exactly why each one works and fails.
+
+### Module 11.11.1 — MDPs and the Bellman equations
+
+- States, actions, rewards, transitions, discount factor; the Markov property.
+- Returns, policies, state-value and action-value functions.
+- Bellman expectation and optimality equations.
+- Dynamic programming: policy evaluation, policy iteration, value iteration.
+- How bandits (11.5) are the one-state special case.
+
+$$
+Q^*(s,a)=\mathbb E\!\left[r+\gamma\max_{a'}Q^*(s',a')\,\middle|\,s,a\right]
+$$
+
+**Practice tasks**
+
+- Solve a gridworld with value iteration and policy iteration; verify both give the same policy.
+- Show how the discount factor changes the optimal policy.
+
+---
+
+### Module 11.11.2 — Model-free value learning
+
+- Monte Carlo versus temporal-difference learning; bias and variance.
+- SARSA versus Q-learning: on-policy versus off-policy.
+- Exploration: ε-greedy schedules.
+- Deep Q-Networks: replay buffer, target network, and why both are needed.
+- The deadly triad: function approximation, bootstrapping, off-policy.
+
+**Practice tasks**
+
+- Implement tabular Q-learning on FrozenLake (Gymnasium) and plot the learning curve over 5 seeds.
+- Implement DQN on CartPole; ablate the target network and the replay buffer and report what breaks.
+
+---
+
+> **Module completion gate (11.11).** You can formulate a problem as an MDP, solve it exactly when small, and train a stable DQN when it is not.
+
+---
+
+## 11.12 — Policy Optimisation
+
+**Objective.** Optimise policies directly with gradients, and understand PPO well enough to use it for language-model post-training.
+
+### Module 11.12.1 — Policy gradients and actor–critic
+
+- The policy-gradient theorem and REINFORCE.
+- Variance reduction: baselines and the advantage function.
+- Actor–critic methods and generalised advantage estimation (GAE).
+- Continuous versus discrete action spaces.
+
+$$
+\nabla_\theta J(\theta)=\mathbb E_{\pi_\theta}\!\left[\nabla_\theta\log\pi_\theta(a\mid s)\,A^{\pi}(s,a)\right]
+$$
+
+**Practice tasks**
+
+- Implement REINFORCE with and without a baseline on CartPole; compare gradient variance and learning speed.
+- Add a learned critic and GAE; report the effect of λ.
+
+---
+
+### Module 11.12.2 — PPO and trust regions
+
+- Why naive policy updates collapse; the trust-region idea.
+- The PPO clipped objective, KL penalty, and entropy bonus.
+- Practical PPO: rollouts, minibatch epochs, advantage normalisation, reward scaling.
+- Sample efficiency and reproducibility problems in RL; reporting across seeds.
+- The bridge to LLMs: the policy is the model, the action is a token, the reward is a reward model or a verifier (continued in 13.12).
+
+$$
+L^{\text{CLIP}}=\mathbb E_t\!\left[\min\!\big(\rho_t A_t,\ \operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)A_t\big)\right],\quad \rho_t=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{\text{old}}(a_t\mid s_t)}
+$$
+
+**Practice tasks**
+
+- Implement PPO from scratch and solve LunarLander; compare with Stable-Baselines3 over 5 seeds.
+- Remove clipping and show training instability.
+
+---
+
+> **Module completion gate (11.12).** You can implement PPO from scratch, explain every term in its loss, and report RL results honestly across seeds.
+
+---
+
+## 11.13 — Level 11 Capstone: Advanced Methods Lab
 
 ### Project: `adv-ml-lab` — implement two, benchmark both, report honestly
 
@@ -1091,6 +1195,7 @@ $$
 | Decisions | contextual bandit, off-policy evaluation, recommender ranking |
 | Robustness | domain adaptation, importance weighting, OOD detection |
 | Optimisation | Pareto frontier, constrained training, cost-aware inference |
+| Reinforcement learning | RL track: a PPO or DQN agent with a seed-variance report |
 
 **For each chosen method**
 
@@ -1192,6 +1297,10 @@ adv-ml-lab/
 - When would you use a global forecaster over per-series models?
 - What is a contextual bandit, and how does it differ from an A/B test?
 - What must you log to do off-policy evaluation?
+- Write the Bellman optimality equation for $Q^*(s,a)$ and explain how value iteration uses it.
+- What is the difference between Q-learning and SARSA, and when does off-policy learning behave differently from on-policy?
+- What is the deadly triad in reinforcement learning, and how does DQN mitigate its instability?
+- Why does PPO clip the probability ratio $\rho_t$, and what breaks if you remove clipping?
 
 ### D. Ranking and robustness
 
@@ -1229,6 +1338,7 @@ adv-ml-lab/
 - I can design and evaluate a bandit or recommender system.
 - I can name and mitigate the distribution shift my system faces.
 - I can present a multi-objective frontier and defend an operating point.
+- I can formulate sequential problems as MDPs, train DQN and PPO agents from scratch, and explain online/continual learning trade-offs.
 
 ### Practical skills
 
@@ -1969,6 +2079,7 @@ Complete this before starting Phase 5 (Specialization).
 - I can design and evaluate a bandit or recommender.
 - I can name and mitigate the shifts my systems face.
 - I can present multi-objective trade-offs as frontiers.
+- I can formulate sequential decisions as MDPs and implement DQN and PPO from scratch.
 
 **Research practice (L12)**
 
@@ -2038,8 +2149,11 @@ Answer these out loud, without notes. If any answer takes over 60 seconds, revis
 | PSI (drift) | $\sum_i(p^{\text{new}}_i-p^{\text{old}}_i)\ln\frac{p^{\text{new}}_i}{p^{\text{old}}_i}$ |
 | Lagrangian constraint | $\min_\theta\mathcal{L}(\theta)$ s.t. $g_i(\theta)\le c_i$ |
 | Reproduction gap | $\lvert \text{reported}-\text{reproduced}\rvert$ / reported |
+| Bellman optimality | $Q^*(s,a)=\mathbb E\!\left[r+\gamma\max_{a'}Q^*(s',a')\,\middle|\,s,a\right]$ |
+| Policy gradient | $\nabla_\theta J(\theta)=\mathbb E_{\pi_\theta}\!\left[\nabla_\theta\log\pi_\theta(a\mid s)\,A^{\pi}(s,a)\right]$ |
+| PPO clipped objective | $L^{\text{CLIP}}=\mathbb E_t\!\left[\min\!\big(\rho_t A_t,\ \operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)A_t\big)\right]$ |
 
-## B. Fourteen-week schedule
+## B. Sixteen-week schedule
 
 | Weeks | Focus | Milestone |
 |---|---|---|
@@ -2051,12 +2165,14 @@ Answer these out loud, without notes. If any answer takes over 60 seconds, revis
 | 6 | L11: GPs and forecasting with temporal validation | Calibrated forecast intervals |
 | 7 | L11: causal ML (identification and estimators) | Effect estimate vs simulated truth |
 | 8 | L11: bandits, recommenders, off-policy evaluation | Regret and OPE study |
-| 9 | L11: shift, robustness, OOD, multi-objective | Shift simulation and mitigation |
-| 10 | L11 capstone **+ L12: research questions and reading** | `adv-ml-lab` complete; 3 papers mapped |
-| 11 | L12: reproducibility, artefacts, experiment design | Reproduction in progress |
-| 12 | L12: statistics, writing, review | Deviations table and draft report |
-| 13 | L12 capstone **+ phase capstone framing** | `research-repro` report complete |
-| 14 | Research sprint execution and writeup | Paper draft and self-review |
+| 9 | L11: shift, robustness, OOD, online/continual, multi-objective | Shift simulation and mitigation |
+| 10 | L11: RL foundations (MDPs, Bellman, Q-learning, DQN) | DQN ablations on CartPole |
+| 11 | L11: policy optimisation (REINFORCE, GAE, PPO) | From-scratch PPO solves LunarLander |
+| 12 | L11 capstone **+ L12: research questions and reading** | `adv-ml-lab` complete; 3 papers mapped |
+| 13 | L12: reproducibility, artefacts, experiment design | Reproduction in progress |
+| 14 | L12: statistics, writing, review | Deviations table and draft report |
+| 15 | L12 capstone **+ phase capstone framing** | `research-repro` report complete |
+| 16 | Research sprint execution and writeup | Paper draft and self-review |
 
 > This is the heaviest phase in the roadmap. If you must compress, compress the breadth in L11 — do not compress L12. Research method is what distinguishes an applied scientist from a strong engineer.
 
