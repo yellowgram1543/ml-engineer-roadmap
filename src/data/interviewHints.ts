@@ -1,3 +1,7 @@
+/**
+ * Non-spoiler interview hints & answer-formation blueprints covering all level banks
+ * and the Phase 7 115-question master bank (including RL, GRPO/RLVR, MoE/SSMs, EM/HMMs, and Cloud/IaC).
+ */
 export interface InterviewQuestionHint {
   clues: string[];
   howToStructure: string;
@@ -216,6 +220,22 @@ export function getQuestionHint(
   } else if (/adam|adamw|sgd|momentum|warmup|schedule|batch size|norm|amp|ddp|gpu memory|checkpoint/.test(q)) {
     clues.push(
       `Connect optimizer states ($m_t, v_t$, decoupled weight decay), gradient noise scale, and curvature ($\\lambda_{\\max}(H)$) to training stability and GPU memory breakdown (weights + grads + optimizer states + activations).`
+    );
+  } else if (/bellman|q-learning|sarsa|deadly triad|ppo|dqn|reinforce|mdp|policy gradient/.test(q)) {
+    clues.push(
+      `Trace the sequential MDP loop $(s, a, r, s')$: distinguish on-policy vs off-policy updates, value bootstrapping vs direct policy gradients, and what stabilises variance or prevents policy collapse.`
+    );
+  } else if (/grpo|rlvr|self-consistency|best-of-n|test-time|speculative decoding|pagedattention|mixture-of-experts|moe|state-space|ssm|mamba|chinchilla/.test(q)) {
+    clues.push(
+      `Separate training-time compute ($C \\approx 6ND$, value-free group normalisation in GRPO) from inference-time bottlenecks (memory bandwidth for all MoE experts, draft acceptance rate, or constant-state SSM vs growing KV cache).`
+    );
+  } else if (/gmm|em algorithm|viterbi|hmm|forward.backward|kalman|vc dimension|hoeffding|pac /.test(q)) {
+    clues.push(
+      `Connect the probabilistic or statistical bound to its exact mechanism: E-step responsibilities vs M-step updates, max-path decoding vs marginalisation, or finite-sample concentration bounds.`
+    );
+  } else if (/docker|container|github actions|kubernetes|kserve|terraform|iac|spot|preemptible/.test(q)) {
+    clues.push(
+      `Think about reproducibility, blast radius, and cloud economics: immutable images, least-privilege IAM, checkpointing against preemption, and operational overhead vs managed endpoints.`
     );
   } else if (/cnn|conv|receptive field|resnet|lstm|rnn|attention|transformer|kv cache|flashattention|vae|elbo|gan|diffusion|gnn|quantis|prun|distill/.test(q)) {
     clues.push(

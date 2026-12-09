@@ -23,7 +23,7 @@ const phaseFiles = [
     themeLabel: 'EDA, feature engineering, classical ML, evaluation',
   },
   {
-    file: 'phase-03-deep-learning (1).md',
+    file: 'phase-03-deep-learning.md',
     phaseNum: 3,
     slug: 'deep-learning',
     shortName: 'Deep Learning',
@@ -36,7 +36,7 @@ const phaseFiles = [
     slug: 'advanced-ml',
     shortName: 'Advanced ML & Research',
     rangeLabel: '10–12',
-    themeLabel: 'self-supervised learning, causality, experimental science',
+    themeLabel: 'self-supervised learning, causality, reinforcement learning, experimental science',
   },
   {
     file: 'phase-05-specialization.md',
@@ -44,7 +44,7 @@ const phaseFiles = [
     slug: 'specialization',
     shortName: 'Specialization',
     rangeLabel: '13–14',
-    themeLabel: 'NLP, computer vision, foundation models, research thesis',
+    themeLabel: 'NLP, computer vision, foundation models, pretraining & reasoning models, research thesis',
   },
   {
     file: 'phase-06-engineering.md',
@@ -52,7 +52,7 @@ const phaseFiles = [
     slug: 'engineering',
     shortName: 'Engineering',
     rangeLabel: '15–16',
-    themeLabel: 'end-to-end MLOps, deployment, monitoring, scale & design',
+    themeLabel: 'end-to-end MLOps, cloud & Kubernetes, deployment, monitoring, scale & design',
   },
   {
     file: 'phase-07-career-preparation.md',
@@ -689,36 +689,36 @@ function buildRoadmapData() {
   // Calibrated, mathematically consistent durations across Phases, Levels, and Capstones
   // (at 15-18 hours/week part-time, or ~2x faster at 30-35 hours/week intensive)
   const CALIBRATED_LEVEL_DURATIONS = {
-    '0': '3–4 weeks',
+    '0': '4–5 weeks',
     '1': '2–3 weeks',
-    '2': '4–5 weeks',
+    '2': '3–4 weeks',
     '3': '3–4 weeks',
     '4': '3–4 weeks',
-    '5': '3–4 weeks',
+    '5': '4–5 weeks',
     '6': '3–4 weeks',
     B: '3–5 days',
     '7': '3–4 weeks',
     '8': '3–4 weeks',
-    '9': '4–5 weeks',
+    '9': '5–6 weeks',
     '10': '3–4 weeks',
-    '11': '3–4 weeks',
+    '11': '5–6 weeks',
     '12': '3–4 weeks',
-    '13': '5–6 weeks',
+    '13': '7–8 weeks',
     '14': '4–6 weeks',
-    '15': '4–5 weeks',
+    '15': '5–6 weeks',
     '16': '3–5 weeks',
     '17': '3–4 weeks',
     '18': '2–3 weeks',
   };
 
   const CALIBRATED_PHASE_DURATIONS = {
-    1: '12–16 weeks · ~3–4 months',
-    2: '9–12 weeks · ~2–3 months',
-    3: '10–14 weeks · ~2.5–3.5 months',
-    4: '9–12 weeks · ~2–3 months',
-    5: '8–12 weeks · ~2–3 months (Track-Based)',
-    6: '7–10 weeks · ~2 months',
-    7: '5–7 weeks · ~1.5 months (Concurrent)',
+    1: '13–18 weeks · ~3–4.5 months',
+    2: '11–15 weeks · ~2.5–3.5 months',
+    3: '13–17 weeks · ~3–4 months',
+    4: '13–16 weeks · ~3–4 months',
+    5: '13–17 weeks · ~3–4 months (Track-Based)',
+    6: '10–13 weeks · ~2.5–3 months',
+    7: '6–9 weeks · ~1.5–2 months (Concurrent)',
   };
 
   const CALIBRATED_CAPSTONE_DURATIONS = {
@@ -981,8 +981,10 @@ function buildRoadmapData() {
             normalizedTitle = `Week-by-Week Study Schedule — Phase ${pf.phaseNum} (${cleanDur})`;
           } else if (/most common ways to fail/i.test(rawSubTitle)) {
             normalizedTitle = `The 10 Most Common Ways to Fail Phase ${pf.phaseNum} (${pf.shortName})`;
-          } else if (/100-question master bank/i.test(rawSubTitle)) {
-            normalizedTitle = `The 100-Question Oral Defence Master Bank — Phase ${pf.phaseNum}`;
+          } else if (/(\d+)-question master bank/i.test(rawSubTitle)) {
+            const countMatch = rawSubTitle.match(/(\d+)-question master bank/i);
+            const qCount = countMatch ? countMatch[1] : '115';
+            normalizedTitle = `The ${qCount}-Question Oral Defence Master Bank — Phase ${pf.phaseNum}`;
           } else if (/adding your own questions/i.test(rawSubTitle)) {
             normalizedTitle = `How to Add & Track Role-Specific Questions — Phase ${pf.phaseNum}`;
           } else if (/specialisation idea bank/i.test(rawSubTitle)) {

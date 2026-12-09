@@ -1,5 +1,30 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import idMigrationJson from '../data/idMigration.json';
+
+const ID_MIGRATION: Record<string, string> = idMigrationJson;
+
+export function migrateProgressRecords(
+  checked: Record<string, boolean> = {},
+  notes: Record<string, string> = {}
+): { checked: Record<string, boolean>; notes: Record<string, string> } {
+  const nextChecked: Record<string, boolean> = {};
+  for (const [id, val] of Object.entries(checked)) {
+    if (!val) continue;
+    const mappedId = ID_MIGRATION[id] ?? id;
+    nextChecked[mappedId] = true;
+  }
+
+  const nextNotes: Record<string, string> = {};
+  for (const [id, note] of Object.entries(notes)) {
+    const mappedId = ID_MIGRATION[id] ?? id;
+    if (!nextNotes[mappedId] || id === mappedId) {
+      nextNotes[mappedId] = note;
+    }
+  }
+
+  return { checked: nextChecked, notes: nextNotes };
+}
 
 interface ProgressState {
   checked: Record<string, boolean>;
@@ -63,10 +88,33 @@ export const useProgressStore = create<ProgressState>()(
 
       resetAll: () => set({ checked: {}, notes: {} }),
 
-      importProgress: (checked, notes = {}) => set({ checked, notes }),
+      importProgress: (checked, notes = {}) => {
+        const migrated = migrateProgressRecords(checked, notes);
+        set({ checked: migrated.checked, notes: migrated.notes });
+      },
     }),
     {
       name: 'ml-roadmap-progress-v1',
+      version: 2,
+      migrate: (persistedState, version) => {
+        const state = (persistedState || {}) as Partial<
+          Pick<ProgressState, 'checked' | 'notes' | 'selectedRole'>
+        >;
+        const base = {
+          checked: state.checked ?? {},
+          notes: state.notes ?? {},
+          selectedRole: state.selectedRole ?? 'General ML Engineer',
+        };
+        if (version < 2) {
+          const migrated = migrateProgressRecords(base.checked, base.notes);
+          return {
+            ...base,
+            checked: migrated.checked,
+            notes: migrated.notes,
+          };
+        }
+        return base;
+      },
       partialize: (state) => ({
         checked: state.checked,
         notes: state.notes,

@@ -13,7 +13,7 @@
 | **Phase** | 5 — Specialization |
 | **Levels** | L13 · L14 |
 | **Difficulty** | Advanced → Expert |
-| **Suggested duration** | 16–22 weeks at 2–3 hours/day |
+| **Suggested duration** | 13–17 weeks (~3–4 months, Track-Based) at 15–18 hours/week |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Core tools** | Hugging Face `transformers`, `datasets`, `peft`, `trl`, `accelerate`, `vLLM`, `timm`, `ultralytics`, `segment-anything`, `diffusers`, `faiss`, Weights & Biases, `lm-evaluation-harness` |
 | **Capstone projects** | 2 level capstones + 1 phase thesis project |
@@ -45,7 +45,7 @@
 
 | Level | Title | Sections | Duration | Capstone |
 |---|---|---|---|---|
-| [L13](#level-13--nlp-computer-vision-and-foundation-models) | NLP, Computer Vision, and Foundation Models | 13.1 – 13.11 | 9–12 weeks | `foundation-suite` — one NLP system + one vision/VLM system, both measured |
+| [L13](#level-13--nlp-computer-vision-and-foundation-models) | NLP, Computer Vision, and Foundation Models | 13.1 – 13.13 | 7–8 weeks | `foundation-suite` — one NLP system + one vision/VLM system, both measured |
 | [L14](#level-14--applied-ml-research-specialization) | Applied ML Research Specialization | 14.1 – 14.11 | 7–10 weeks | `specialist-thesis` — a focused contribution, published |
 | [Phase capstone](#phase-5-capstone--specialization-thesis) | Integration project | — | 3–4 weeks | Public mini-thesis with artefact and eval suite |
 
@@ -61,7 +61,7 @@
 |---|---|
 | **Level** | 13 — NLP, Computer Vision, and Foundation Models |
 | **Difficulty** | Advanced |
-| **Suggested duration** | 9–12 weeks |
+| **Suggested duration** | 7–8 weeks |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Core tools** | `transformers`, `peft`, `trl`, `datasets`, `vLLM`, `timm`, `ultralytics`, `diffusers`, `faiss`, `lm-evaluation-harness` |
 | **Main project** | **`foundation-suite`** — an applied NLP assistant and an applied vision/VLM pipeline, both with eval suites and cost models |
@@ -280,6 +280,7 @@ $$
 - Adapters versus prefix tuning versus full fine-tuning.
 - Serving many adapters from one base model.
 - Memory and throughput measurement.
+- Model merging: linear averaging, task arithmetic, and TIES; when merging adapters beats multi-task training.
 
 $$
 W'=W+\frac{\alpha}{r}BA,\qquad
@@ -580,6 +581,8 @@ $$
 - KV-cache memory and its effect on concurrency.
 - Streaming and cancellation.
 - p50 versus p95: users experience the tail.
+- Speculative decoding: a draft model and a verifier, acceptance rate, and when it speeds things up.
+- PagedAttention and prefix caching; inference engines (vLLM, SGLang, TensorRT-LLM) and what each optimises.
 
 $$
 \text{throughput}\approx\frac{\text{batch size}}{\text{decode time per token}},\qquad
@@ -590,6 +593,7 @@ $$
 
 - Benchmark a served model at three concurrency levels and report p50/p95 latency and throughput.
 - Show the concurrency at which KV-cache memory forces a batch-size reduction.
+- Enable speculative decoding on a served model and report speed-up versus acceptance rate.
 
 ---
 
@@ -644,6 +648,7 @@ $$
 - Documentation: model card, system card, and known-failure disclosure.
 - Red-teaming: an attack set of 50+ cases run on every release.
 - Human oversight requirements for high-stakes decisions.
+- Interpretability for LLMs: linear probes, sparse autoencoders, and circuit-level analysis, plus what they can and cannot show yet.
 
 ### Practice tasks
 
@@ -654,7 +659,79 @@ $$
 
 ---
 
-## 13.12 — Level 13 Capstone: Foundation Suite
+## 13.12 — Pretraining, Post-Training RL and Reasoning Models
+
+**Objective.** Understand how a modern LLM is built end to end, from raw text to a reasoning model, well enough to train a small one and judge claims about big ones.
+
+### Module 13.12.1 — Pretraining a small GPT end to end
+
+- The data pipeline: sourcing, language ID, quality filtering, MinHash deduplication, PII removal, and data mixing.
+- Training a BPE tokenizer and checking its compression on your domain.
+- Compute budgeting with C ≈ 6ND (from 9.7.1) before launching a run.
+- The training recipe: warmup and cosine schedule, gradient clipping, checkpointing, loss-spike handling.
+- Evaluation: validation perplexity plus small downstream benchmarks, with contamination checks.
+
+**Practice tasks**
+
+- Train a ~10–50M parameter GPT on a deduplicated corpus you build; report loss curves and tokens processed.
+- Train two tokenizers (8k and 32k vocab) and compare compression and final loss at equal compute.
+
+---
+
+### Module 13.12.2 — Reinforcement learning for LLMs
+
+- The full RLHF pipeline: SFT → reward model → PPO with a KL penalty to the reference model (builds on 11.12).
+- Reward-model training on pairwise data (Bradley–Terry) and reward-model overoptimisation.
+- GRPO: group-relative advantages with no value network, and why it is cheaper.
+- RL with verifiable rewards (RLVR): maths answers, unit tests, format checks as reward functions.
+- Reward hacking, length bias, and how to detect them in evals.
+
+$$
+A_i=\frac{r_i-\operatorname{mean}(r_1,\dots,r_G)}{\operatorname{std}(r_1,\dots,r_G)}
+\qquad\text{(GRPO, G samples per prompt)}
+$$
+
+**Practice tasks**
+
+- Run GRPO on a small instruct model with a verifiable maths reward; report accuracy before and after on a held-out set.
+- Show one reward-hacking behaviour (e.g. length growth or format gaming) and fix it with a reward or KL change.
+
+---
+
+### Module 13.12.3 — Reasoning models and test-time compute
+
+- Chain-of-thought as computation; why longer reasoning can help and when it hurts.
+- Sampling-based scaling: self-consistency (majority vote) and best-of-N with a verifier.
+- Outcome versus process reward models.
+- Budget control: capping thinking tokens and measuring accuracy per unit of compute.
+- Evaluating reasoning claims: contamination, answer leakage, and variance across seeds.
+
+**Practice tasks**
+
+- Plot accuracy versus samples (1, 4, 16, 64) for self-consistency and best-of-N on a maths benchmark.
+- Report cost per correct answer for each strategy and pick the best at a fixed budget.
+
+---
+
+### Module 13.12.4 — Synthetic data and distillation from strong models
+
+- Generating instruction and reasoning data with a stronger model; filtering and verification.
+- Distilling reasoning traces into a small model.
+- Diversity, model collapse, and licence or terms-of-use constraints.
+- Measuring whether synthetic data helped, with a held-out human-written eval.
+
+**Practice tasks**
+
+- Generate 2,000 verified synthetic examples, fine-tune a small model, and compare it with training on 500 human examples.
+- Show a quality drop from unfiltered synthetic data.
+
+---
+
+> **Module completion gate (13.12).** You can train a small LLM end to end, run RL with a verifiable reward, and measure honestly whether extra test-time compute is worth its cost.
+
+---
+
+## 13.13 — Level 13 Capstone: Foundation Suite
 
 ### Project: `foundation-suite` — one language system, one vision system, both measured
 
@@ -735,6 +812,7 @@ foundation-suite/
 - Add a multilingual (English + Hindi) evaluation slice.
 - Build a semantic cache and quantify hit rate and quality impact.
 - Publish a public demo with a hard cost ceiling per session.
+- Optional Reasoning track: run a GRPO post-training or test-time compute study (self-consistency vs best-of-N) with a cost-per-correct table.
 
 ### E. Acceptance criteria
 
@@ -746,6 +824,7 @@ foundation-suite/
 | **Adaptation judgement** | Clear evidence for or against fine-tuning |
 | **Safety** | Threat model, red-team results, residual risks |
 | **Operations** | Runbook with tested rollback and fallback |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 13 is complete when a reviewer can see, for both systems, what it costs, how good it is, where it fails, and what happens when a dependency goes down.
 
@@ -760,6 +839,7 @@ foundation-suite/
 - How do you get reliable structured output from an LLM?
 - Why does the same prompt produce different outputs, and how do you live with it?
 - When is RAG the wrong answer to a knowledge problem?
+- How do self-consistency and best-of-N with a verifier trade test-time compute against accuracy, and how do you measure cost per correct answer?
 
 ### B. Adaptation
 
@@ -768,6 +848,8 @@ foundation-suite/
 - What is QLoRA, and where does its memory saving come from?
 - What capability regressions do you check after SFT?
 - How do you build and evaluate preference data?
+- How does GRPO differ from PPO in LLM post-training, and why does removing the value network cut memory and compute?
+- What is reinforcement learning with verifiable rewards (RLVR), and how do you detect reward hacking or length bias?
 
 ### C. Evaluation
 
@@ -792,6 +874,8 @@ foundation-suite/
 - How do you halve cost without losing quality?
 - What is indirect prompt injection, and how do you defend against it?
 - How would you roll back a bad model deployment at 2 a.m.?
+- How does speculative decoding accelerate autoregressive generation, and how does acceptance rate determine the speed-up?
+- Why can serving a sparse Mixture-of-Experts LLM remain memory-bandwidth-bound even when only a fraction of parameters are active per token?
 
 ### Interview readiness standard
 
@@ -815,6 +899,7 @@ foundation-suite/
 - I can ship a generative feature with a quality–cost frontier and a safety policy.
 - I can state and hit latency and cost targets.
 - I can red-team my own system and document residual risk.
+- I can pretrain a small GPT end to end, run RLVR/GRPO post-training, evaluate test-time compute, and explain speculative decoding and PagedAttention.
 
 ### Practical skills
 
@@ -1245,6 +1330,7 @@ specialist-thesis/
 | **Reusability** | Artefact a stranger can run and extend |
 | **Communication** | Paper and talk that a specialist respects and a practitioner understands |
 | **Trajectory** | A clear next question, not a dead end |
+| **Shipped** | Public repo, reproducible with one command, results table and figures in README |
 
 > Level 14 is complete when someone in your subfield reads your work, trusts the numbers, and can build on it.
 
@@ -1399,6 +1485,7 @@ specialization-thesis/
 | **Honesty** | Only successes | Failures listed | Negative result analysed and its implications stated |
 | **Artefact** | Private repo | Public repo with README | Reproducible release with cards, harness, and demo |
 | **Communication** | Numbers only | Clear paper | Paper and talk that a specialist respects and a practitioner can act on |
+| **Shipped** | Private or laptop-only | Public repo with README per 17.3 template, Dockerfile, CI green | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo |
 
 **Pass mark.** At least 3 in every dimension, with **Research rigour**, **Evaluation**, and **Honesty** at 4 or above.
 
@@ -1429,6 +1516,7 @@ Complete this before starting Phase 6 (Engineering).
 - I can ship generative features with a quality–cost frontier.
 - I can serve foundation models within latency and cost SLOs.
 - I can red-team and document residual risk.
+- I can pretrain a small LLM end to end, run RLVR/GRPO post-training, and measure test-time compute cost per correct answer.
 
 **Specialisation (L14)**
 
@@ -1450,6 +1538,7 @@ Complete this before starting Phase 6 (Engineering).
 - [ ] My cost per successful task is measured, not estimated.
 - [ ] I have a pre-registration and a decision log I actually followed.
 - [ ] I have received external feedback and recorded what I changed.
+- [ ] Every capstone in this phase is public, with a README and a 300-word write-up of what you learned (this feeds Level 17 directly).
 
 ## The self-honesty test
 
@@ -1493,8 +1582,9 @@ Answer these out loud, without notes. If any answer takes over 60 seconds, revis
 | Zero-shot VLM | $\arg\max_c\langle f_I(x),f_T(\text{prompt}_c)\rangle$ |
 | Red-team pass rate | $\dfrac{\text{blocked attacks}}{\text{total attacks}}$ |
 | Scope | question value / (compute × time) |
+| GRPO advantage | $A_i=\dfrac{r_i-\operatorname{mean}(r_1,\dots,r_G)}{\operatorname{std}(r_1,\dots,r_G)}$ ($G$ samples per prompt) |
 
-## B. Twenty-week schedule
+## B. Twenty-two-week schedule
 
 | Weeks | Focus | Milestone |
 |---|---|---|
@@ -1502,22 +1592,24 @@ Answer these out loud, without notes. If any answer takes over 60 seconds, revis
 | 2 | L13: tokenisation, encoders, embeddings | Fine-tuned encoder vs baseline |
 | 3 | L13: LLM prompting, structured output, tools | Reliable extraction pipeline |
 | 4 | L13: RAG done properly | Retrieval and generation measured separately |
-| 5 | L13: SFT, LoRA, QLoRA | Adaptation delta measured |
+| 5 | L13: SFT, LoRA, QLoRA & model merging | Adaptation delta measured |
 | 6 | L13: preference tuning, judges, eval suites | Calibrated judge + 150-case suite |
 | 7 | L13: agents, context, observability | Bounded agent with traces |
 | 8 | L13: vision systems (classification, detection, segmentation) | Vision model with error taxonomy |
 | 9 | L13: vision foundation models, VLMs, documents | Specialist vs foundation comparison |
-| 10 | L13: generative media, serving, cost, safety **+ L13 capstone** | `foundation-suite` complete |
-| 11 | L14: specialisation choice, literature map | 40-paper map and gap analysis |
-| 12 | L14: scoping, pre-registration, data plan | Abstract written before experiments |
-| 13 | L14: first experiment block | Week-one decision log |
-| 14 | L14: main experiment block | Main table with intervals |
-| 15 | L14: ablations and controls | Ablation table complete |
-| 16 | L14: failure analysis, negative results | Failure taxonomy and null result |
-| 17 | L14: paper drafting | Full draft reviewed by two peers |
-| 18 | L14: artefacts and release | Reproducible release live |
-| 19 | L14: talk, visibility, feedback **+ L14 capstone** | Thesis published |
-| 20 | Phase capstone integration and defence | Public mini-thesis complete |
+| 10 | L13: generative media, serving (speculative decoding, vLLM), cost & safety | Red-team & serving latency benchmark |
+| 11 | L13: pretraining a small GPT & post-training RL (RLHF, GRPO, RLVR) | Small GPT pretrained; GRPO delta measured |
+| 12 | L13: reasoning models, test-time compute & synthetic data **+ L13 capstone** | `foundation-suite` complete |
+| 13 | L14: specialisation choice, literature map | 40-paper map and gap analysis |
+| 14 | L14: scoping, pre-registration, data plan | Abstract written before experiments |
+| 15 | L14: first experiment block | Week-one decision log |
+| 16 | L14: main experiment block | Main table with intervals |
+| 17 | L14: ablations and controls | Ablation table complete |
+| 18 | L14: failure analysis, negative results | Failure taxonomy and null result |
+| 19 | L14: paper drafting | Full draft reviewed by two peers |
+| 20 | L14: artefacts and release | Reproducible release live |
+| 21 | L14: talk, visibility, feedback **+ L14 capstone** | Thesis published |
+| 22 | Phase capstone integration and defence | Public mini-thesis complete |
 
 > This phase overlaps with a job search well. Publish early: a half-finished release with a clear README is worth more than a perfect private repository.
 

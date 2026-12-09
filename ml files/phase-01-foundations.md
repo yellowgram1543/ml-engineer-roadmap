@@ -13,7 +13,7 @@
 | **Phase** | 1 — Foundations |
 | **Levels** | L0 · L1 · L2 · L3 |
 | **Difficulty** | Beginner → Intermediate |
-| **Suggested duration** | 14–20 weeks (3.5–5 months) at 2–3 hours/day |
+| **Suggested duration** | 13–18 weeks (~3–4.5 months) at 15–18 hours/week |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Main language** | Python 3.11+ |
 | **Core tools** | VS Code, Git + GitHub, terminal, `uv`, `pytest`, NumPy, Pandas, Matplotlib, Jupyter |
@@ -48,9 +48,9 @@ Every level in this phase follows the same shape, so you always know where you a
 
 | Level | Title | Sections | Duration | Capstone |
 |---|---|---|---|---|
-| [L0](#level-0--software-engineering-fundamentals) | Software Engineering Fundamentals | 0.1 – 0.10 | 4–6 weeks | ML Data Quality Toolkit |
+| [L0](#level-0--software-engineering-fundamentals) | Software Engineering Fundamentals | 0.1 – 0.11 | 4–5 weeks | ML Data Quality Toolkit |
 | [L1](#level-1--python-and-scientific-computing) | Python and Scientific Computing | 1.1 – 1.10 | 3–4 weeks | Vectorised Scientific Computing Library |
-| [L2](#level-2--mathematics-for-machine-learning) | Mathematics for Machine Learning | 2.1 – 2.9 | 4–6 weeks | Maths Engine from Scratch |
+| [L2](#level-2--mathematics-for-machine-learning) | Mathematics for Machine Learning | 2.1 – 2.9 | 3–4 weeks | Maths Engine from Scratch |
 | [L3](#level-3--probability-and-statistics) | Probability and Statistics | 3.1 – 3.9 | 3–5 weeks | Statistical Inference Toolkit |
 | [Phase capstone](#phase-1-capstone--foundations-lab) | Integration project | — | 1–2 weeks | `foundations-lab` |
 
@@ -66,10 +66,10 @@ Every level in this phase follows the same shape, so you always know where you a
 |---|---|
 | **Level** | 0 — Software Engineering Fundamentals |
 | **Difficulty** | Beginner → Intermediate |
-| **Suggested duration** | 4–6 weeks |
+| **Suggested duration** | 4–5 weeks |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Main language** | Python |
-| **Core tools** | VS Code, Git, GitHub, terminal, `pytest` |
+| **Core tools** | VS Code, Git, GitHub, terminal, `pytest`, Docker, GitHub Actions |
 | **Main project** | A tested, reusable **ML Data Quality Toolkit** |
 | **Final outcome** | Write reliable Python software that is ready to support future ML projects. |
 
@@ -604,7 +604,45 @@ Create a small API using **FastAPI**:
 
 ---
 
-## 0.10 — Level 0 Capstone: ML Data Quality Toolkit
+## 0.10 — Containers and Continuous Integration
+
+**Objective.** Make any project run the same way on any machine, and have every change tested automatically.
+
+### Module 0.10.1 — Docker fundamentals
+
+- Images versus containers; layers and the build cache.
+- Writing a Dockerfile: base image choice, slim images, `.dockerignore`, non-root user.
+- Multi-stage builds to keep runtime images small.
+- Ports, volumes, environment variables, and why secrets never go into images.
+- `docker compose` for an app plus a database.
+
+**Practice tasks**
+
+- Containerise the 0.8 dataset-summary API; the image must be under 300 MB and start with one command.
+- Add a `docker-compose.yml` that runs the API plus Postgres, and prove data survives a restart.
+
+---
+
+### Module 0.10.2 — Continuous integration with GitHub Actions
+
+- Workflows, jobs, steps, and triggers (`push`, `pull_request`).
+- Running lint, type-check and `pytest` on every pull request.
+- Caching dependencies; matrix builds across Python versions.
+- Repository secrets and why CI logs must never print them.
+- Branch protection: merging only when CI is green.
+
+**Practice tasks**
+
+- Add a CI workflow to a Level 0 repo that fails on a lint error, then fix it.
+- Build the Docker image in CI and run a smoke test against the running container.
+
+---
+
+> **Module completion gate (0.10).** You can ship any repo as a container that runs anywhere, with CI blocking broken changes.
+
+---
+
+## 0.11 — Level 0 Capstone: ML Data Quality Toolkit
 
 ### Project: ML Data Quality Toolkit
 
@@ -729,6 +767,7 @@ Attempt these only after the main requirements work.
 | **Maintainability** | Type hints, documentation, and formatting are present. |
 | **Professional practice** | Git history, README, and automated tests are available. |
 | **Demonstration** | A sample dataset produces a useful report. |
+| **Runs anywhere** | `docker compose up` starts the toolkit; CI is green on main |
 
 > Level 0 is complete when the **core requirements** pass. Stretch goals are optional.
 
@@ -788,6 +827,9 @@ Prepare for questions in four groups: Python and coding, software engineering, d
 - What is continuous integration?
 - Why should credentials never be committed to Git?
 - What makes a good README?
+- What is the difference between a Docker image and a container, and why do multi-stage builds matter?
+- Why should secrets never be baked into a Docker image or printed in CI logs?
+- How does a GitHub Actions workflow with dependency caching and branch protection prevent broken code from reaching main?
 
 ### D. Debugging scenarios
 
@@ -840,6 +882,7 @@ For every question, aim to:
 - I understand Git, testing, logging, and debugging.
 - I can work with virtual environments and dependencies.
 - I understand basic HTTP and JSON.
+- I can containerise an application with Docker and configure a GitHub Actions CI pipeline.
 
 ### Practical skills
 
@@ -1094,12 +1137,15 @@ $$
 - Understand partitioning (by date or category) and file-size trade-offs.
 - Stream data in chunks and aggregate incrementally.
 - Decide honestly when Spark is required and when it is overkill.
+- PySpark basics: DataFrames, lazy evaluation, partitions, shuffles, and why wide transformations are expensive.
+- When to move from DuckDB/Polars to Spark: data size, cluster availability, and team stack.
 
 ### Practice tasks
 
 - Load a 2 GB Parquet dataset on a laptop with Polars, compute grouped aggregates, and measure peak memory.
 - Answer the same question in DuckDB SQL and compare runtime.
 - Repartition a dataset by date and show the improvement in query time for a single-date filter.
+- Run the same aggregation in pandas, Polars, DuckDB and local-mode PySpark on a 5 GB dataset; report time and memory.
 
 > **Module completion gate (1.3).** You can complete a real aggregation on a multi-GB dataset on a laptop, and explain the memory profile of your approach.
 
@@ -1502,7 +1548,7 @@ sci-core/
 |---|---|
 | **Level** | 2 — Mathematics for Machine Learning |
 | **Difficulty** | Intermediate |
-| **Suggested duration** | 4–6 weeks |
+| **Suggested duration** | 3–4 weeks |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Core topics** | Linear algebra, calculus, matrix calculus, optimisation, information theory |
 | **Main project** | **Maths Engine from Scratch** — a NumPy autodiff + PCA + optimisation library |
@@ -1944,58 +1990,9 @@ $$
 - Simulate the sampling distribution of the mean from a skewed distribution, for three sample sizes.
 - Show the CLT failing for a heavy-tailed (Pareto) distribution at the same sizes.
 
----
+> Point estimation, interval estimation, hypothesis testing and causal design are covered properly in Level 3 (3.2–3.6). Level 2 only needs the intuition from 2.6.1.
 
-### Module 2.6.2 — Point estimation
-
-- Estimators, bias, variance, and mean squared error.
-- Consistency and efficiency.
-- Maximum likelihood estimation, with derivations for Gaussian and Bernoulli.
-- Method of moments as an alternative.
-- Why the unbiased variance divides by $n-1$.
-
-$$
-\mathrm{MSE}(\hat\theta)=\operatorname{Bias}(\hat\theta)^2+\operatorname{Var}(\hat\theta)
-$$
-
-**Practice tasks**
-
-- Derive the MLE for a Gaussian's mean and variance.
-- Compare biased and unbiased variance estimators by simulation.
-- Show a biased estimator with lower MSE than an unbiased one (e.g. shrinkage).
-
----
-
-### Module 2.6.3 — Interval estimation and hypothesis tests
-
-- Confidence intervals and correct interpretation.
-- The $t$-distribution and why small samples need it.
-- Hypothesis testing: null, alternative, test statistic, $p$-value, significance level.
-- Type I and Type II error; power.
-- The difference between statistical and practical significance.
-
-$$
-\hat\theta \pm t_{1-\alpha/2,\,n-1}\cdot \mathrm{SE}(\hat\theta),\qquad
-\text{power}=1-\beta=\Pr(\text{reject }H_0 \mid H_1\text{ true})
-$$
-
-**Practice tasks**
-
-- Build a 95% confidence interval for a mean three ways: analytic, bootstrap, and normal approximation.
-- Simulate the type I error rate under the null, and confirm it matches $\alpha$.
-- Explain what a $p$-value is *not*.
-
----
-
-### Module 2.6.4 — Correlation, causation and experimental design
-
-- Pearson versus Spearman correlation.
-- Confounders, selection bias, and reverse causality.
-- Randomisation as the strongest identification strategy.
-- Observational data: what you can and cannot claim.
-- The language of causal claims and when to avoid it.
-
-> **Module completion gate (2.6).** You can compute an estimate with an interval, interpret a hypothesis test correctly, and state the assumptions behind any claim.
+> **Module completion gate (2.6).** You can explain sampling distributions, compute a standard error, and state when the central limit theorem holds and when it breaks.
 
 ---
 
@@ -2280,14 +2277,9 @@ maths-engine/
 ### D. Probability and statistics
 
 - What is the difference between likelihood and probability?
-- Derive the MLE for a Gaussian mean.
 - What is a conjugate prior, and why do we care?
 - How is ridge regression a Bayesian estimate?
 - What is the central limit theorem, and when does it fail?
-- How do you interpret a 95% confidence interval?
-- What is the difference between Type I and Type II error?
-- Why is the unbiased variance divided by $n-1$?
-- What does a $p$-value not tell you?
 
 ### E. Optimisation and information theory
 
@@ -2319,7 +2311,7 @@ maths-engine/
 - I can derive PCA from both the covariance matrix and the SVD.
 - I can differentiate composite functions and interpret Jacobians and Hessians.
 - I understand forward and reverse-mode autodiff and can implement the latter.
-- I can derive MLEs and connect Bayes to regularisation.
+- I can apply Bayes' rule, connect MAP estimation to regularisation, and explain the central limit theorem.
 - I understand convexity, gradient descent, and adaptive optimisers.
 - I can explain entropy, cross-entropy, KL, and perplexity.
 
@@ -2512,6 +2504,7 @@ $$
 - Efficiency and the Cramér–Rao lower bound (conceptually).
 - Mean squared error decomposition.
 - Shrinkage: trading bias for variance.
+- Consistency of estimators and why the unbiased sample variance divides by $n-1$.
 
 $$
 \mathbb{E}[(\hat\theta-\theta)^2]=\bigl(\mathbb{E}[\hat\theta]-\theta\bigr)^2+\operatorname{Var}(\hat\theta)
@@ -2521,6 +2514,7 @@ $$
 
 - Show a biased estimator (James–Stein-style shrinkage) beating the unbiased one in MSE on simulated data.
 - Plot MSE against sample size for two estimators.
+- Compare biased and unbiased variance estimators by simulation.
 
 ---
 
@@ -2531,6 +2525,7 @@ $$
 - Asymptotic normality of the MLE.
 - Numerical optimisation when no closed form exists.
 - MLE failure modes: separation in logistic regression, boundary estimates, misspecification.
+- Method of moments as an alternative to maximum likelihood.
 
 $$
 \ell(\theta)=\sum_i \log p(x_i\mid\theta),\qquad
@@ -2542,6 +2537,7 @@ $$
 
 - Derive the MLE for the exponential rate parameter and its standard error.
 - Show complete separation breaking logistic regression and explain the fix (regularisation).
+- Derive the MLE for a Gaussian's mean and variance.
 
 ---
 
@@ -2580,6 +2576,8 @@ $$
 - $p$-values: definition, common misinterpretations, and why they are not the probability the null is true.
 - Type I error, Type II error, and power.
 - Multiple comparisons: Bonferroni, Holm, and false discovery rate.
+- Confidence intervals, their frequentist interpretation, and why small samples need the $t$-distribution.
+- The difference between statistical and practical significance.
 
 $$
 \alpha=\Pr(\text{reject }H_0\mid H_0),\qquad
@@ -2592,6 +2590,7 @@ $$
 - Simulate 1,000 null experiments and confirm roughly 5% false positives at $\alpha=0.05$.
 - Run 20 tests on pure noise and show the multiple-comparison problem.
 - Apply Holm correction and compare the number of rejections.
+- Build a 95% confidence interval for a mean three ways: analytic ($t$-distribution), bootstrap, and normal approximation.
 
 ---
 
@@ -2714,6 +2713,7 @@ $$
 - Instrumental variables at a conceptual level.
 - Directed acyclic graphs for reasoning about bias.
 - When ML prediction is not causal estimation — and why this matters in product decisions.
+- Pearson versus Spearman correlation, reverse causality, and the language of causal claims versus observational associations.
 
 $$
 \tau_{\mathrm{ATE}}=\mathbb{E}\left[Y(1)-Y(0)\right],\qquad
@@ -2743,12 +2743,22 @@ $$
 - Bayesian optimisation for hyperparameters.
 - Calibration as a practical alternative to full Bayesian inference.
 - Cost of Bayesian methods: computation, specification, and communication.
+- Probabilistic graphical models: Bayesian networks, Markov random fields, and reading conditional independence from a graph.
+- MCMC in practice: Metropolis–Hastings intuition, NUTS, and convergence diagnostics (R-hat, effective sample size, trace plots).
+- Variational inference as optimisation: the ELBO and the speed-versus-accuracy trade-off with MCMC.
+- Probabilistic programming with PyMC: priors, likelihood, sampling, and posterior predictive checks.
+
+$$
+\log p(x)\ \ge\ \mathbb{E}_{q(z)}\!\left[\log p(x,z)-\log q(z)\right]=\text{ELBO}
+$$
 
 ### Practice tasks
 
 - Compute a posterior over a conversion rate and the probability that variant B beats A.
 - Compare a Bayesian decision rule with a frequentist test on the same simulated data.
 - Explain when you would and would not pay the cost of a full posterior.
+- Fit a hierarchical model in PyMC (e.g. conversion rate per store) and show partial pooling shrinking small-sample groups.
+- Fit the same model with NUTS and ADVI; compare posteriors and runtime.
 
 > **Module completion gate (3.7).** You can justify the choice between frequentist and Bayesian approaches for a concrete decision.
 
@@ -2894,6 +2904,10 @@ stats-infer/
 - What is power, and why should it be computed before the experiment?
 - What is multiple testing, and how do you correct for it?
 - Why is bootstrapping useful, and when does it fail?
+- Derive the MLE for a Gaussian mean.
+- How do you interpret a 95% confidence interval?
+- What is the difference between Type I and Type II error?
+- Why is the unbiased variance divided by $n-1$?
 
 ### C. Experiments
 
@@ -2941,6 +2955,7 @@ stats-infer/
 - I understand regression assumptions and uncertainty in predictions.
 - I can distinguish association from causation and state the identifying assumption.
 - I can use simulation to study a method's behaviour.
+- I can read conditional independence from a probabilistic graphical model and compare MCMC (NUTS) with variational inference (ELBO).
 
 ### Practical skills
 
@@ -3086,6 +3101,7 @@ Complete this before starting Phase 2 (Core ML).
 - [ ] I have solved 25–35 algorithm problems and kept notes on each.
 - [ ] I have a Git history that shows incremental, meaningful commits.
 - [ ] I can run every project from a clean clone with one documented command.
+- [ ] Every capstone in this phase is public, with a README and a 300-word write-up of what you learned (this feeds Level 17 directly).
 
 ## The self-honesty test
 
@@ -3131,6 +3147,7 @@ Answer these out loud, without notes. If any answer takes more than 60 seconds, 
 | Sample size | $n\approx\dfrac{2\sigma^2(z_{1-\alpha/2}+z_{1-\beta})^2}{\Delta^2}$ |
 | MSE decomposition | $\mathrm{MSE}=\mathrm{Bias}^2+\mathrm{Variance}$ |
 | Central limit theorem | $\sqrt n(\bar X-\mu)\xrightarrow{d}\mathcal{N}(0,\sigma^2)$ |
+| Variational inference (ELBO) | $\log p(x)\ \ge\ \mathbb{E}_{q(z)}\!\left[\log p(x,z)-\log q(z)\right]=\text{ELBO}$ |
 
 ## B. Sixteen-week schedule
 
@@ -3138,19 +3155,18 @@ Answer these out loud, without notes. If any answer takes more than 60 seconds, 
 |---|---|---|
 | 1–2 | L0: Python core, data structures, functions | 15 small programs complete |
 | 3 | L0: modules, OOP, Git | Data validation package merged |
-| 4 | L0: testing, debugging, terminal, environments | Break-and-repair project done |
-| 5 | L0: APIs, code quality **+ L0 capstone** | ML Data Quality Toolkit shipped |
+| 4 | L0: testing, debugging, terminal, environments, APIs | Break-and-repair project done |
+| 5 | L0: code quality, Docker & GitHub Actions **+ L0 capstone** | ML Data Quality Toolkit shipped in Docker with green CI |
 | 6 | L1: NumPy, array thinking, broadcasting | Vectorisation exercises done |
-| 7 | L1: Pandas, joins, reshaping **+ L1 capstone** | `sci-core` benchmarks green |
+| 7 | L1: Pandas, Polars, DuckDB, Spark **+ L1 capstone** | `sci-core` benchmarks green |
 | 8 | L2: linear algebra I–II | PCA derived and implemented |
-| 9 | L2: calculus, matrix calculus, autodiff | Autodiff engine passes gradient checks |
-| 10 | L2: probability, statistics, optimisation | Optimisers compared on a loss surface |
-| 11 | L2: information theory **+ L2 capstone** | `maths-engine` complete |
-| 12 | L3: distributions, sampling, CLT | Distribution and CLT study done |
-| 13 | L3: estimation, hypothesis testing, power | Power calculator validated |
-| 14 | L3: regression inference, causality | Regression diagnostics report |
-| 15 | L3: simulation **+ L3 capstone** | `stats-infer` coverage verified |
-| 16 | Phase capstone and defence | `foundations-lab` passes rubric |
+| 9 | L2: calculus, matrix calculus, autodiff, probability & CLT | Autodiff engine passes gradient checks |
+| 10 | L2: optimisation, information theory **+ L2 capstone** | `maths-engine` complete |
+| 11 | L3: distributions, sampling, CLT | Distribution and CLT study done |
+| 12 | L3: estimation, hypothesis testing, power | Power calculator validated |
+| 13 | L3: regression inference, causality | Regression diagnostics report |
+| 14 | L3: Bayesian modelling, simulation **+ L3 capstone** | `stats-infer` coverage verified |
+| 15–16 | Phase capstone and defence | `foundations-lab` passes rubric |
 
 > If you are working and studying, stretch this to 20–24 weeks. The ordering matters; the calendar does not.
 

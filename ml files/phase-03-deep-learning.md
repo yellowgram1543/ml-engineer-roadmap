@@ -13,7 +13,7 @@
 | **Phase** | 3 — Deep Learning |
 | **Levels** | L7 · L8 · L9 |
 | **Difficulty** | Intermediate → Advanced |
-| **Suggested duration** | 12–16 weeks at 2–3 hours/day |
+| **Suggested duration** | 13–17 weeks (~3–4 months) at 15–18 hours/week |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Main frameworks** | PyTorch, `torch.autograd`, `einops`, Weights & Biases / MLflow, Hugging Face `transformers` (late L9) |
 | **Compute** | One GPU strongly recommended (Colab/Kaggle free tiers are enough for every project here) |
@@ -51,7 +51,7 @@
 | [Bridge](#prerequisite-bridge--pytorch-readiness) | PyTorch readiness (entry gate) | P.1 – P.5 | 3–5 days | `torch-warmup` — a working training loop you can explain |
 | [L7](#level-7--neural-networks-from-first-principles) | Neural Networks from First Principles | 7.1 – 7.11 | 4–5 weeks | `mlp-lab` — MLP from scratch + PyTorch parity |
 | [L8](#level-8--optimization-and-training-dynamics) | Optimization and Training Dynamics | 8.1 – 8.11 | 4–5 weeks | `dynamics-lab` — optimiser and stability ablation study |
-| [L9](#level-9--deep-learning-architectures) | Deep Learning Architectures | 9.1 – 9.11 | 4–6 weeks | `arch-zoo` — five architectures, one task, one comparison |
+| [L9](#level-9--deep-learning-architectures) | Deep Learning Architectures | 9.1 – 9.11 | 5–6 weeks | `arch-zoo` — five architectures, one task, one comparison |
 | [Phase capstone](#phase-3-capstone--deep-learning-bench) | Integration project | — | 1–2 weeks | `deep-bench` benchmark suite |
 
 ---
@@ -786,6 +786,7 @@ mlp-lab/
 | **Understanding** | README explains every line of the backward pass |
 | **Honesty** | Bugs found and documented, not hidden |
 | **Reproducibility** | One command reproduces every table |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 7 is complete when both implementations train to target, the parity table is green, and you can derive the backward pass from memory.
 
@@ -1523,6 +1524,7 @@ dynamics-lab/
 | **Efficiency** | Speed and memory measured with a profiler |
 | **Decision** | A clear recommendation with trade-offs |
 | **Reproducibility** | Metadata sufficient to rebuild every run |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 8 is complete when you can predict, before running, how an optimiser or schedule change will affect a given training run — and then verify the prediction.
 
@@ -1624,7 +1626,7 @@ dynamics-lab/
 |---|---|
 | **Level** | 9 — Deep Learning Architectures |
 | **Difficulty** | Advanced |
-| **Suggested duration** | 4–6 weeks |
+| **Suggested duration** | 5–6 weeks |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Core tools** | PyTorch, `torchvision`, `timm`, `einops`, Hugging Face `transformers`, `torch.profiler` |
 | **Main project** | **`arch-zoo`** — five architectures, one task, one controlled comparison |
@@ -1803,6 +1805,23 @@ $$
 - Build a small seq2seq model with attention and visualise the alignment matrix.
 - Show the fixed-vector bottleneck by measuring quality versus source length.
 
+---
+
+### Module 9.3.4 — State-space models
+
+- Linear state-space layers and the recurrence/convolution duality.
+- S4-style structured state spaces and why they handle long sequences in linear time.
+- Selective state spaces (Mamba): input-dependent parameters and hardware-aware scans.
+- Hybrid attention + SSM models and where each wins.
+- Inference memory: constant state versus a growing KV cache.
+
+**Practice tasks**
+
+- Implement a minimal diagonal linear SSM layer and verify the recurrent and convolutional forms give identical outputs.
+- Compare a small SSM and a small transformer on a long-sequence copy task; report accuracy and inference memory.
+
+---
+
 > **Module completion gate (9.3).** You can explain when recurrence is the right choice and demonstrate its limits on long sequences.
 
 ---
@@ -1908,6 +1927,27 @@ $$
 
 - Compute KV-cache memory for a 7B model at 4k and 32k context, and compare with the weights.
 - Benchmark sliding-window versus full attention on a long-sequence task.
+
+---
+
+### Module 9.4.6 — Mixture of Experts
+
+- Sparse MoE layers: experts, router, and top-k gating.
+- Load-balancing auxiliary losses and router collapse.
+- Capacity factor, token dropping, and expert parallelism.
+- Total versus active parameters: why MoE changes the compute–quality trade-off.
+- Serving cost: memory for all experts, compute for the active ones.
+
+$$
+y=\sum_{i\in\text{TopK}(g(x))} g_i(x)\,E_i(x),\qquad g(x)=\operatorname{softmax}(W_g x)
+$$
+
+**Practice tasks**
+
+- Replace the FFN in a small transformer with a 4-expert top-2 MoE; report quality at equal active compute.
+- Disable the load-balancing loss and show router collapse in the expert-usage histogram.
+
+---
 
 > **Module completion gate (9.4).** You can implement a transformer block from memory, explain every matrix dimension, and state its memory cost at inference.
 
@@ -2033,6 +2073,8 @@ $$
 - The Chinchilla correction: most models were data-starved.
 - Inference-optimal scaling: smaller models trained longer win at serving time.
 - Extrapolating from small runs responsibly.
+- Compute-optimal training (Chinchilla): training compute C ≈ 6ND and the roughly 20 tokens-per-parameter rule of thumb.
+- Why modern models are often trained far past compute-optimal: inference cost dominates over the model's lifetime.
 
 $$
 L(N,D)\approx\frac{a}{N^{\alpha}}+\frac{b}{D^{\beta}}+L_\infty
@@ -2278,6 +2320,7 @@ arch-zoo/
 - Add a scaling study: three sizes of the winning family.
 - Serve the compressed model behind an API and load-test it.
 - Compare against a strong tabular baseline if your task permits.
+- Include an MoE or SSM variant in the architecture zoo.
 
 ### E. Acceptance criteria
 
@@ -2289,6 +2332,7 @@ arch-zoo/
 | **Compression** | A real trade-off curve, not a single point |
 | **Decision** | A recommendation with rejected alternatives and reasons |
 | **Documentation** | Model card sufficient for a stranger to decide usage |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 9 is complete when you can defend your architecture choice against a cheaper and a stronger alternative, with numbers from your own runs.
 
@@ -2312,6 +2356,7 @@ arch-zoo/
 - What is teacher forcing, and what bias does it introduce?
 - When is an RNN a better choice than a transformer?
 - What is the fixed-vector bottleneck in seq2seq?
+- How does a state-space model's inference memory compare with a transformer's KV cache on long sequences?
 
 ### C. Transformers
 
@@ -2322,6 +2367,7 @@ arch-zoo/
 - What is the KV cache, and how much memory does it use?
 - Why is FlashAttention faster if it computes the same thing?
 - When would you choose encoder-only over decoder-only?
+- In a Mixture-of-Experts model, what is the difference between total parameters and active parameters, and why does router collapse happen?
 
 ### D. Generative and graph models
 
@@ -2340,6 +2386,7 @@ arch-zoo/
 - How would you fairly compare two architectures?
 - What goes in a model card?
 - Your model must run in 50 ms on CPU. What do you do, in order?
+- What does the Chinchilla scaling rule ($C \approx 6ND$) recommend, and why do modern models often train far past compute-optimal?
 
 ### Interview readiness standard
 
@@ -2363,6 +2410,7 @@ arch-zoo/
 - I can implement message passing for graphs.
 - I can estimate parameter count, memory, and KV-cache size.
 - I can compress a model with quantisation, pruning, and distillation.
+- I can explain state-space models (Mamba), sparse Mixture-of-Experts routing, and compute-optimal versus inference-optimal scaling.
 
 ### Practical skills
 
@@ -2458,6 +2506,7 @@ deep-bench/
 | **Efficiency** | Latency estimated | Latency and memory measured | Compression trade-off curve plus serving benchmark |
 | **Interpretation** | Tables only | Tables with a paragraph | Mechanism explained, prediction verified |
 | **Communication** | Notebook dump | Clear report | Model card and memo a stranger can act on |
+| **Shipped** | Private or laptop-only | Public repo with README per 17.3 template, Dockerfile, CI green | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo |
 
 **Pass mark.** At least 3 in every dimension, with **Experimental control** and **Interpretation** at 4 or above.
 
@@ -2516,6 +2565,7 @@ Complete this before starting Phase 4 (Advanced ML and Research).
 - [ ] I have induced and fixed a training instability, and documented the mechanism.
 - [ ] I have measured latency percentiles, not just accuracy.
 - [ ] I have written a model card for a model I trained.
+- [ ] Every capstone in this phase is public, with a README and a 300-word write-up of what you learned (this feeds Level 17 directly).
 
 ## The self-honesty test
 
@@ -2572,8 +2622,10 @@ Answer these out loud, without notes. If any answer takes more than 60 seconds, 
 | GNN update | $h_v^{(k)}=\sigma\!\left(W\cdot\mathrm{AGG}(\{h_u^{(k-1)}\})\right)$ |
 | Distillation | $(1-\alpha)\mathcal{L}_{\text{CE}}+\alpha T^2\mathcal{L}_{\text{KL}}$ |
 | Scaling law | $L(N,D)\approx aN^{-\alpha}+bD^{-\beta}+L_\infty$ |
+| Compute-optimal (Chinchilla) | $C \approx 6ND$ ($\approx 20$ tokens per parameter) |
+| Sparse Mixture of Experts | $y=\sum_{i\in\text{TopK}(g(x))} g_i(x)\,E_i(x),\ g(x)=\operatorname{softmax}(W_g x)$ |
 
-## B. Twelve-week schedule
+## B. Thirteen-week schedule
 
 > Assumes the **PyTorch readiness bridge** is finished before week 1. Starting cold? Add 3–5 days and shift the schedule right; do not compress the bridge into week 1.
 
@@ -2587,10 +2639,11 @@ Answer these out loud, without notes. If any answer takes more than 60 seconds, 
 | 6 | L8: adaptive optimisers, schedules, range tests | Best LR found by measurement |
 | 7 | L8: normalisation, gradient pathologies, stability | Unstable run fixed and explained |
 | 8 | L8: mixed precision, distributed **+ L8 capstone** | `dynamics-lab` report complete |
-| 9 | L9: CNNs, backbones, sequence models | CNN and RNN trained and compared |
-| 10 | L9: attention and transformers from scratch | Transformer block matches reference |
-| 11 | L9: generative architectures, GNNs, scaling | Generative model trained |
-| 12 | L9: compression, fair comparison **+ L9 capstone + phase capstone** | `arch-zoo` and `deep-bench` complete |
+| 9 | L9: CNNs, backbones, sequence models & SSMs | CNN, RNN, and SSM compared |
+| 10 | L9: attention, transformers & Mixture of Experts | Transformer & MoE block match reference |
+| 11 | L9: generative architectures, GNNs, Chinchilla scaling | Generative model trained |
+| 12 | L9: compression, fair comparison **+ L9 capstone** | `arch-zoo` complete |
+| 13 | Phase capstone and defence | `deep-bench` passes rubric |
 
 > Compute-poor? Train on Fashion-MNIST and TinyStories-scale text. The lessons and the acceptance targets are identical at small scale; only the wall clock changes.
 

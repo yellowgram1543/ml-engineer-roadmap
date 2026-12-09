@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "parse": "node scripts/parse-roadmap.mjs && node scripts/parse-dsa-roadmap.mjs && node scripts/parse-korean-roadmap.mjs",
+    "migrate-ids": "node scripts/build-id-migration.mjs",
     "dev": "npm run parse && vite",
     "build": "npm run parse && tsc -b && vite build",
     "lint": "eslint .",

@@ -13,7 +13,7 @@
 | **Phase** | 2 — Core ML |
 | **Levels** | L4 · L5 · L6 |
 | **Difficulty** | Intermediate |
-| **Suggested duration** | 10–14 weeks at 2–3 hours/day |
+| **Suggested duration** | 11–15 weeks (~2.5–3.5 months) at 15–18 hours/week |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Main libraries** | scikit-learn, Pandas, Polars, XGBoost, LightGBM, CatBoost, SHAP, Optuna, statsmodels |
 | **Capstone projects** | 3 level capstones + 1 phase capstone |
@@ -530,6 +530,8 @@ $$
 - Sampling bias and who is missing from the data.
 - Proxy variables that encode protected attributes.
 - Documentation: datasheets for datasets and data cards.
+- Differential privacy: the ε budget, the Laplace and Gaussian mechanisms, and DP-SGD at a conceptual level.
+- Federated learning: FedAvg, non-IID clients, and what it does and does not protect.
 
 $$
 k\text{-anonymity: every record indistinguishable from at least }k-1\text{ others on quasi-identifiers}
@@ -540,6 +542,7 @@ $$
 - Identify the quasi-identifiers in a dataset and demonstrate a re-identification risk.
 - Write a data card: source, collection, consent, known gaps, and intended use.
 - Propose a deletion workflow that reaches the model and its cached features.
+- Release a differentially private count with the Laplace mechanism at three ε values; plot the error.
 
 > **Module completion gate (4.10).** You can state, in writing, what data you may use, for what purpose, and what you must delete on request.
 
@@ -645,6 +648,7 @@ feature-forge/
 | **Measured value** | Each feature group's lift is reported with intervals |
 | **Documentation** | Feature dictionary and data card complete |
 | **Maintainability** | Config-driven, typed, tested, and readable by a teammate |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 4 is complete when the feature matrix can be regenerated bit-for-bit from the config and raw data, and the leakage audit is signed off.
 
@@ -1142,6 +1146,41 @@ $$
 
 ---
 
+### Module 5.6.4 — Gaussian mixtures and the EM algorithm
+
+- Mixture models as soft clustering; how they relate to k-means.
+- The EM algorithm: E-step responsibilities, M-step parameter updates, monotone likelihood increase.
+- Covariance types, initialisation, and local optima.
+- Choosing the number of components with BIC/AIC.
+- EM as a general recipe for missing or latent data.
+
+$$
+\gamma_{ik}=\frac{\pi_k\,\mathcal N(x_i\mid\mu_k,\Sigma_k)}{\sum_j \pi_j\,\mathcal N(x_i\mid\mu_j,\Sigma_j)},\qquad
+\mu_k=\frac{\sum_i\gamma_{ik}x_i}{\sum_i\gamma_{ik}}
+$$
+
+**Practice tasks**
+
+- Implement EM for a 1-D and a 2-D GMM in NumPy and match `sklearn.mixture.GaussianMixture`.
+- Plot the log-likelihood per iteration and show two different local optima from different seeds.
+
+---
+
+### Module 5.6.5 — Hidden Markov models and state-space filtering
+
+- Hidden states, transition and emission matrices.
+- The forward–backward algorithm and Viterbi decoding.
+- Baum–Welch as EM for HMMs.
+- The Kalman filter as the linear-Gaussian state-space model; predict and update steps.
+- Where these still win: small data, interpretability, sensor and finance signals.
+
+**Practice tasks**
+
+- Implement Viterbi for a weather/activity HMM and verify it against brute-force enumeration on short sequences.
+- Track a noisy 1-D signal with a Kalman filter and compare its error with a moving average.
+
+---
+
 > **Module completion gate (5.6).** You can cluster, reduce, or detect anomalies with a method you can justify, and show the result is stable and useful.
 
 ---
@@ -1194,6 +1233,7 @@ $$
 - Watch the interaction between learning rate and tree count.
 - Know when tuning has hit diminishing returns.
 - Log every trial with config, score, and runtime.
+- AutoML tools (AutoGluon, FLAML): use them as a strong baseline to beat, not as a substitute for understanding the problem.
 
 > **Module completion gate (5.7).** You can run a search with a documented protocol and report an unbiased score from nested validation.
 
@@ -1396,7 +1436,6 @@ tabular-arena/
 - Compare against a small MLP using the same features.
 - Add conformal prediction intervals or prediction sets.
 - Quantify the cost of dropping the five most important features.
-- Serve the final model behind a minimal API with latency measurement.
 
 ### E. Acceptance criteria
 
@@ -1408,7 +1447,9 @@ tabular-arena/
 | **Calibration** | ECE and reliability diagram reported before and after calibration |
 | **Interpretation** | Two global methods, five local explanations, one caveat |
 | **Decision layer** | Threshold from costs; expected value per 1,000 cases with interval |
+| **Serving** | Final model served behind a minimal API with latency measurement |
 | **Communication** | One-page memo with rejection reasons for the other models |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 5 is complete when your chosen model beats the baseline on an untouched split, its probabilities are calibrated, and you can defend the choice against two alternatives.
 
@@ -1443,6 +1484,9 @@ tabular-arena/
 - Grid, random, or Bayesian search — how do you choose and why?
 - How do you decide when to stop tuning?
 - What would make you choose a simpler model despite a lower score?
+- Why is EM guaranteed to never decrease the log-likelihood, and why can it still land in a poor local optimum?
+- How does a Gaussian mixture model differ from k-means, and when does each fail?
+- What is the difference between the forward–backward algorithm and Viterbi decoding in an HMM?
 
 ### D. Calibration and interpretation
 
@@ -1482,6 +1526,7 @@ tabular-arena/
 - I can cluster, reduce dimensions, and detect anomalies with justified choices.
 - I understand hyperparameter search and nested validation.
 - I can calibrate probabilities and explain the limits of interpretation.
+- I can fit Gaussian mixtures with EM and apply HMMs (Viterbi, forward–backward) and Kalman filters to latent-state sequences.
 
 ### Practical skills
 
@@ -1580,6 +1625,27 @@ $$
 
 - Compute the effective sample size for a dataset with 100 users and 50 rows per user.
 - Show how the variance of an AUC estimate grows as positive-class count shrinks.
+
+---
+
+### Module 6.1.4 — Learning theory essentials
+
+- The PAC framework: what "probably approximately correct" promises.
+- VC dimension and shattering; why capacity, not parameter count, controls generalisation.
+- Generalisation bounds and why they are loose for deep networks (link forward to 8.8).
+- Concentration for evaluation: Hoeffding's inequality and how big a test set must be.
+- Rademacher complexity at a conceptual level.
+
+$$
+P\big(|\hat R_n - R| > \epsilon\big)\le 2e^{-2n\epsilon^2}
+\quad\Rightarrow\quad
+n \ge \frac{\ln(2/\delta)}{2\epsilon^2}
+$$
+
+**Practice tasks**
+
+- Compute the test-set size needed to estimate accuracy within ±1% at 95% confidence, and check it by simulation.
+- Show that a linear classifier in 2-D shatters 3 points but not 4.
 
 ---
 
@@ -2061,6 +2127,7 @@ eval-forge/
 | **Uncertainty** | Conformal coverage demonstrated, not assumed |
 | **Communication** | Executive summary a non-specialist can act on |
 | **Reproducibility** | One command regenerates every number in the dossier |
+| **Shipped** | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo where the project has a model |
 
 > Level 6 is complete when a skeptical reviewer can read your protocol, rerun your harness, and arrive at the same conclusion with the same uncertainty.
 
@@ -2094,6 +2161,8 @@ eval-forge/
 - When does more data stop helping?
 - What is double descent, and does it change how you should work?
 - Why can a model with lower training error generalise worse?
+- What is VC dimension, and why are classical generalisation bounds loose for deep neural networks?
+- How does Hoeffding's inequality determine the test-set size needed to estimate accuracy within a target margin?
 
 ### D. Comparison and error analysis
 
@@ -2135,6 +2204,7 @@ eval-forge/
 - I can build an error taxonomy and evaluate slices.
 - I can attach calibrated uncertainty to predictions.
 - I understand why offline evaluation does not guarantee online success.
+- I can explain PAC learning, VC dimension, and Hoeffding's inequality for test-set sizing.
 
 ### Practical skills
 
@@ -2220,6 +2290,7 @@ raw data ─► validate ─► clean/dedup ─► features ─► pipeline (fit
 | **Error analysis** | Anecdotes | Taxonomy with counts | Taxonomy → hypothesis → measured fix |
 | **Decision layer** | None | Threshold chosen | Cost matrix, expected value, sensitivity analysis |
 | **Communication** | Notebook dump | Clear README | Memo that changes a decision, with caveats stated |
+| **Shipped** | Private or laptop-only | Public repo with README per 17.3 template, Dockerfile, CI green | Public repo with README per 17.3 template, Dockerfile, CI green; served behind an API or demo |
 
 **Pass mark.** At least 3 in every dimension, with **Evaluation** and **Decision layer** at 4 or above.
 
@@ -2276,6 +2347,7 @@ Complete this before starting Phase 3 (Deep Learning).
 - [ ] Every headline number in my reports has an interval and an $n$.
 - [ ] I have read at least 100 model errors and written a taxonomy.
 - [ ] I have written a decision memo a non-specialist could act on.
+- [ ] Every capstone in this phase is public, with a README and a 300-word write-up of what you learned (this feeds Level 17 directly).
 
 ## The self-honesty test
 
@@ -2328,6 +2400,8 @@ Answer these out loud, without notes. If any answer takes more than 60 seconds, 
 | Bias–variance | $\mathbb{E}[(y-\hat f)^2]=\text{bias}^2+\text{variance}+\sigma^2$ |
 | Effective $n$ (clustered) | $n_{\text{eff}}\approx\frac{n}{1+(m-1)\rho}$ |
 | Conformal quantile | $\hat q$ at level $\lceil (n+1)(1-\alpha)\rceil/n$ |
+| GMM responsibilities (EM) | $\gamma_{ik}=\frac{\pi_k\,\mathcal N(x_i\mid\mu_k,\Sigma_k)}{\sum_j \pi_j\,\mathcal N(x_i\mid\mu_j,\Sigma_j)}$ |
+| Hoeffding bound | $P(\lvert\hat R_n - R\rvert > \epsilon)\le 2e^{-2n\epsilon^2} \Rightarrow n \ge \frac{\ln(2/\delta)}{2\epsilon^2}$ |
 
 ## B. Twelve-week schedule
 
@@ -2339,7 +2413,7 @@ Answer these out loud, without notes. If any answer takes more than 60 seconds, 
 | 4 | L4: leakage audit, imbalance, versioning **+ L4 capstone** | `feature-forge` signed off |
 | 5 | L5: framing, baselines, linear models, regularisation | Baseline table with intervals |
 | 6 | L5: trees, forests, boosting, libraries | Boosted model beats baseline |
-| 7 | L5: unsupervised methods, tuning, nested CV | Unbiased tuned score |
+| 7 | L5: unsupervised methods (GMM/EM, HMMs, Kalman), tuning, nested CV | Unbiased tuned score |
 | 8 | L5: model selection, interpretation, calibration **+ L5 capstone** | `tabular-arena` complete |
 | 9 | L6: generalization, splits, metrics | Protocol frozen in Git |
 | 10 | L6: comparison tests, slice analysis, error taxonomy | Slice table + taxonomy |
