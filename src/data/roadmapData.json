@@ -4,11 +4,11 @@
     "subtitle": "19 levels across 7 phases — from software fundamentals to research & production",
     "totalPhases": 7,
     "totalLevels": 20,
-    "totalSections": 190,
-    "totalModules": 425,
-    "totalCheckables": 4232,
+    "totalSections": 191,
+    "totalModules": 429,
+    "totalCheckables": 4267,
     "totalProjects": 26,
-    "totalQuestions": 546
+    "totalQuestions": 551
   },
   "phases": [
     {
@@ -9965,9 +9965,9 @@
           "duration": "5–6 weeks",
           "difficulty": "Advanced",
           "mainProject": "**`foundation-suite`** — an applied NLP assistant and an applied vision/VLM pipeline, both with eval suites and cost models",
-          "totalSections": 11,
-          "totalModules": 28,
-          "checkableCount": 256,
+          "totalSections": 12,
+          "totalModules": 32,
+          "checkableCount": 291,
           "checkableIds": [
             "level-13-sec-13-1-13-1-1-task-taxonomy-and-cheap-baselines-item-1",
             "level-13-sec-13-1-13-1-1-task-taxonomy-and-cheap-baselines-item-2",
@@ -10049,6 +10049,7 @@
             "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-5",
             "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-6",
             "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-7",
+            "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-8",
             "level-13-sec-13-4-13-4-3-preference-optimisation-item-1",
             "level-13-sec-13-4-13-4-3-preference-optimisation-item-2",
             "level-13-sec-13-4-13-4-3-preference-optimisation-item-3",
@@ -10160,6 +10161,9 @@
             "level-13-sec-13-10-13-10-1-latency-and-throughput-item-5",
             "level-13-sec-13-10-13-10-1-latency-and-throughput-item-6",
             "level-13-sec-13-10-13-10-1-latency-and-throughput-item-7",
+            "level-13-sec-13-10-13-10-1-latency-and-throughput-item-8",
+            "level-13-sec-13-10-13-10-1-latency-and-throughput-item-9",
+            "level-13-sec-13-10-13-10-1-latency-and-throughput-item-10",
             "level-13-sec-13-10-13-10-2-cost-engineering-item-1",
             "level-13-sec-13-10-13-10-2-cost-engineering-item-2",
             "level-13-sec-13-10-13-10-2-cost-engineering-item-3",
@@ -10184,9 +10188,38 @@
             "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-6",
             "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-7",
             "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-8",
+            "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-9",
             "level-13-sec-13-11-practice-practice-tasks-item-1",
             "level-13-sec-13-11-practice-practice-tasks-item-2",
             "level-13-sec-13-11-practice-practice-tasks-gate-3",
+            "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-1",
+            "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-2",
+            "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-3",
+            "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-4",
+            "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-5",
+            "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-6",
+            "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-7",
+            "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-1",
+            "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-2",
+            "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-3",
+            "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-4",
+            "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-5",
+            "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-6",
+            "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-7",
+            "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-1",
+            "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-2",
+            "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-3",
+            "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-4",
+            "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-5",
+            "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-6",
+            "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-7",
+            "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-1",
+            "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-2",
+            "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-3",
+            "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-4",
+            "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-5",
+            "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-6",
+            "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-gate-7",
             "level-13-cap-a-functional-requirements-item-1",
             "level-13-cap-a-functional-requirements-item-2",
             "level-13-cap-a-functional-requirements-item-3",
@@ -10207,6 +10240,7 @@
             "level-13-cap-d-stretch-goals-item-3",
             "level-13-cap-d-stretch-goals-item-4",
             "level-13-cap-d-stretch-goals-item-5",
+            "level-13-cap-d-stretch-goals-item-6",
             "level-13-cap-e-acceptance-criteria-gate-1",
             "level-13-assess-knowledge-item-1",
             "level-13-assess-knowledge-item-2",
@@ -10216,6 +10250,7 @@
             "level-13-assess-knowledge-item-6",
             "level-13-assess-knowledge-item-7",
             "level-13-assess-knowledge-item-8",
+            "level-13-assess-knowledge-item-9",
             "level-13-assess-practical-skills-item-1",
             "level-13-assess-practical-skills-item-2",
             "level-13-assess-practical-skills-item-3",
@@ -10700,6 +10735,10 @@
                   {
                     "id": "phase-5-assessment-knowledge-checklist-item-7",
                     "text": "I can red-team and document residual risk."
+                  },
+                  {
+                    "id": "phase-5-assessment-knowledge-checklist-item-8",
+                    "text": "I can pretrain a small LLM end to end, run RLVR/GRPO post-training, and measure test-time compute cost per correct answer."
                   }
                 ]
               },
@@ -10714,35 +10753,35 @@
                 "groupType": "study",
                 "items": [
                   {
-                    "id": "phase-5-assessment-knowledge-checklist-item-8",
+                    "id": "phase-5-assessment-knowledge-checklist-item-9",
                     "text": "I can state my specialisation and its three open problems."
                   },
                   {
-                    "id": "phase-5-assessment-knowledge-checklist-item-9",
+                    "id": "phase-5-assessment-knowledge-checklist-item-10",
                     "text": "I know my subfield's datasets, baselines, metrics, and people."
                   },
                   {
-                    "id": "phase-5-assessment-knowledge-checklist-item-10",
+                    "id": "phase-5-assessment-knowledge-checklist-item-11",
                     "text": "I can scope a contribution to a fixed budget with kill criteria."
                   },
                   {
-                    "id": "phase-5-assessment-knowledge-checklist-item-11",
+                    "id": "phase-5-assessment-knowledge-checklist-item-12",
                     "text": "I can build and document a dataset or benchmark responsibly."
                   },
                   {
-                    "id": "phase-5-assessment-knowledge-checklist-item-12",
+                    "id": "phase-5-assessment-knowledge-checklist-item-13",
                     "text": "I can run a research programme with a decision log."
                   },
                   {
-                    "id": "phase-5-assessment-knowledge-checklist-item-13",
+                    "id": "phase-5-assessment-knowledge-checklist-item-14",
                     "text": "I can write a workshop-quality paper and give a 10-minute talk."
                   },
                   {
-                    "id": "phase-5-assessment-knowledge-checklist-item-14",
+                    "id": "phase-5-assessment-knowledge-checklist-item-15",
                     "text": "I can release artefacts others can use."
                   },
                   {
-                    "id": "phase-5-assessment-knowledge-checklist-item-15",
+                    "id": "phase-5-assessment-knowledge-checklist-item-16",
                     "text": "I have a sustainable system for staying current."
                   }
                 ]
@@ -10862,6 +10901,7 @@
           "phase-5-assessment-knowledge-checklist-item-13",
           "phase-5-assessment-knowledge-checklist-item-14",
           "phase-5-assessment-knowledge-checklist-item-15",
+          "phase-5-assessment-knowledge-checklist-item-16",
           "phase-5-assessment-practical-checklist-item-1",
           "phase-5-assessment-practical-checklist-item-2",
           "phase-5-assessment-practical-checklist-item-3",
@@ -10971,6 +11011,10 @@
                     [
                       "Scope",
                       "question value / (compute × time)"
+                    ],
+                    [
+                      "GRPO advantage",
+                      "$A_i=\\dfrac{r_i-\\operatorname{mean}(r_1,\\dots,r_G)}{\\operatorname{std}(r_1,\\dots,r_G)}$ ($G$ samples per prompt)"
                     ]
                   ]
                 }
@@ -11009,7 +11053,7 @@
                     ],
                     [
                       "5",
-                      "L13: SFT, LoRA, QLoRA",
+                      "L13: SFT, LoRA, QLoRA & model merging",
                       "Adaptation delta measured"
                     ],
                     [
@@ -11034,56 +11078,66 @@
                     ],
                     [
                       "10",
-                      "L13: generative media, serving, cost, safety **+ L13 capstone**",
-                      "`foundation-suite` complete"
+                      "L13: generative media, serving (speculative decoding, vLLM), cost & safety",
+                      "Red-team & serving latency benchmark"
                     ],
                     [
                       "11",
+                      "L13: pretraining a small GPT & post-training RL (RLHF, GRPO, RLVR)",
+                      "Small GPT pretrained; GRPO delta measured"
+                    ],
+                    [
+                      "12",
+                      "L13: reasoning models, test-time compute & synthetic data **+ L13 capstone**",
+                      "`foundation-suite` complete"
+                    ],
+                    [
+                      "13",
                       "L14: specialisation choice, literature map",
                       "40-paper map and gap analysis"
                     ],
                     [
-                      "12",
+                      "14",
                       "L14: scoping, pre-registration, data plan",
                       "Abstract written before experiments"
                     ],
                     [
-                      "13",
+                      "15",
                       "L14: first experiment block",
                       "Week-one decision log"
                     ],
                     [
-                      "14",
+                      "16",
                       "L14: main experiment block",
                       "Main table with intervals"
                     ],
                     [
-                      "15",
+                      "17",
                       "L14: ablations and controls",
                       "Ablation table complete"
                     ],
                     [
-                      "16",
+                      "18",
                       "L14: failure analysis, negative results",
                       "Failure taxonomy and null result"
                     ],
                     [
-                      "17",
+                      "19",
                       "L14: paper drafting",
                       "Full draft reviewed by two peers"
                     ],
                     [
-                      "18",
+                      "20",
                       "L14: artefacts and release",
                       "Reproducible release live"
                     ],
                     [
-                      "19",
+                      "21",
                       "L14: talk, visibility, feedback **+ L14 capstone**",
                       "Thesis published"
                     ],
                     [
-                      "20",
+                      "22",
                       "Phase capstone integration and defence",
                       "Public mini-thesis complete"
                     ]
@@ -11320,6 +11374,7 @@
         "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-5",
         "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-6",
         "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-7",
+        "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-8",
         "level-13-sec-13-4-13-4-3-preference-optimisation-item-1",
         "level-13-sec-13-4-13-4-3-preference-optimisation-item-2",
         "level-13-sec-13-4-13-4-3-preference-optimisation-item-3",
@@ -11431,6 +11486,9 @@
         "level-13-sec-13-10-13-10-1-latency-and-throughput-item-5",
         "level-13-sec-13-10-13-10-1-latency-and-throughput-item-6",
         "level-13-sec-13-10-13-10-1-latency-and-throughput-item-7",
+        "level-13-sec-13-10-13-10-1-latency-and-throughput-item-8",
+        "level-13-sec-13-10-13-10-1-latency-and-throughput-item-9",
+        "level-13-sec-13-10-13-10-1-latency-and-throughput-item-10",
         "level-13-sec-13-10-13-10-2-cost-engineering-item-1",
         "level-13-sec-13-10-13-10-2-cost-engineering-item-2",
         "level-13-sec-13-10-13-10-2-cost-engineering-item-3",
@@ -11455,9 +11513,38 @@
         "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-6",
         "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-7",
         "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-8",
+        "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-9",
         "level-13-sec-13-11-practice-practice-tasks-item-1",
         "level-13-sec-13-11-practice-practice-tasks-item-2",
         "level-13-sec-13-11-practice-practice-tasks-gate-3",
+        "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-1",
+        "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-2",
+        "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-3",
+        "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-4",
+        "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-5",
+        "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-6",
+        "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-7",
+        "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-1",
+        "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-2",
+        "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-3",
+        "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-4",
+        "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-5",
+        "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-6",
+        "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-7",
+        "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-1",
+        "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-2",
+        "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-3",
+        "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-4",
+        "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-5",
+        "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-6",
+        "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-7",
+        "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-1",
+        "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-2",
+        "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-3",
+        "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-4",
+        "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-5",
+        "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-6",
+        "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-gate-7",
         "level-13-cap-a-functional-requirements-item-1",
         "level-13-cap-a-functional-requirements-item-2",
         "level-13-cap-a-functional-requirements-item-3",
@@ -11478,6 +11565,7 @@
         "level-13-cap-d-stretch-goals-item-3",
         "level-13-cap-d-stretch-goals-item-4",
         "level-13-cap-d-stretch-goals-item-5",
+        "level-13-cap-d-stretch-goals-item-6",
         "level-13-cap-e-acceptance-criteria-gate-1",
         "level-13-assess-knowledge-item-1",
         "level-13-assess-knowledge-item-2",
@@ -11487,6 +11575,7 @@
         "level-13-assess-knowledge-item-6",
         "level-13-assess-knowledge-item-7",
         "level-13-assess-knowledge-item-8",
+        "level-13-assess-knowledge-item-9",
         "level-13-assess-practical-skills-item-1",
         "level-13-assess-practical-skills-item-2",
         "level-13-assess-practical-skills-item-3",
@@ -11684,6 +11773,7 @@
         "phase-5-assessment-knowledge-checklist-item-13",
         "phase-5-assessment-knowledge-checklist-item-14",
         "phase-5-assessment-knowledge-checklist-item-15",
+        "phase-5-assessment-knowledge-checklist-item-16",
         "phase-5-assessment-practical-checklist-item-1",
         "phase-5-assessment-practical-checklist-item-2",
         "phase-5-assessment-practical-checklist-item-3",
@@ -54839,6 +54929,10 @@
                     {
                       "id": "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-5",
                       "text": "Memory and throughput measurement."
+                    },
+                    {
+                      "id": "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-6",
+                      "text": "Model merging: linear averaging, task arithmetic, and TIES; when merging adapters beats multi-task training."
                     }
                   ]
                 },
@@ -54857,11 +54951,11 @@
                   "groupType": "practice",
                   "items": [
                     {
-                      "id": "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-6",
+                      "id": "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-7",
                       "text": "Fine-tune with LoRA at three ranks and report quality, memory, and time."
                     },
                     {
-                      "id": "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-7",
+                      "id": "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-8",
                       "text": "Merge an adapter and verify output parity with the unmerged model."
                     }
                   ]
@@ -54874,7 +54968,8 @@
                 "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-4",
                 "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-5",
                 "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-6",
-                "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-7"
+                "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-7",
+                "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-8"
               ]
             },
             {
@@ -54967,6 +55062,7 @@
             "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-5",
             "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-6",
             "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-7",
+            "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-8",
             "level-13-sec-13-4-13-4-3-preference-optimisation-item-1",
             "level-13-sec-13-4-13-4-3-preference-optimisation-item-2",
             "level-13-sec-13-4-13-4-3-preference-optimisation-item-3",
@@ -56012,6 +56108,14 @@
                     {
                       "id": "level-13-sec-13-10-13-10-1-latency-and-throughput-item-5",
                       "text": "p50 versus p95: users experience the tail."
+                    },
+                    {
+                      "id": "level-13-sec-13-10-13-10-1-latency-and-throughput-item-6",
+                      "text": "Speculative decoding: a draft model and a verifier, acceptance rate, and when it speeds things up."
+                    },
+                    {
+                      "id": "level-13-sec-13-10-13-10-1-latency-and-throughput-item-7",
+                      "text": "PagedAttention and prefix caching; inference engines (vLLM, SGLang, TensorRT-LLM) and what each optimises."
                     }
                   ]
                 },
@@ -56030,12 +56134,16 @@
                   "groupType": "practice",
                   "items": [
                     {
-                      "id": "level-13-sec-13-10-13-10-1-latency-and-throughput-item-6",
+                      "id": "level-13-sec-13-10-13-10-1-latency-and-throughput-item-8",
                       "text": "Benchmark a served model at three concurrency levels and report p50/p95 latency and throughput."
                     },
                     {
-                      "id": "level-13-sec-13-10-13-10-1-latency-and-throughput-item-7",
+                      "id": "level-13-sec-13-10-13-10-1-latency-and-throughput-item-9",
                       "text": "Show the concurrency at which KV-cache memory forces a batch-size reduction."
+                    },
+                    {
+                      "id": "level-13-sec-13-10-13-10-1-latency-and-throughput-item-10",
+                      "text": "Enable speculative decoding on a served model and report speed-up versus acceptance rate."
                     }
                   ]
                 }
@@ -56047,7 +56155,10 @@
                 "level-13-sec-13-10-13-10-1-latency-and-throughput-item-4",
                 "level-13-sec-13-10-13-10-1-latency-and-throughput-item-5",
                 "level-13-sec-13-10-13-10-1-latency-and-throughput-item-6",
-                "level-13-sec-13-10-13-10-1-latency-and-throughput-item-7"
+                "level-13-sec-13-10-13-10-1-latency-and-throughput-item-7",
+                "level-13-sec-13-10-13-10-1-latency-and-throughput-item-8",
+                "level-13-sec-13-10-13-10-1-latency-and-throughput-item-9",
+                "level-13-sec-13-10-13-10-1-latency-and-throughput-item-10"
               ]
             },
             {
@@ -56201,6 +56312,9 @@
             "level-13-sec-13-10-13-10-1-latency-and-throughput-item-5",
             "level-13-sec-13-10-13-10-1-latency-and-throughput-item-6",
             "level-13-sec-13-10-13-10-1-latency-and-throughput-item-7",
+            "level-13-sec-13-10-13-10-1-latency-and-throughput-item-8",
+            "level-13-sec-13-10-13-10-1-latency-and-throughput-item-9",
+            "level-13-sec-13-10-13-10-1-latency-and-throughput-item-10",
             "level-13-sec-13-10-13-10-2-cost-engineering-item-1",
             "level-13-sec-13-10-13-10-2-cost-engineering-item-2",
             "level-13-sec-13-10-13-10-2-cost-engineering-item-3",
@@ -56266,6 +56380,10 @@
                     {
                       "id": "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-8",
                       "text": "Human oversight requirements for high-stakes decisions."
+                    },
+                    {
+                      "id": "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-9",
+                      "text": "Interpretability for LLMs: linear probes, sparse autoencoders, and circuit-level analysis, plus what they can and cannot show yet."
                     }
                   ]
                 },
@@ -56305,6 +56423,7 @@
                 "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-6",
                 "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-7",
                 "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-8",
+                "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-9",
                 "level-13-sec-13-11-practice-practice-tasks-item-1",
                 "level-13-sec-13-11-practice-practice-tasks-item-2",
                 "level-13-sec-13-11-practice-practice-tasks-gate-3"
@@ -56320,16 +56439,313 @@
             "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-6",
             "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-7",
             "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-8",
+            "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-9",
             "level-13-sec-13-11-practice-practice-tasks-item-1",
             "level-13-sec-13-11-practice-practice-tasks-item-2",
             "level-13-sec-13-11-practice-practice-tasks-gate-3"
+          ]
+        },
+        {
+          "id": "level-13-sec-13-12",
+          "code": "13.12",
+          "title": "Pretraining, Post-Training RL and Reasoning Models",
+          "objective": "Understand how a modern LLM is built end to end, from raw text to a reasoning model, well enough to train a small one and judge claims about big ones.",
+          "modules": [
+            {
+              "id": "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end",
+              "code": "13.12.1",
+              "title": "Pretraining a small GPT end to end",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-1",
+                      "text": "The data pipeline: sourcing, language ID, quality filtering, MinHash deduplication, PII removal, and data mixing."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-2",
+                      "text": "Training a BPE tokenizer and checking its compression on your domain."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-3",
+                      "text": "Compute budgeting with C ≈ 6ND (from 9.7.1) before launching a run."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-4",
+                      "text": "The training recipe: warmup and cosine schedule, gradient clipping, checkpointing, loss-spike handling."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-5",
+                      "text": "Evaluation: validation perplexity plus small downstream benchmarks, with contamination checks."
+                    }
+                  ]
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-6",
+                      "text": "Train a ~10–50M parameter GPT on a deduplicated corpus you build; report loss curves and tokens processed."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-7",
+                      "text": "Train two tokenizers (8k and 32k vocab) and compare compression and final loss at equal compute."
+                    }
+                  ]
+                }
+              ],
+              "checkableIds": [
+                "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-1",
+                "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-2",
+                "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-3",
+                "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-4",
+                "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-5",
+                "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-6",
+                "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-7"
+              ]
+            },
+            {
+              "id": "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms",
+              "code": "13.12.2",
+              "title": "Reinforcement learning for LLMs",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-1",
+                      "text": "The full RLHF pipeline: SFT → reward model → PPO with a KL penalty to the reference model (builds on 11.12)."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-2",
+                      "text": "Reward-model training on pairwise data (Bradley–Terry) and reward-model overoptimisation."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-3",
+                      "text": "GRPO: group-relative advantages with no value network, and why it is cheaper."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-4",
+                      "text": "RL with verifiable rewards (RLVR): maths answers, unit tests, format checks as reward functions."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-5",
+                      "text": "Reward hacking, length bias, and how to detect them in evals."
+                    }
+                  ]
+                },
+                {
+                  "type": "math",
+                  "latex": "A_i=\\frac{r_i-\\operatorname{mean}(r_1,\\dots,r_G)}{\\operatorname{std}(r_1,\\dots,r_G)}\n\\qquad\\text{(GRPO, G samples per prompt)}"
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-6",
+                      "text": "Run GRPO on a small instruct model with a verifiable maths reward; report accuracy before and after on a held-out set."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-7",
+                      "text": "Show one reward-hacking behaviour (e.g. length growth or format gaming) and fix it with a reward or KL change."
+                    }
+                  ]
+                }
+              ],
+              "checkableIds": [
+                "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-1",
+                "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-2",
+                "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-3",
+                "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-4",
+                "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-5",
+                "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-6",
+                "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-7"
+              ]
+            },
+            {
+              "id": "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute",
+              "code": "13.12.3",
+              "title": "Reasoning models and test-time compute",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-1",
+                      "text": "Chain-of-thought as computation; why longer reasoning can help and when it hurts."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-2",
+                      "text": "Sampling-based scaling: self-consistency (majority vote) and best-of-N with a verifier."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-3",
+                      "text": "Outcome versus process reward models."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-4",
+                      "text": "Budget control: capping thinking tokens and measuring accuracy per unit of compute."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-5",
+                      "text": "Evaluating reasoning claims: contamination, answer leakage, and variance across seeds."
+                    }
+                  ]
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-6",
+                      "text": "Plot accuracy versus samples (1, 4, 16, 64) for self-consistency and best-of-N on a maths benchmark."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-7",
+                      "text": "Report cost per correct answer for each strategy and pick the best at a fixed budget."
+                    }
+                  ]
+                }
+              ],
+              "checkableIds": [
+                "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-1",
+                "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-2",
+                "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-3",
+                "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-4",
+                "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-5",
+                "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-6",
+                "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-7"
+              ]
+            },
+            {
+              "id": "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models",
+              "code": "13.12.4",
+              "title": "Synthetic data and distillation from strong models",
+              "kind": "module",
+              "elements": [
+                {
+                  "type": "checklist",
+                  "groupType": "study",
+                  "items": [
+                    {
+                      "id": "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-1",
+                      "text": "Generating instruction and reasoning data with a stronger model; filtering and verification."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-2",
+                      "text": "Distilling reasoning traces into a small model."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-3",
+                      "text": "Diversity, model collapse, and licence or terms-of-use constraints."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-4",
+                      "text": "Measuring whether synthetic data helped, with a held-out human-written eval."
+                    }
+                  ]
+                },
+                {
+                  "type": "subheading",
+                  "variant": "practice",
+                  "title": "Practice tasks",
+                  "subtitle": null
+                },
+                {
+                  "type": "checklist",
+                  "groupType": "practice",
+                  "items": [
+                    {
+                      "id": "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-5",
+                      "text": "Generate 2,000 verified synthetic examples, fine-tune a small model, and compare it with training on 500 human examples."
+                    },
+                    {
+                      "id": "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-6",
+                      "text": "Show a quality drop from unfiltered synthetic data."
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "gate",
+                  "text": "**Module completion gate (13.12).** You can train a small LLM end to end, run RL with a verifiable reward, and measure honestly whether extra test-time compute is worth its cost.",
+                  "checkId": "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-gate-7"
+                }
+              ],
+              "checkableIds": [
+                "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-1",
+                "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-2",
+                "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-3",
+                "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-4",
+                "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-5",
+                "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-6",
+                "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-gate-7"
+              ]
+            }
+          ],
+          "checkableIds": [
+            "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-1",
+            "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-2",
+            "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-3",
+            "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-4",
+            "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-5",
+            "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-6",
+            "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-7",
+            "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-1",
+            "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-2",
+            "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-3",
+            "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-4",
+            "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-5",
+            "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-6",
+            "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-7",
+            "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-1",
+            "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-2",
+            "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-3",
+            "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-4",
+            "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-5",
+            "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-6",
+            "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-7",
+            "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-1",
+            "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-2",
+            "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-3",
+            "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-4",
+            "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-5",
+            "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-6",
+            "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-gate-7"
           ]
         }
       ],
       "capstone": {
         "id": "level-13-capstone",
         "title": "Level 13 Capstone: Foundation Suite",
-        "rawHeading": "13.12 — Level 13 Capstone: Foundation Suite",
+        "rawHeading": "13.13 — Level 13 Capstone: Foundation Suite",
         "subBlocks": [
           {
             "title": "Project: `foundation-suite` — one language system, one vision system, both measured",
@@ -56533,6 +56949,10 @@
                   {
                     "id": "level-13-cap-d-stretch-goals-item-5",
                     "text": "Publish a public demo with a hard cost ceiling per session."
+                  },
+                  {
+                    "id": "level-13-cap-d-stretch-goals-item-6",
+                    "text": "Optional Reasoning track: run a GRPO post-training or test-time compute study (self-consistency vs best-of-N) with a cost-per-correct table."
                   }
                 ]
               }
@@ -56608,6 +57028,7 @@
           "level-13-cap-d-stretch-goals-item-3",
           "level-13-cap-d-stretch-goals-item-4",
           "level-13-cap-d-stretch-goals-item-5",
+          "level-13-cap-d-stretch-goals-item-6",
           "level-13-cap-e-acceptance-criteria-gate-1"
         ]
       },
@@ -56652,6 +57073,13 @@
                 "question": "When is RAG the wrong answer to a knowledge problem?",
                 "category": "Applied NLP and LLMs",
                 "type": "Debugging"
+              },
+              {
+                "id": "level-13-q-6",
+                "number": 6,
+                "question": "How do self-consistency and best-of-N with a verifier trade test-time compute against accuracy, and how do you measure cost per correct answer?",
+                "category": "Applied NLP and LLMs",
+                "type": "Coding"
               }
             ]
           },
@@ -56660,39 +57088,53 @@
             "rawHeading": "B. Adaptation",
             "questions": [
               {
-                "id": "level-13-q-6",
-                "number": 6,
-                "question": "When is fine-tuning better than prompting with retrieval?",
-                "category": "Adaptation",
-                "type": "Concept"
-              },
-              {
                 "id": "level-13-q-7",
                 "number": 7,
-                "question": "Explain LoRA and how rank affects capacity.",
+                "question": "When is fine-tuning better than prompting with retrieval?",
                 "category": "Adaptation",
                 "type": "Concept"
               },
               {
                 "id": "level-13-q-8",
                 "number": 8,
-                "question": "What is QLoRA, and where does its memory saving come from?",
+                "question": "Explain LoRA and how rank affects capacity.",
                 "category": "Adaptation",
                 "type": "Concept"
               },
               {
                 "id": "level-13-q-9",
                 "number": 9,
+                "question": "What is QLoRA, and where does its memory saving come from?",
+                "category": "Adaptation",
+                "type": "Concept"
+              },
+              {
+                "id": "level-13-q-10",
+                "number": 10,
                 "question": "What capability regressions do you check after SFT?",
                 "category": "Adaptation",
                 "type": "Coding"
               },
               {
-                "id": "level-13-q-10",
-                "number": 10,
+                "id": "level-13-q-11",
+                "number": 11,
                 "question": "How do you build and evaluate preference data?",
                 "category": "Adaptation",
                 "type": "Coding"
+              },
+              {
+                "id": "level-13-q-12",
+                "number": 12,
+                "question": "How does GRPO differ from PPO in LLM post-training, and why does removing the value network cut memory and compute?",
+                "category": "Adaptation",
+                "type": "Coding"
+              },
+              {
+                "id": "level-13-q-13",
+                "number": 13,
+                "question": "What is reinforcement learning with verifiable rewards (RLVR), and how do you detect reward hacking or length bias?",
+                "category": "Adaptation",
+                "type": "Concept"
               }
             ]
           },
@@ -56701,36 +57143,36 @@
             "rawHeading": "C. Evaluation",
             "questions": [
               {
-                "id": "level-13-q-11",
-                "number": 11,
-                "question": "How do you calibrate an LLM judge?",
-                "category": "Evaluation",
-                "type": "Concept"
-              },
-              {
-                "id": "level-13-q-12",
-                "number": 12,
-                "question": "What are the main biases in LLM-as-judge, and how do you mitigate them?",
-                "category": "Evaluation",
-                "type": "Concept"
-              },
-              {
-                "id": "level-13-q-13",
-                "number": 13,
-                "question": "How many eval cases do you need, and how do you know your eval is meaningful?",
-                "category": "Evaluation",
-                "type": "Concept"
-              },
-              {
                 "id": "level-13-q-14",
                 "number": 14,
-                "question": "How do you evaluate retrieval separately from generation?",
+                "question": "How do you calibrate an LLM judge?",
                 "category": "Evaluation",
                 "type": "Concept"
               },
               {
                 "id": "level-13-q-15",
                 "number": 15,
+                "question": "What are the main biases in LLM-as-judge, and how do you mitigate them?",
+                "category": "Evaluation",
+                "type": "Concept"
+              },
+              {
+                "id": "level-13-q-16",
+                "number": 16,
+                "question": "How many eval cases do you need, and how do you know your eval is meaningful?",
+                "category": "Evaluation",
+                "type": "Concept"
+              },
+              {
+                "id": "level-13-q-17",
+                "number": 17,
+                "question": "How do you evaluate retrieval separately from generation?",
+                "category": "Evaluation",
+                "type": "Concept"
+              },
+              {
+                "id": "level-13-q-18",
+                "number": 18,
                 "question": "Why is a public benchmark score not evidence for your product?",
                 "category": "Evaluation",
                 "type": "Concept"
@@ -56742,36 +57184,36 @@
             "rawHeading": "D. Vision and multimodality",
             "questions": [
               {
-                "id": "level-13-q-16",
-                "number": 16,
+                "id": "level-13-q-19",
+                "number": 19,
                 "question": "How do you choose between a detector and a segmentation model?",
                 "category": "Vision and multimodality",
                 "type": "Scenario"
               },
               {
-                "id": "level-13-q-17",
-                "number": 17,
+                "id": "level-13-q-20",
+                "number": 20,
                 "question": "What does mAP hide, and what do you report instead?",
                 "category": "Vision and multimodality",
                 "type": "Concept"
               },
               {
-                "id": "level-13-q-18",
-                "number": 18,
+                "id": "level-13-q-21",
+                "number": 21,
                 "question": "Where do VLMs fail, and how do you detect it in production?",
                 "category": "Vision and multimodality",
                 "type": "Debugging"
               },
               {
-                "id": "level-13-q-19",
-                "number": 19,
+                "id": "level-13-q-22",
+                "number": 22,
                 "question": "How do you handle high-resolution documents with a VLM?",
                 "category": "Vision and multimodality",
                 "type": "Concept"
               },
               {
-                "id": "level-13-q-20",
-                "number": 20,
+                "id": "level-13-q-23",
+                "number": 23,
                 "question": "When is OCR plus an LLM better than a VLM?",
                 "category": "Vision and multimodality",
                 "type": "Concept"
@@ -56783,39 +57225,53 @@
             "rawHeading": "E. Serving and safety",
             "questions": [
               {
-                "id": "level-13-q-21",
-                "number": 21,
-                "question": "Walk me through the latency budget of your LLM request.",
-                "category": "Serving and safety",
-                "type": "Concept"
-              },
-              {
-                "id": "level-13-q-22",
-                "number": 22,
-                "question": "How does continuous batching change throughput and p95?",
-                "category": "Serving and safety",
-                "type": "Concept"
-              },
-              {
-                "id": "level-13-q-23",
-                "number": 23,
-                "question": "How do you halve cost without losing quality?",
-                "category": "Serving and safety",
-                "type": "Concept"
-              },
-              {
                 "id": "level-13-q-24",
                 "number": 24,
-                "question": "What is indirect prompt injection, and how do you defend against it?",
+                "question": "Walk me through the latency budget of your LLM request.",
                 "category": "Serving and safety",
                 "type": "Concept"
               },
               {
                 "id": "level-13-q-25",
                 "number": 25,
+                "question": "How does continuous batching change throughput and p95?",
+                "category": "Serving and safety",
+                "type": "Concept"
+              },
+              {
+                "id": "level-13-q-26",
+                "number": 26,
+                "question": "How do you halve cost without losing quality?",
+                "category": "Serving and safety",
+                "type": "Concept"
+              },
+              {
+                "id": "level-13-q-27",
+                "number": 27,
+                "question": "What is indirect prompt injection, and how do you defend against it?",
+                "category": "Serving and safety",
+                "type": "Concept"
+              },
+              {
+                "id": "level-13-q-28",
+                "number": 28,
                 "question": "How would you roll back a bad model deployment at 2 a.m.?",
                 "category": "Serving and safety",
                 "type": "Scenario"
+              },
+              {
+                "id": "level-13-q-29",
+                "number": 29,
+                "question": "How does speculative decoding accelerate autoregressive generation, and how does acceptance rate determine the speed-up?",
+                "category": "Serving and safety",
+                "type": "Concept"
+              },
+              {
+                "id": "level-13-q-30",
+                "number": 30,
+                "question": "Why can serving a sparse Mixture-of-Experts LLM remain memory-bandwidth-bound even when only a fraction of parameters are active per token?",
+                "category": "Serving and safety",
+                "type": "Concept"
               }
             ]
           }
@@ -56845,7 +57301,12 @@
           "level-13-q-22",
           "level-13-q-23",
           "level-13-q-24",
-          "level-13-q-25"
+          "level-13-q-25",
+          "level-13-q-26",
+          "level-13-q-27",
+          "level-13-q-28",
+          "level-13-q-29",
+          "level-13-q-30"
         ]
       },
       "assessment": {
@@ -56889,6 +57350,10 @@
                   {
                     "id": "level-13-assess-knowledge-item-8",
                     "text": "I can red-team my own system and document residual risk."
+                  },
+                  {
+                    "id": "level-13-assess-knowledge-item-9",
+                    "text": "I can pretrain a small GPT end to end, run RLVR/GRPO post-training, evaluate test-time compute, and explain speculative decoding and PagedAttention."
                   }
                 ]
               }
@@ -56964,6 +57429,7 @@
           "level-13-assess-knowledge-item-6",
           "level-13-assess-knowledge-item-7",
           "level-13-assess-knowledge-item-8",
+          "level-13-assess-knowledge-item-9",
           "level-13-assess-practical-skills-item-1",
           "level-13-assess-practical-skills-item-2",
           "level-13-assess-practical-skills-item-3",
@@ -57056,6 +57522,7 @@
         "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-5",
         "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-6",
         "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-7",
+        "level-13-sec-13-4-13-4-2-parameter-efficient-fine-tuning-item-8",
         "level-13-sec-13-4-13-4-3-preference-optimisation-item-1",
         "level-13-sec-13-4-13-4-3-preference-optimisation-item-2",
         "level-13-sec-13-4-13-4-3-preference-optimisation-item-3",
@@ -57167,6 +57634,9 @@
         "level-13-sec-13-10-13-10-1-latency-and-throughput-item-5",
         "level-13-sec-13-10-13-10-1-latency-and-throughput-item-6",
         "level-13-sec-13-10-13-10-1-latency-and-throughput-item-7",
+        "level-13-sec-13-10-13-10-1-latency-and-throughput-item-8",
+        "level-13-sec-13-10-13-10-1-latency-and-throughput-item-9",
+        "level-13-sec-13-10-13-10-1-latency-and-throughput-item-10",
         "level-13-sec-13-10-13-10-2-cost-engineering-item-1",
         "level-13-sec-13-10-13-10-2-cost-engineering-item-2",
         "level-13-sec-13-10-13-10-2-cost-engineering-item-3",
@@ -57191,9 +57661,38 @@
         "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-6",
         "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-7",
         "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-8",
+        "level-13-sec-13-11-13-11-foundation-model-safety-and-governance-checklist-item-9",
         "level-13-sec-13-11-practice-practice-tasks-item-1",
         "level-13-sec-13-11-practice-practice-tasks-item-2",
         "level-13-sec-13-11-practice-practice-tasks-gate-3",
+        "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-1",
+        "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-2",
+        "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-3",
+        "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-4",
+        "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-5",
+        "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-6",
+        "level-13-sec-13-12-13-12-1-pretraining-a-small-gpt-end-to-end-item-7",
+        "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-1",
+        "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-2",
+        "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-3",
+        "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-4",
+        "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-5",
+        "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-6",
+        "level-13-sec-13-12-13-12-2-reinforcement-learning-for-llms-item-7",
+        "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-1",
+        "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-2",
+        "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-3",
+        "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-4",
+        "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-5",
+        "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-6",
+        "level-13-sec-13-12-13-12-3-reasoning-models-and-test-time-compute-item-7",
+        "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-1",
+        "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-2",
+        "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-3",
+        "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-4",
+        "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-5",
+        "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-item-6",
+        "level-13-sec-13-12-13-12-4-synthetic-data-and-distillation-from-strong-models-gate-7",
         "level-13-cap-a-functional-requirements-item-1",
         "level-13-cap-a-functional-requirements-item-2",
         "level-13-cap-a-functional-requirements-item-3",
@@ -57214,6 +57713,7 @@
         "level-13-cap-d-stretch-goals-item-3",
         "level-13-cap-d-stretch-goals-item-4",
         "level-13-cap-d-stretch-goals-item-5",
+        "level-13-cap-d-stretch-goals-item-6",
         "level-13-cap-e-acceptance-criteria-gate-1",
         "level-13-assess-knowledge-item-1",
         "level-13-assess-knowledge-item-2",
@@ -57223,6 +57723,7 @@
         "level-13-assess-knowledge-item-6",
         "level-13-assess-knowledge-item-7",
         "level-13-assess-knowledge-item-8",
+        "level-13-assess-knowledge-item-9",
         "level-13-assess-practical-skills-item-1",
         "level-13-assess-practical-skills-item-2",
         "level-13-assess-practical-skills-item-3",
@@ -57233,8 +57734,8 @@
         "level-13-assess-project-item-3",
         "level-13-assess-project-gate-4"
       ],
-      "totalModules": 28,
-      "totalSections": 11
+      "totalModules": 32,
+      "totalSections": 12
     },
     {
       "id": "level-14",
@@ -73987,6 +74488,10 @@
                 {
                   "id": "level-13-cap-d-stretch-goals-item-5",
                   "text": "Publish a public demo with a hard cost ceiling per session."
+                },
+                {
+                  "id": "level-13-cap-d-stretch-goals-item-6",
+                  "text": "Optional Reasoning track: run a GRPO post-training or test-time compute study (self-consistency vs best-of-N) with a cost-per-correct table."
                 }
               ]
             }
@@ -74062,6 +74567,7 @@
         "level-13-cap-d-stretch-goals-item-3",
         "level-13-cap-d-stretch-goals-item-4",
         "level-13-cap-d-stretch-goals-item-5",
+        "level-13-cap-d-stretch-goals-item-6",
         "level-13-cap-e-acceptance-criteria-gate-1"
       ]
     },
@@ -80349,6 +80855,13 @@
               "question": "When is RAG the wrong answer to a knowledge problem?",
               "category": "Applied NLP and LLMs",
               "type": "Debugging"
+            },
+            {
+              "id": "level-13-q-6",
+              "number": 6,
+              "question": "How do self-consistency and best-of-N with a verifier trade test-time compute against accuracy, and how do you measure cost per correct answer?",
+              "category": "Applied NLP and LLMs",
+              "type": "Coding"
             }
           ]
         },
@@ -80357,39 +80870,53 @@
           "rawHeading": "B. Adaptation",
           "questions": [
             {
-              "id": "level-13-q-6",
-              "number": 6,
-              "question": "When is fine-tuning better than prompting with retrieval?",
-              "category": "Adaptation",
-              "type": "Concept"
-            },
-            {
               "id": "level-13-q-7",
               "number": 7,
-              "question": "Explain LoRA and how rank affects capacity.",
+              "question": "When is fine-tuning better than prompting with retrieval?",
               "category": "Adaptation",
               "type": "Concept"
             },
             {
               "id": "level-13-q-8",
               "number": 8,
-              "question": "What is QLoRA, and where does its memory saving come from?",
+              "question": "Explain LoRA and how rank affects capacity.",
               "category": "Adaptation",
               "type": "Concept"
             },
             {
               "id": "level-13-q-9",
               "number": 9,
+              "question": "What is QLoRA, and where does its memory saving come from?",
+              "category": "Adaptation",
+              "type": "Concept"
+            },
+            {
+              "id": "level-13-q-10",
+              "number": 10,
               "question": "What capability regressions do you check after SFT?",
               "category": "Adaptation",
               "type": "Coding"
             },
             {
-              "id": "level-13-q-10",
-              "number": 10,
+              "id": "level-13-q-11",
+              "number": 11,
               "question": "How do you build and evaluate preference data?",
               "category": "Adaptation",
               "type": "Coding"
+            },
+            {
+              "id": "level-13-q-12",
+              "number": 12,
+              "question": "How does GRPO differ from PPO in LLM post-training, and why does removing the value network cut memory and compute?",
+              "category": "Adaptation",
+              "type": "Coding"
+            },
+            {
+              "id": "level-13-q-13",
+              "number": 13,
+              "question": "What is reinforcement learning with verifiable rewards (RLVR), and how do you detect reward hacking or length bias?",
+              "category": "Adaptation",
+              "type": "Concept"
             }
           ]
         },
@@ -80398,36 +80925,36 @@
           "rawHeading": "C. Evaluation",
           "questions": [
             {
-              "id": "level-13-q-11",
-              "number": 11,
-              "question": "How do you calibrate an LLM judge?",
-              "category": "Evaluation",
-              "type": "Concept"
-            },
-            {
-              "id": "level-13-q-12",
-              "number": 12,
-              "question": "What are the main biases in LLM-as-judge, and how do you mitigate them?",
-              "category": "Evaluation",
-              "type": "Concept"
-            },
-            {
-              "id": "level-13-q-13",
-              "number": 13,
-              "question": "How many eval cases do you need, and how do you know your eval is meaningful?",
-              "category": "Evaluation",
-              "type": "Concept"
-            },
-            {
               "id": "level-13-q-14",
               "number": 14,
-              "question": "How do you evaluate retrieval separately from generation?",
+              "question": "How do you calibrate an LLM judge?",
               "category": "Evaluation",
               "type": "Concept"
             },
             {
               "id": "level-13-q-15",
               "number": 15,
+              "question": "What are the main biases in LLM-as-judge, and how do you mitigate them?",
+              "category": "Evaluation",
+              "type": "Concept"
+            },
+            {
+              "id": "level-13-q-16",
+              "number": 16,
+              "question": "How many eval cases do you need, and how do you know your eval is meaningful?",
+              "category": "Evaluation",
+              "type": "Concept"
+            },
+            {
+              "id": "level-13-q-17",
+              "number": 17,
+              "question": "How do you evaluate retrieval separately from generation?",
+              "category": "Evaluation",
+              "type": "Concept"
+            },
+            {
+              "id": "level-13-q-18",
+              "number": 18,
               "question": "Why is a public benchmark score not evidence for your product?",
               "category": "Evaluation",
               "type": "Concept"
@@ -80439,36 +80966,36 @@
           "rawHeading": "D. Vision and multimodality",
           "questions": [
             {
-              "id": "level-13-q-16",
-              "number": 16,
+              "id": "level-13-q-19",
+              "number": 19,
               "question": "How do you choose between a detector and a segmentation model?",
               "category": "Vision and multimodality",
               "type": "Scenario"
             },
             {
-              "id": "level-13-q-17",
-              "number": 17,
+              "id": "level-13-q-20",
+              "number": 20,
               "question": "What does mAP hide, and what do you report instead?",
               "category": "Vision and multimodality",
               "type": "Concept"
             },
             {
-              "id": "level-13-q-18",
-              "number": 18,
+              "id": "level-13-q-21",
+              "number": 21,
               "question": "Where do VLMs fail, and how do you detect it in production?",
               "category": "Vision and multimodality",
               "type": "Debugging"
             },
             {
-              "id": "level-13-q-19",
-              "number": 19,
+              "id": "level-13-q-22",
+              "number": 22,
               "question": "How do you handle high-resolution documents with a VLM?",
               "category": "Vision and multimodality",
               "type": "Concept"
             },
             {
-              "id": "level-13-q-20",
-              "number": 20,
+              "id": "level-13-q-23",
+              "number": 23,
               "question": "When is OCR plus an LLM better than a VLM?",
               "category": "Vision and multimodality",
               "type": "Concept"
@@ -80480,39 +81007,53 @@
           "rawHeading": "E. Serving and safety",
           "questions": [
             {
-              "id": "level-13-q-21",
-              "number": 21,
-              "question": "Walk me through the latency budget of your LLM request.",
-              "category": "Serving and safety",
-              "type": "Concept"
-            },
-            {
-              "id": "level-13-q-22",
-              "number": 22,
-              "question": "How does continuous batching change throughput and p95?",
-              "category": "Serving and safety",
-              "type": "Concept"
-            },
-            {
-              "id": "level-13-q-23",
-              "number": 23,
-              "question": "How do you halve cost without losing quality?",
-              "category": "Serving and safety",
-              "type": "Concept"
-            },
-            {
               "id": "level-13-q-24",
               "number": 24,
-              "question": "What is indirect prompt injection, and how do you defend against it?",
+              "question": "Walk me through the latency budget of your LLM request.",
               "category": "Serving and safety",
               "type": "Concept"
             },
             {
               "id": "level-13-q-25",
               "number": 25,
+              "question": "How does continuous batching change throughput and p95?",
+              "category": "Serving and safety",
+              "type": "Concept"
+            },
+            {
+              "id": "level-13-q-26",
+              "number": 26,
+              "question": "How do you halve cost without losing quality?",
+              "category": "Serving and safety",
+              "type": "Concept"
+            },
+            {
+              "id": "level-13-q-27",
+              "number": 27,
+              "question": "What is indirect prompt injection, and how do you defend against it?",
+              "category": "Serving and safety",
+              "type": "Concept"
+            },
+            {
+              "id": "level-13-q-28",
+              "number": 28,
               "question": "How would you roll back a bad model deployment at 2 a.m.?",
               "category": "Serving and safety",
               "type": "Scenario"
+            },
+            {
+              "id": "level-13-q-29",
+              "number": 29,
+              "question": "How does speculative decoding accelerate autoregressive generation, and how does acceptance rate determine the speed-up?",
+              "category": "Serving and safety",
+              "type": "Concept"
+            },
+            {
+              "id": "level-13-q-30",
+              "number": 30,
+              "question": "Why can serving a sparse Mixture-of-Experts LLM remain memory-bandwidth-bound even when only a fraction of parameters are active per token?",
+              "category": "Serving and safety",
+              "type": "Concept"
             }
           ]
         }
@@ -80542,7 +81083,12 @@
         "level-13-q-22",
         "level-13-q-23",
         "level-13-q-24",
-        "level-13-q-25"
+        "level-13-q-25",
+        "level-13-q-26",
+        "level-13-q-27",
+        "level-13-q-28",
+        "level-13-q-29",
+        "level-13-q-30"
       ]
     },
     {
