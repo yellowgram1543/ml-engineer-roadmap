@@ -13,7 +13,7 @@
 | **Phase** | 6 — Engineering |
 | **Levels** | L15 · L16 |
 | **Difficulty** | Advanced → Expert |
-| **Suggested duration** | 12–16 weeks at 2–3 hours/day |
+| **Suggested duration** | 10–13 weeks (~2.5–3 months) at 15–18 hours/week |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Core tools** | Docker, Kubernetes (or a managed runtime), PostgreSQL, Redis, Kafka or a queue, Terraform basics, Airflow/Dagster/Prefect, MLflow, Prometheus + Grafana, OpenTelemetry, vLLM/Triton, GitHub Actions |
 | **Capstone projects** | 2 level capstones + 1 phase capstone |

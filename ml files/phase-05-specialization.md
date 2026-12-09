@@ -13,7 +13,7 @@
 | **Phase** | 5 — Specialization |
 | **Levels** | L13 · L14 |
 | **Difficulty** | Advanced → Expert |
-| **Suggested duration** | 16–22 weeks at 2–3 hours/day |
+| **Suggested duration** | 13–17 weeks (~3–4 months, Track-Based) at 15–18 hours/week |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Core tools** | Hugging Face `transformers`, `datasets`, `peft`, `trl`, `accelerate`, `vLLM`, `timm`, `ultralytics`, `segment-anything`, `diffusers`, `faiss`, Weights & Biases, `lm-evaluation-harness` |
 | **Capstone projects** | 2 level capstones + 1 phase thesis project |

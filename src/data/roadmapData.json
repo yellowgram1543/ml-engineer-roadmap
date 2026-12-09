@@ -23,7 +23,7 @@
         "phase": "1 — Foundations",
         "levels": "L0 · L1 · L2 · L3",
         "difficulty": "Beginner → Intermediate",
-        "suggested duration": "12–16 weeks · ~3–4 months",
+        "suggested duration": "13–18 weeks · ~3–4.5 months",
         "study commitment": "15–18 hrs/wk part-time · ~2× faster full-time",
         "main language": "Python 3.11+",
         "core tools": "VS Code, Git + GitHub, terminal, `uv`, `pytest`, NumPy, Pandas, Matplotlib, Jupyter",
@@ -36,7 +36,7 @@
           "badge": "0",
           "title": "SOFTWARE ENGINEERING FUNDAMENTALS",
           "goal": "Build the programming and software engineering skills needed to write, test, debug, and maintain real machine-learning code.",
-          "duration": "3–4 weeks",
+          "duration": "4–5 weeks",
           "difficulty": "Beginner → Intermediate",
           "mainProject": "A tested, reusable **ML Data Quality Toolkit**",
           "totalSections": 10,
@@ -653,7 +653,7 @@
           "badge": "2",
           "title": "MATHEMATICS FOR MACHINE LEARNING",
           "goal": "Build the mathematical fluency to derive losses, read papers, debug optimisation, and answer \"why does this work?\" in an interview. You do not need to become a mathematician; you need to stop hand-waving.",
-          "duration": "4–5 weeks",
+          "duration": "3–4 weeks",
           "difficulty": "Intermediate",
           "mainProject": "**Maths Engine from Scratch** — a NumPy autodiff + PCA + optimisation library",
           "totalSections": 8,
@@ -1732,7 +1732,7 @@
               ]
             },
             {
-              "title": "Week-by-Week Study Schedule — Phase 1 (12–16 weeks)",
+              "title": "Week-by-Week Study Schedule — Phase 1 (13–18 weeks)",
               "elements": [
                 {
                   "type": "table",
@@ -2974,7 +2974,7 @@
         "phase": "2 — Core ML",
         "levels": "L4 · L5 · L6",
         "difficulty": "Intermediate",
-        "suggested duration": "9–12 weeks · ~2–3 months",
+        "suggested duration": "11–15 weeks · ~2.5–3.5 months",
         "study commitment": "15–18 hrs/wk part-time · ~2× faster full-time",
         "main libraries": "scikit-learn, Pandas, Polars, XGBoost, LightGBM, CatBoost, SHAP, Optuna, statsmodels",
         "capstone projects": "3 level capstones + 1 phase capstone",
@@ -3232,7 +3232,7 @@
           "badge": "5",
           "title": "CLASSICAL MACHINE LEARNING",
           "goal": "Master the models that still win on tabular data, and — more importantly — learn the modelling craft: baselines, bias–variance, regularisation, tuning, calibration, and interpretation.",
-          "duration": "3–4 weeks",
+          "duration": "4–5 weeks",
           "difficulty": "Intermediate → Advanced",
           "mainProject": "A **tuned, calibrated, interpreted tabular model** that beats a strong baseline",
           "totalSections": 10,
@@ -4381,7 +4381,7 @@
               ]
             },
             {
-              "title": "Week-by-Week Study Schedule — Phase 2 (9–12 weeks)",
+              "title": "Week-by-Week Study Schedule — Phase 2 (11–15 weeks)",
               "elements": [
                 {
                   "type": "table",
@@ -5290,7 +5290,7 @@
         "phase": "3 — Deep Learning",
         "levels": "L7 · L8 · L9",
         "difficulty": "Intermediate → Advanced",
-        "suggested duration": "10–14 weeks · ~2.5–3.5 months",
+        "suggested duration": "13–17 weeks · ~3–4 months",
         "study commitment": "15–18 hrs/wk part-time · ~2× faster full-time",
         "main frameworks": "PyTorch, `torch.autograd`, `einops`, Weights & Biases / MLflow, Hugging Face `transformers` (late L9)",
         "compute": "One GPU strongly recommended (Colab/Kaggle free tiers are enough for every project here)",
@@ -5831,7 +5831,7 @@
           "badge": "9",
           "title": "DEEP LEARNING ARCHITECTURES",
           "goal": "Learn the major architecture families well enough to choose one from evidence: convolutions, recurrence, attention, and generative designs. Then make them cheap enough to ship.",
-          "duration": "4–5 weeks",
+          "duration": "5–6 weeks",
           "difficulty": "Advanced",
           "mainProject": "**`arch-zoo`** — five architectures, one task, one controlled comparison",
           "totalSections": 10,
@@ -6790,7 +6790,7 @@
               ]
             },
             {
-              "title": "Week-by-Week Study Schedule — Phase 3 (10–14 weeks)",
+              "title": "Week-by-Week Study Schedule — Phase 3 (13–17 weeks)",
               "elements": [
                 {
                   "type": "callout",
@@ -7752,14 +7752,14 @@
       "slug": "advanced-ml",
       "name": "Advanced ML & Research",
       "rangeLabel": "10–12",
-      "themeLabel": "self-supervised learning, causality, experimental science",
+      "themeLabel": "self-supervised learning, causality, reinforcement learning, experimental science",
       "goal": "Move from training models to producing knowledge. Learn how representations are learned without labels, how advanced methods handle uncertainty, causality, sequences and shift, and how to design, execute, and communicate experiments that other people can trust. This is the phase that turns a strong engineer into an applied scientist.",
       "rule": "**The rule of this phase:** a result is not a result until someone else could reproduce it, and a method is not understood until you can name the assumption it breaks.",
       "dashboard": {
         "phase": "4 — Advanced ML and Research",
         "levels": "L10 · L11 · L12",
         "difficulty": "Advanced",
-        "suggested duration": "9–12 weeks · ~2–3 months",
+        "suggested duration": "13–16 weeks · ~3–4 months",
         "study commitment": "15–18 hrs/wk part-time · ~2× faster full-time",
         "core tools": "PyTorch, `timm`, Hugging Face `transformers`, `scikit-learn`, `statsmodels`, PyMC/`numpyro` (optional), `DoWhy`/`EconML`, `sktime`/`statsforecast`, `wandb`",
         "capstone projects": "3 level capstones + 1 phase capstone",
@@ -7971,7 +7971,7 @@
           "badge": "11",
           "title": "ADVANCED ML METHODS",
           "goal": "Add the methods that a senior applied scientist is expected to know but that Phase 2 does not cover: uncertainty, causality, sequences, recommendation, adaptation under shift, and constrained optimisation. You will implement two of them deeply rather than skim ten.",
-          "duration": "3–4 weeks",
+          "duration": "5–6 weeks",
           "difficulty": "Advanced",
           "mainProject": "**`adv-ml-lab`** — two advanced methods implemented, benchmarked, and reported",
           "totalSections": 12,
@@ -9100,7 +9100,7 @@
               ]
             },
             {
-              "title": "Week-by-Week Study Schedule — Phase 4 (9–12 weeks)",
+              "title": "Week-by-Week Study Schedule — Phase 4 (13–16 weeks)",
               "elements": [
                 {
                   "type": "table",
@@ -9943,14 +9943,14 @@
       "slug": "specialization",
       "name": "Specialization",
       "rangeLabel": "13–14",
-      "themeLabel": "NLP, computer vision, foundation models, research thesis",
+      "themeLabel": "NLP, computer vision, foundation models, pretraining & reasoning models, research thesis",
       "goal": "Stop being generally competent and start being specifically valuable. Level 13 gives you working command of the applied frontier — language, vision, multimodality, and foundation models as *systems*. Level 14 turns that command into a focused contribution you can defend, publish, and be hired for.",
       "rule": "**The rule of this phase:** breadth is what this level gives you; depth is what the next level requires you to choose. Do not confuse having used a foundation model with being able to build, evaluate, and afford one.",
       "dashboard": {
         "phase": "5 — Specialization",
         "levels": "L13 · L14",
         "difficulty": "Advanced → Expert",
-        "suggested duration": "8–12 weeks · ~2–3 months (Track-Based)",
+        "suggested duration": "13–17 weeks · ~3–4 months (Track-Based)",
         "study commitment": "15–18 hrs/wk part-time · ~2× faster full-time",
         "core tools": "Hugging Face `transformers`, `datasets`, `peft`, `trl`, `accelerate`, `vLLM`, `timm`, `ultralytics`, `segment-anything`, `diffusers`, `faiss`, Weights & Biases, `lm-evaluation-harness`",
         "capstone projects": "2 level capstones + 1 phase thesis project",
@@ -9962,7 +9962,7 @@
           "badge": "13",
           "title": "NLP, COMPUTER VISION, AND FOUNDATION MODELS",
           "goal": "Build real systems on top of foundation models: fine-tune for a domain, retrieve, ground, serve within a latency and cost budget, and evaluate against a domain eval set you built yourself.",
-          "duration": "5–6 weeks",
+          "duration": "7–8 weeks",
           "difficulty": "Advanced",
           "mainProject": "**`foundation-suite`** — an applied NLP assistant and an applied vision/VLM pipeline, both with eval suites and cost models",
           "totalSections": 12,
@@ -11021,7 +11021,7 @@
               ]
             },
             {
-              "title": "Week-by-Week Study Schedule — Phase 5 (8–12 weeks)",
+              "title": "Week-by-Week Study Schedule — Phase 5 (13–17 weeks)",
               "elements": [
                 {
                   "type": "table",
@@ -11798,14 +11798,14 @@
       "slug": "engineering",
       "name": "Engineering",
       "rangeLabel": "15–16",
-      "themeLabel": "end-to-end MLOps, deployment, monitoring, scale & design",
+      "themeLabel": "end-to-end MLOps, cloud & Kubernetes, deployment, monitoring, scale & design",
       "goal": "Make models survive contact with reality. Level 15 turns a trained model into a versioned, tested, deployed, monitored, retrainable service. Level 16 designs systems that still work at 100× traffic, under failure, and inside a budget — and lets you defend those designs on a whiteboard.",
       "rule": "**The rule of this phase:** a system is not \"deployed\" because it responds to a request. It is deployed when it can be versioned, rolled back, observed, retrained, and diagnosed by someone who did not build it.",
       "dashboard": {
         "phase": "6 — Engineering",
         "levels": "L15 · L16",
         "difficulty": "Advanced → Expert",
-        "suggested duration": "7–10 weeks · ~2 months",
+        "suggested duration": "10–13 weeks · ~2.5–3 months",
         "study commitment": "15–18 hrs/wk part-time · ~2× faster full-time",
         "core tools": "Docker, Kubernetes (or a managed runtime), PostgreSQL, Redis, Kafka or a queue, Terraform basics, Airflow/Dagster/Prefect, MLflow, Prometheus + Grafana, OpenTelemetry, vLLM/Triton, GitHub Actions",
         "capstone projects": "2 level capstones + 1 phase capstone",
@@ -11817,7 +11817,7 @@
           "badge": "15",
           "title": "END-TO-END ML ENGINEERING AND MLOPS",
           "goal": "Take a model you built and make it a service you can operate: reproducible training, versioned artefacts, safe deployment, real monitoring, automated retraining, and runbooks that work at 2 a.m.",
-          "duration": "4–5 weeks",
+          "duration": "5–6 weeks",
           "difficulty": "Advanced → Expert",
           "mainProject": "**`mlops-platform`** — one model, full lifecycle, operated for two weeks",
           "totalSections": 11,
@@ -12894,7 +12894,7 @@
               ]
             },
             {
-              "title": "Week-by-Week Study Schedule — Phase 6 (7–10 weeks)",
+              "title": "Week-by-Week Study Schedule — Phase 6 (10–13 weeks)",
               "elements": [
                 {
                   "type": "table",
@@ -13504,7 +13504,7 @@
         "phase": "7 — Career Preparation",
         "levels": "L17 · L18",
         "difficulty": "Professional",
-        "suggested duration": "5–7 weeks · ~1.5 months (Concurrent)",
+        "suggested duration": "6–9 weeks · ~1.5–2 months (Concurrent)",
         "study commitment": "15–18 hrs/wk part-time · ~2× faster full-time",
         "core tools": "GitHub, Hugging Face Hub, a personal site, a video recorder, a question bank, mock-interview partners",
         "capstone projects": "2 level capstones + 1 phase capstone",
@@ -14606,7 +14606,7 @@
           "title": "APPENDIX B — Eight-week preparation schedule",
           "subBlocks": [
             {
-              "title": "Week-by-Week Study Schedule — Phase 7 (5–7 weeks)",
+              "title": "Week-by-Week Study Schedule — Phase 7 (6–9 weeks)",
               "elements": [
                 {
                   "type": "table",
@@ -15156,7 +15156,7 @@
       "dashboard": {
         "level": "0 — Software Engineering Fundamentals",
         "difficulty": "Beginner → Intermediate",
-        "suggested duration": "3–4 weeks",
+        "suggested duration": "4–5 weeks",
         "study commitment": "15–18 hrs/wk (2.5 hrs/day) part-time · ~2× faster full-time (30–35 hrs/wk)",
         "main language": "Python",
         "core tools": "VS Code, Git, GitHub, terminal, `pytest`, Docker, GitHub Actions",
@@ -21976,7 +21976,7 @@
       "dashboard": {
         "level": "2 — Mathematics for Machine Learning",
         "difficulty": "Intermediate",
-        "suggested duration": "4–5 weeks",
+        "suggested duration": "3–4 weeks",
         "study commitment": "15–18 hrs/wk (2.5 hrs/day) part-time · ~2× faster full-time (30–35 hrs/wk)",
         "core topics": "Linear algebra, calculus, matrix calculus, optimisation, information theory",
         "main project": "**Maths Engine from Scratch** — a NumPy autodiff + PCA + optimisation library",
@@ -30551,7 +30551,7 @@
       "dashboard": {
         "level": "5 — Classical Machine Learning",
         "difficulty": "Intermediate → Advanced",
-        "suggested duration": "3–4 weeks",
+        "suggested duration": "4–5 weeks",
         "study commitment": "15–18 hrs/wk (2.5 hrs/day) part-time · ~2× faster full-time (30–35 hrs/wk)",
         "core tools": "scikit-learn, XGBoost, LightGBM, CatBoost, statsmodels, Optuna, SHAP",
         "main project": "A **tuned, calibrated, interpreted tabular model** that beats a strong baseline",
@@ -42938,7 +42938,7 @@
       "dashboard": {
         "level": "9 — Deep Learning Architectures",
         "difficulty": "Advanced",
-        "suggested duration": "4–5 weeks",
+        "suggested duration": "5–6 weeks",
         "study commitment": "15–18 hrs/wk (2.5 hrs/day) part-time · ~2× faster full-time (30–35 hrs/wk)",
         "core tools": "PyTorch, `torchvision`, `timm`, `einops`, Hugging Face `transformers`, `torch.profiler`",
         "main project": "**`arch-zoo`** — five architectures, one task, one controlled comparison",
@@ -48726,7 +48726,7 @@
       "dashboard": {
         "level": "11 — Advanced ML Methods",
         "difficulty": "Advanced",
-        "suggested duration": "3–4 weeks",
+        "suggested duration": "5–6 weeks",
         "study commitment": "15–18 hrs/wk (2.5 hrs/day) part-time · ~2× faster full-time (30–35 hrs/wk)",
         "core tools": "PyTorch, `Gymnasium`, `statsmodels`, `EconML`/`DoWhy`, `sktime`/`statsforecast`, `scikit-learn`, `PyMC` or `numpyro` (optional)",
         "main project": "**`adv-ml-lab`** — two advanced methods implemented, benchmarked, and reported",
@@ -54213,7 +54213,7 @@
       "dashboard": {
         "level": "13 — NLP, Computer Vision, and Foundation Models",
         "difficulty": "Advanced",
-        "suggested duration": "5–6 weeks",
+        "suggested duration": "7–8 weeks",
         "study commitment": "15–18 hrs/wk (2.5 hrs/day) part-time · ~2× faster full-time (30–35 hrs/wk)",
         "core tools": "`transformers`, `peft`, `trl`, `datasets`, `vLLM`, `timm`, `ultralytics`, `diffusers`, `faiss`, `lm-evaluation-harness`",
         "main project": "**`foundation-suite`** — an applied NLP assistant and an applied vision/VLM pipeline, both with eval suites and cost models",
@@ -59933,7 +59933,7 @@
       "dashboard": {
         "level": "15 — End-to-End ML Engineering and MLOps",
         "difficulty": "Advanced → Expert",
-        "suggested duration": "4–5 weeks",
+        "suggested duration": "5–6 weeks",
         "study commitment": "15–18 hrs/wk (2.5 hrs/day) part-time · ~2× faster full-time (30–35 hrs/wk)",
         "core tools": "Docker, GitHub Actions, AWS or GCP, Kubernetes, Terraform, MLflow, DVC, FastAPI, PostgreSQL, Redis, Prometheus/Grafana, OpenTelemetry",
         "main project": "**`mlops-platform`** — one model, full lifecycle, operated for two weeks",

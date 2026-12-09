@@ -13,7 +13,7 @@
 | **Phase** | 7 — Career Preparation |
 | **Levels** | L17 · L18 |
 | **Difficulty** | Professional |
-| **Suggested duration** | 8–12 weeks at 2–3 hours/day (overlaps with applications) |
+| **Suggested duration** | 6–9 weeks (~1.5–2 months, Concurrent) at 15–18 hours/week |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Core tools** | GitHub, Hugging Face Hub, a personal site, a video recorder, a question bank, mock-interview partners |
 | **Capstone projects** | 2 level capstones + 1 phase capstone |

@@ -13,7 +13,7 @@
 | **Phase** | 1 — Foundations |
 | **Levels** | L0 · L1 · L2 · L3 |
 | **Difficulty** | Beginner → Intermediate |
-| **Suggested duration** | 14–20 weeks (3.5–5 months) at 2–3 hours/day |
+| **Suggested duration** | 13–18 weeks (~3–4.5 months) at 15–18 hours/week |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Main language** | Python 3.11+ |
 | **Core tools** | VS Code, Git + GitHub, terminal, `uv`, `pytest`, NumPy, Pandas, Matplotlib, Jupyter |

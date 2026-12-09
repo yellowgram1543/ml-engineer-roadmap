@@ -13,7 +13,7 @@
 | **Phase** | 4 — Advanced ML and Research |
 | **Levels** | L10 · L11 · L12 |
 | **Difficulty** | Advanced |
-| **Suggested duration** | 14–18 weeks at 2–3 hours/day |
+| **Suggested duration** | 13–16 weeks (~3–4 months) at 15–18 hours/week |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Core tools** | PyTorch, `timm`, Hugging Face `transformers`, `scikit-learn`, `statsmodels`, PyMC/`numpyro` (optional), `DoWhy`/`EconML`, `sktime`/`statsforecast`, `wandb` |
 | **Capstone projects** | 3 level capstones + 1 phase capstone |

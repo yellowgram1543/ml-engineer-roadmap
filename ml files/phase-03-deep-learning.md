@@ -13,7 +13,7 @@
 | **Phase** | 3 — Deep Learning |
 | **Levels** | L7 · L8 · L9 |
 | **Difficulty** | Intermediate → Advanced |
-| **Suggested duration** | 12–16 weeks at 2–3 hours/day |
+| **Suggested duration** | 13–17 weeks (~3–4 months) at 15–18 hours/week |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Main frameworks** | PyTorch, `torch.autograd`, `einops`, Weights & Biases / MLflow, Hugging Face `transformers` (late L9) |
 | **Compute** | One GPU strongly recommended (Colab/Kaggle free tiers are enough for every project here) |

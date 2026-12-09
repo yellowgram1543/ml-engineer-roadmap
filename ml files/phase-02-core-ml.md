@@ -13,7 +13,7 @@
 | **Phase** | 2 — Core ML |
 | **Levels** | L4 · L5 · L6 |
 | **Difficulty** | Intermediate |
-| **Suggested duration** | 10–14 weeks at 2–3 hours/day |
+| **Suggested duration** | 11–15 weeks (~2.5–3.5 months) at 15–18 hours/week |
 | **Study commitment** | 2–3 hours per day, 6 days per week |
 | **Main libraries** | scikit-learn, Pandas, Polars, XGBoost, LightGBM, CatBoost, SHAP, Optuna, statsmodels |
 | **Capstone projects** | 3 level capstones + 1 phase capstone |
