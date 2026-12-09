@@ -169,5 +169,6 @@ export interface DsaRoadmapData {
   checkpoints: DsaCheckpointItem[];
   phases: DsaPhase[];
   appliedTrack: DsaAppliedTrack;
+  placementTrack?: DsaAppliedTrack;
   cheatSheets: DsaCheatSheets;
 }

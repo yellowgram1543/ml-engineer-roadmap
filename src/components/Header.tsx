@@ -86,6 +86,7 @@ export const Header: React.FC<HeaderProps> = ({ data, dsaData, koreanData }) => 
     const ids: string[] = [];
     for (const p of dsaData.phases) ids.push(...p.checkableIds);
     ids.push(...dsaData.appliedTrack.checkableIds);
+    if (dsaData.placementTrack) ids.push(...dsaData.placementTrack.checkableIds);
     return Array.from(new Set(ids));
   }, [dsaData]);
   const dsaOverall = computeDsaCompletion(dsaChecked, dsaAllIds);
@@ -181,6 +182,7 @@ export const Header: React.FC<HeaderProps> = ({ data, dsaData, koreanData }) => 
   const isDsaCheatsheets = location.pathname.startsWith('/dsa/cheatsheets');
   const isDsaCsFundamentals = location.pathname.startsWith('/dsa/cs-fundamentals');
   const isDsaApplied = location.pathname.startsWith('/dsa/applied-track');
+  const isDsaPlacement = location.pathname.startsWith('/dsa/placement-track');
   const isDsaCheckpoints = location.pathname.startsWith('/dsa/checkpoints');
   const isDsaNegotiation = location.pathname.startsWith('/dsa/negotiation');
 
@@ -211,7 +213,7 @@ export const Header: React.FC<HeaderProps> = ({ data, dsaData, koreanData }) => 
   const activeSubtitle = isKorean
     ? '7 Phases · 19 Levels · TOPIK & Fluency'
     : isDsa
-    ? '100 Days · 5 Phases · 22 Patterns Edition'
+    ? `100 Days · 5 Phases · ${dsaData.meta.totalPatterns} Patterns Edition`
     : '7 Phases · 19 Levels · Checklist Edition';
 
   return (
@@ -308,7 +310,7 @@ export const Header: React.FC<HeaderProps> = ({ data, dsaData, koreanData }) => 
                         {isDsa && <Check className="h-3.5 w-3.5 text-emerald-600" />}
                       </div>
                       <div className="text-xs text-slate-500 font-mono-code">
-                        100 Days · 5 Phases · 22 Patterns
+                        100 Days · 5 Phases · {dsaData.meta.totalPatterns} Patterns
                       </div>
                     </div>
                   </div>
@@ -409,7 +411,7 @@ export const Header: React.FC<HeaderProps> = ({ data, dsaData, koreanData }) => 
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  22 Patterns
+                  {dsaData.meta.totalPatterns} Patterns
                 </Link>
                 <Link
                   to="/dsa/sql"
@@ -450,6 +452,16 @@ export const Header: React.FC<HeaderProps> = ({ data, dsaData, koreanData }) => 
                   }`}
                 >
                   Applied Track
+                </Link>
+                <Link
+                  to="/dsa/placement-track"
+                  className={`rounded-full px-3 py-1.5 text-xs sm:text-sm font-semibold transition-all ${
+                    isDsaPlacement
+                      ? 'bg-emerald-600 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Placement
                 </Link>
                 <Link
                   to="/dsa/checkpoints"

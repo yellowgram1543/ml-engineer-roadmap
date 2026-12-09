@@ -5,7 +5,7 @@
     "targets": "SDE (Generalist) · ML Engineer · Applied Scientist",
     "totalPhases": 5,
     "totalBlocks": 32,
-    "totalCheckables": 681,
+    "totalCheckables": 764,
     "totalProblems": 363,
     "totalDrills": 169,
     "totalPatterns": 22
@@ -17471,7 +17471,7 @@
           "no",
           "light",
           "no",
-          "replaces with HLD",
+          "replaces with HLD (Part 08 §5)",
           "**required**"
         ],
         [
@@ -18955,6 +18955,1326 @@
       "applied-sec-5-gate-1",
       "applied-sec-6-gate-16",
       "applied-sec-7-gate-1"
+    ]
+  },
+  "placementTrack": {
+    "title": "The Placement Track",
+    "subtitle": "Online assessments · Aptitude · Contests · Debugging · HLD primer · Resume · OA extras",
+    "intro": "**How to use this file.** It runs alongside Phases A–E. It does not take study days: it uses the weekly review day and about 20 minutes a day. It matters most for campus placement, where an online test and an aptitude round filter candidates before any interview.",
+    "roleMatrix": {
+      "headers": [
+        "Role",
+        "§1 Online assessments",
+        "§2 Aptitude",
+        "§3 Contests",
+        "§4 Debugging",
+        "§5 HLD primer",
+        "§6 Resume & pitch",
+        "§7 OA extras"
+      ],
+      "rows": [
+        [
+          "**SDE (campus placement)**",
+          "**required**",
+          "**required**",
+          "**required**",
+          "**required**",
+          "**required**",
+          "**required**",
+          "recommended"
+        ],
+        [
+          "**SDE (lateral / off-campus)**",
+          "**required**",
+          "skip",
+          "recommended",
+          "**required**",
+          "**required**",
+          "**required**",
+          "optional"
+        ],
+        [
+          "**ML Engineer**",
+          "**required**",
+          "campus only",
+          "recommended",
+          "**required**",
+          "light (ML SD primary)",
+          "**required**",
+          "optional"
+        ],
+        [
+          "**Applied Scientist**",
+          "yes",
+          "campus only",
+          "optional",
+          "**required**",
+          "light (ML SD primary)",
+          "**required**",
+          "optional"
+        ]
+      ]
+    },
+    "sections": [
+      {
+        "id": "placement-sec-1",
+        "sectionNum": "1",
+        "title": "Online assessments (OA)",
+        "format": "Timed, proctored, automated grading against hidden test cases. Most campus drives reject 70–85% of candidates here before a human ever reads their resume.",
+        "elements": [
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "1.1 Platform format matrix",
+            "subtitle": null
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Platform",
+              "Typical length",
+              "Scoring & test cases",
+              "Extra sections",
+              "Proctoring & gotchas"
+            ],
+            "rows": [
+              [
+                "**HackerRank**",
+                "2–3 problems · 60–90 min",
+                "Partial marks per hidden test case",
+                "Sometimes 5–10 CS/SQL MCQs",
+                "Copy-paste blocked; stdout must match exact whitespace"
+              ],
+              [
+                "**HackerEarth**",
+                "2–3 problems · 75–90 min",
+                "Partial marks per test case",
+                "Quantitative / CS MCQs common",
+                "Must read raw stdin manually; fast I/O needed for N ≥ 10⁵"
+              ],
+              [
+                "**Codility**",
+                "2–3 problems · 90–120 min",
+                "Correctness + Performance split (50/50)",
+                "Rarely MCQs",
+                "Strict O(n log n) performance tests; no visible hidden cases"
+              ],
+              [
+                "**Mettl / SHL**",
+                "2–3 problems · 60–90 min",
+                "Full/partial test-case pass",
+                "Heavy aptitude + CS MCQs",
+                "Strict tab-switch & webcam monitoring"
+              ],
+              [
+                "**CodeSignal (GCA)**",
+                "4 problems · 70 min",
+                "Weighted 300–850 score (Q1/Q2 easy, Q3 impl, Q4 hard)",
+                "None",
+                "Q3 is heavy implementation; Q4 is algorithmic optimisation"
+              ]
+            ]
+          },
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "1.2 Fast stdin template (Python 3)",
+            "subtitle": null
+          },
+          {
+            "type": "paragraph",
+            "text": "Use `sys.stdin.buffer.read().split()` instead of repeated `input()` calls whenever `N ≥ 10⁵` or there are thousands of test cases (also in Part 07 §2.38):"
+          },
+          {
+            "type": "code",
+            "lang": "python",
+            "code": "import sys\n\ndef solve() -> None:\n    data = sys.stdin.buffer.read().split()\n    if not data:\n        return\n    it = iter(data)\n    t = int(next(it))\n    out = []\n    for _ in range(t):\n        n = int(next(it))\n        arr = [int(next(it)) for _ in range(n)]\n        out.append(str(sum(arr)))\n    sys.stdout.write(\"\\n\".join(out) + \"\\n\")\n\nif __name__ == \"__main__\":\n    solve()"
+          },
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "1.3 OA execution strategy",
+            "subtitle": null
+          },
+          {
+            "type": "checklist",
+            "groupType": "study",
+            "items": [
+              {
+                "id": "placement-sec-1-chk-1",
+                "text": "**Read all problems in the first 4 minutes**, then solve the easiest one first to bank guaranteed points and build momentum.",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-1-chk-2",
+                "text": "**Submit brute force early for partial marks** when stuck past 15 minutes on a hard problem, then optimise towards full score.",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-1-chk-3",
+                "text": "**Read constraints before thinking about algorithms** — map `N` directly to the complexity budget (see Part 07 §3.3).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-1-chk-4",
+                "text": "**Test edge cases before hitting final submit**: empty/size-1 input, all equal values, negative values, maximum `N`, and modulo `10⁹+7`.",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-1-chk-5",
+                "text": "**Enforce per-problem clock caps**: on a 90-minute 3-problem OA, never spend more than 20 min on Q1 or 35 min on Q2.",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-1-chk-6",
+                "text": "**Common OA shapes beyond standard LeetCode**: prefix sums with modulo, greedy + custom sorting, DSU connectivity, binary search on the answer, simple 1D/2D DP, string parsing, and \"simulate the rules cleanly\".",
+                "kind": "checklist"
+              }
+            ]
+          },
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "1.4 Simulation schedule & tasks",
+            "subtitle": null
+          },
+          {
+            "type": "paragraph",
+            "text": "Starting **Day 45**, run **one full simulated OA on every second weekly review day** (alternating with §3 contests). That gives **6 simulated OAs** before Day 83, plus **2 more inside Block E1** (total 8). Use HackerRank Interview Preparation Kit timed tests, LeetCode Virtual Contests, or CodeChef Starters / Codeforces Div 3 virtual rounds."
+          },
+          {
+            "type": "checklist",
+            "groupType": "practice",
+            "items": [
+              {
+                "id": "placement-sec-1-num-7",
+                "text": "OA Simulation #1 (Week 8 review day · Day 45–48) — 90 min, 3 problems, no notes.",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-1-num-8",
+                "text": "OA Simulation #2 (Week 10 review day) — 90 min, 3 problems, enforce strict per-problem clock.",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-1-num-9",
+                "text": "OA Simulation #3 (Week 12 review day) — 90 min, 3 problems, focus on brute-force-first partial credit if blocked.",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-1-num-10",
+                "text": "OA Simulation #4 (Week 14 review day) — 90 min, 3 problems, include 1 DP and 1 graph/DSU problem.",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-1-num-11",
+                "text": "OA Simulation #5 (Week 16 review day) — 90 min, 3 problems + 15 CS/SQL MCQs.",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-1-num-12",
+                "text": "OA Simulation #6 (Week 18 buffer) — 90 min, 3 problems, CodeSignal / HackerRank style.",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-1-num-13",
+                "text": "OA Simulation #7 (Block E1) — Full 90-minute company-style OA under proctored conditions.",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-1-num-14",
+                "text": "OA Simulation #8 (Block E1) — Full 90-minute company-style OA + immediate upsolve of any missed case.",
+                "kind": "numbered"
+              }
+            ]
+          },
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "1.5 OA score log (copy this table to track every attempt)",
+            "subtitle": null
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Date",
+              "Platform",
+              "Solved (full)",
+              "Partial",
+              "Time used",
+              "What broke"
+            ],
+            "rows": [
+              [
+                "YYYY-MM-DD",
+                "HackerRank / LC Virtual / CF Div 3",
+                "0 / 3",
+                "0 / 3",
+                "90 min",
+                "e.g. TLE on Q3 — used `input()` instead of `sys.stdin`, missed `n = 1`"
+              ]
+            ]
+          },
+          {
+            "type": "callout",
+            "variant": "gate",
+            "text": "**Gate §1.** Two consecutive simulated OAs with at least 2 of 3 problems fully passing within the time limit.",
+            "checkId": "placement-sec-1-gate-15"
+          }
+        ],
+        "checkableIds": [
+          "placement-sec-1-chk-1",
+          "placement-sec-1-chk-2",
+          "placement-sec-1-chk-3",
+          "placement-sec-1-chk-4",
+          "placement-sec-1-chk-5",
+          "placement-sec-1-chk-6",
+          "placement-sec-1-num-7",
+          "placement-sec-1-num-8",
+          "placement-sec-1-num-9",
+          "placement-sec-1-num-10",
+          "placement-sec-1-num-11",
+          "placement-sec-1-num-12",
+          "placement-sec-1-num-13",
+          "placement-sec-1-num-14",
+          "placement-sec-1-gate-15"
+        ]
+      },
+      {
+        "id": "placement-sec-2",
+        "sectionNum": "2",
+        "title": "Aptitude",
+        "format": "20 minutes a day from **Day 30** (skip if you are not targeting Indian campus drives). Aptitude is speed-conditioned pattern matching: accuracy under 60–90 seconds per question.",
+        "elements": [
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "2.1 Quantitative aptitude checklist",
+            "subtitle": null
+          },
+          {
+            "type": "checklist",
+            "groupType": "study",
+            "items": [
+              {
+                "id": "placement-sec-2-chk-1",
+                "text": "Percentages (successive percentage change, fraction-to-percentage shortcuts).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-2",
+                "text": "Profit and loss (marked price, discount, dishonest-dealer ratio).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-3",
+                "text": "Ratio and proportion (compound ratios, partnership shares).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-4",
+                "text": "Averages and weighted averages (replacement / deviation shortcut).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-5",
+                "text": "Time and work (LCM total-work method, efficiency ratios).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-6",
+                "text": "Pipes and cisterns (positive/negative work rates, alternate-hour filling).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-7",
+                "text": "Time, speed, and distance (relative speed, trains, boats and streams, circular tracks).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-8",
+                "text": "Simple and compound interest (2-year and 3-year difference formulas, half-yearly compounding).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-9",
+                "text": "Permutations and combinations (arrangements with constraints, circular permutations, selections).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-10",
+                "text": "Probability (conditional probability, complementary counting, dice/cards/urns).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-11",
+                "text": "Number systems (HCF/LCM, divisibility rules 2–13, cyclicity of unit digits, remainder theorem).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-12",
+                "text": "Mixtures and alligation (cross-ratio method, repeated replacement formula).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-13",
+                "text": "Ages (ratio shift across time).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-14",
+                "text": "Data interpretation (bar charts, pie charts, line graphs, tables — approximation before exact division).",
+                "kind": "checklist"
+              }
+            ]
+          },
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "2.2 Logical reasoning checklist",
+            "subtitle": null
+          },
+          {
+            "type": "checklist",
+            "groupType": "study",
+            "items": [
+              {
+                "id": "placement-sec-2-chk-15",
+                "text": "Number and letter series (differences, alternating series, squares/cubes).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-16",
+                "text": "Coding–decoding (positional shifts, reverse alphabet pairs).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-17",
+                "text": "Blood relations (family-tree diagramming).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-18",
+                "text": "Direction sense (coordinate tracking, shadow/turn problems).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-19",
+                "text": "Seating arrangement (linear, circular, facing inward/outward — anchor the strongest constraint first).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-20",
+                "text": "Syllogisms (Venn diagrams, \"some / all / no / possibility\" rules).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-21",
+                "text": "Classic interview puzzles (weighing coins, Monty Hall, burning ropes, river crossing).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-22",
+                "text": "Data sufficiency (check Statement I alone, Statement II alone, then combined — never assume).",
+                "kind": "checklist"
+              }
+            ]
+          },
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "2.3 Verbal ability checklist",
+            "subtitle": null
+          },
+          {
+            "type": "checklist",
+            "groupType": "study",
+            "items": [
+              {
+                "id": "placement-sec-2-chk-23",
+                "text": "Reading comprehension (main idea, tone, inference — read questions first).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-24",
+                "text": "Sentence correction (subject–verb agreement, modifiers, parallelism, tense consistency).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-25",
+                "text": "Para-jumbles (find mandatory pairs, opening topic sentence, pronoun antecedents).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-26",
+                "text": "Fill in the blanks (contextual contrast words: although, however, whereas).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-2-chk-27",
+                "text": "Synonyms and antonyms (root words, elimination by tone).",
+                "kind": "checklist"
+              }
+            ]
+          },
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "2.4 Method, resources & mock log",
+            "subtitle": null
+          },
+          {
+            "type": "checklist",
+            "groupType": "study",
+            "items": [
+              {
+                "id": "placement-sec-2-bullet-28",
+                "text": "**Daily drill (20 min):** topic-wise timed sets of **15 questions in 20 minutes**; maintain a one-page formula sheet and a short error log of slow questions.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-2-bullet-29",
+                "text": "**Weekly mock:** one mixed **60-question / 60-minute** aptitude mock on the review day.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-2-bullet-30",
+                "text": "**Resources:** IndiaBix (free, topic-wise practice), R. S. Aggarwal's *Quantitative Aptitude* and *A Modern Approach to Verbal & Non-Verbal Reasoning*, and company-specific previous papers (PrepInsta / FacePrep).",
+                "kind": "bullet"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Date",
+              "Mock source",
+              "Quant",
+              "Logical",
+              "Verbal",
+              "Total %",
+              "Time used",
+              "Weakest topic to drill"
+            ],
+            "rows": [
+              [
+                "YYYY-MM-DD",
+                "Mixed 60-Q Mock",
+                "/ 25",
+                "/ 20",
+                "/ 15",
+                "%",
+                "60 min",
+                "e.g. Seating arrangement & DI speed"
+              ]
+            ]
+          },
+          {
+            "type": "callout",
+            "variant": "gate",
+            "text": "**Gate §2.** 3 mixed mocks at ≥ 75% within time.",
+            "checkId": "placement-sec-2-gate-31"
+          }
+        ],
+        "checkableIds": [
+          "placement-sec-2-chk-1",
+          "placement-sec-2-chk-2",
+          "placement-sec-2-chk-3",
+          "placement-sec-2-chk-4",
+          "placement-sec-2-chk-5",
+          "placement-sec-2-chk-6",
+          "placement-sec-2-chk-7",
+          "placement-sec-2-chk-8",
+          "placement-sec-2-chk-9",
+          "placement-sec-2-chk-10",
+          "placement-sec-2-chk-11",
+          "placement-sec-2-chk-12",
+          "placement-sec-2-chk-13",
+          "placement-sec-2-chk-14",
+          "placement-sec-2-chk-15",
+          "placement-sec-2-chk-16",
+          "placement-sec-2-chk-17",
+          "placement-sec-2-chk-18",
+          "placement-sec-2-chk-19",
+          "placement-sec-2-chk-20",
+          "placement-sec-2-chk-21",
+          "placement-sec-2-chk-22",
+          "placement-sec-2-chk-23",
+          "placement-sec-2-chk-24",
+          "placement-sec-2-chk-25",
+          "placement-sec-2-chk-26",
+          "placement-sec-2-chk-27",
+          "placement-sec-2-gate-31"
+        ]
+      },
+      {
+        "id": "placement-sec-3",
+        "sectionNum": "3",
+        "title": "Contests",
+        "format": "Starting **Day 40**, run **one rated or virtual contest a week** (LeetCode Weekly / Biweekly, or Codeforces Div 3 / Div 4) on the weekly review day, alternating with §1 OAs.",
+        "elements": [
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "3.1 Contest discipline",
+            "subtitle": null
+          },
+          {
+            "type": "checklist",
+            "groupType": "study",
+            "items": [
+              {
+                "id": "placement-sec-3-chk-1",
+                "text": "**Optimise for speed and composure under pressure, not rating.** Treat every contest as a live screening round.",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-3-chk-2",
+                "text": "**No pausing the clock, no peeking at tags.** Read Q1 and Q2 cleanly, verify edge cases locally before submitting to avoid 5-minute wrong-answer penalties.",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-3-chk-3",
+                "text": "**Mandatory upsolve:** within 24 hours of every contest, upsolve **one unsolved problem** immediately above your level and add it to the weakness ledger (D+2, D+7, D+21).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-3-chk-4",
+                "text": "**Post-contest audit:** record why you lost time (reading misinterpretation, wrong complexity, off-by-one bug, or missing pattern).",
+                "kind": "checklist"
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "variant": "gate",
+            "text": "**Gate §3.** Solve the first 2 problems of a LeetCode weekly contest within 30 minutes, 3 weeks in a row.",
+            "checkId": "placement-sec-3-gate-5"
+          }
+        ],
+        "checkableIds": [
+          "placement-sec-3-chk-1",
+          "placement-sec-3-chk-2",
+          "placement-sec-3-chk-3",
+          "placement-sec-3-chk-4",
+          "placement-sec-3-gate-5"
+        ]
+      },
+      {
+        "id": "placement-sec-4",
+        "sectionNum": "4",
+        "title": "Debugging and dry-running",
+        "format": "Interview editors rarely have a step-debugger. Candidates who trace code systematically with a variable table pass; candidates who guess-and-patch fail.",
+        "elements": [
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "4.1 Debugging checklist",
+            "subtitle": null
+          },
+          {
+            "type": "checklist",
+            "groupType": "study",
+            "items": [
+              {
+                "id": "placement-sec-4-chk-1",
+                "text": "Dry-run a solution on a 4–6 element input using a **variable table** (one column per variable/pointer, one row per iteration).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-4-chk-2",
+                "text": "Design a 7-case edge suite before running code: empty, single element, all equal, negatives, duplicates, maximum size, and overflow/modulo.",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-4-chk-3",
+                "text": "Recognise the six classic interview bugs on sight: off-by-one (`<` vs `<=`), wrong loop bound, mutated input parameter, shallow 2D copy (`[[0]*n]*m`), missed visited marking on enqueue, and negative integer division (`-7 // 2 == -4`).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-4-chk-4",
+                "text": "Read Python stack traces bottom-up (exception type → offending line → caller frame) in under 10 seconds.",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-4-chk-5",
+                "text": "Avoid chaotic `print()` debugging in interviews: narrate your dry-run state transitions aloud instead.",
+                "kind": "checklist"
+              }
+            ]
+          },
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "4.2 Find-the-bug drills (10 rounds)",
+            "subtitle": null
+          },
+          {
+            "type": "paragraph",
+            "text": "Take 10 of your own past accepted solutions, inject one subtle bug into each (wrong boundary, flipped comparison, missing base case, shallow copy, wrong pop order), wait 3 days (or swap with a study partner), and locate the bug by dry-running only — **5 minutes max per drill**:"
+          },
+          {
+            "type": "checklist",
+            "groupType": "practice",
+            "items": [
+              {
+                "id": "placement-sec-4-num-6",
+                "text": "Bug drill #1 — Binary search lower/upper bound (inject off-by-one in `mid` or `hi`).",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-4-num-7",
+                "text": "Bug drill #2 — Sliding window (inject wrong shrink condition or stale counter update).",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-4-num-8",
+                "text": "Bug drill #3 — Linked list reversal / splice (inject wrong pointer reassignment order).",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-4-num-9",
+                "text": "Bug drill #4 — Monotonic stack (inject missing sentinel or wrong `<` vs `<=`).",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-4-num-10",
+                "text": "Bug drill #5 — Binary tree recursion (inject wrong base-case return value for negatives).",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-4-num-11",
+                "text": "Bug drill #6 — Backtracking with duplicates (inject broken dedupe skip condition).",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-4-num-12",
+                "text": "Bug drill #7 — Multi-source BFS (inject visited marked on dequeue instead of enqueue).",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-4-num-13",
+                "text": "Bug drill #8 — Dijkstra / Bellman–Ford (inject missing stale-entry skip or in-place relaxation).",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-4-num-14",
+                "text": "Bug drill #9 — 0/1 Knapsack 1D (inject forward capacity loop instead of backward).",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-4-num-15",
+                "text": "Bug drill #10 — 2D DP grid (inject `[[0]*n]*m` shallow row aliasing or bad first row/col init).",
+                "kind": "numbered"
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "variant": "gate",
+            "text": "**Gate §4.** Dry-run any of your Part 07 templates on a fresh input without running code, and get the right output.",
+            "checkId": "placement-sec-4-gate-16"
+          }
+        ],
+        "checkableIds": [
+          "placement-sec-4-chk-1",
+          "placement-sec-4-chk-2",
+          "placement-sec-4-chk-3",
+          "placement-sec-4-chk-4",
+          "placement-sec-4-chk-5",
+          "placement-sec-4-num-6",
+          "placement-sec-4-num-7",
+          "placement-sec-4-num-8",
+          "placement-sec-4-num-9",
+          "placement-sec-4-num-10",
+          "placement-sec-4-num-11",
+          "placement-sec-4-num-12",
+          "placement-sec-4-num-13",
+          "placement-sec-4-num-14",
+          "placement-sec-4-num-15",
+          "placement-sec-4-gate-16"
+        ]
+      },
+      {
+        "id": "placement-sec-5",
+        "sectionNum": "5",
+        "title": "HLD primer (fresher level)",
+        "format": "30–45 minutes. Freshers and SDE-1 candidates are not expected to design Google Spanner; they are expected to structure requirements, compute back-of-the-envelope numbers, pick sensible components, and defend 2–3 trade-offs cleanly.",
+        "elements": [
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "5.1 Core building blocks",
+            "subtitle": null
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Component",
+              "What it does",
+              "Key concept / trade-off to state"
+            ],
+            "rows": [
+              [
+                "**Load balancer**",
+                "Distributes traffic across stateless app servers (L4 TCP vs L7 HTTP)",
+                "Health checks, round-robin vs least-connections; eliminates single server bottleneck"
+              ],
+              [
+                "**Cache (Redis / Memcached)**",
+                "Serves hot reads in < 1 ms from RAM",
+                "Cache-aside vs write-through; eviction (LRU/LFU); TTL + invalidation thundering herd"
+              ],
+              [
+                "**CDN**",
+                "Caches static assets (images, JS, video) at edge PoPs near users",
+                "Cuts origin bandwidth & latency; push vs pull; versioned URLs for invalidation"
+              ],
+              [
+                "**SQL vs NoSQL**",
+                "Relational ACID tables vs key-value / document / wide-column stores",
+                "SQL for strict schema, joins & transactions; NoSQL for horizontal write scale & flexible schema"
+              ],
+              [
+                "**Replication**",
+                "Copies data to followers for availability and read scaling",
+                "Sync (zero data loss, higher write latency) vs async (fast writes, replication lag / stale reads)"
+              ],
+              [
+                "**Sharding & consistent hashing**",
+                "Partitions data horizontally across machines",
+                "Shard key choice prevents hot partitions; consistent hashing with virtual nodes minimises key movement on resize"
+              ],
+              [
+                "**Message queue (Kafka / SQS)**",
+                "Decouples producers and consumers asynchronously",
+                "Absorbs traffic spikes, enables retries + dead-letter queues; at-least-once delivery needs idempotent consumers"
+              ],
+              [
+                "**Rate limiter**",
+                "Caps requests per user/IP/API key to prevent abuse & cascading failure",
+                "Token bucket (allows bursts) vs sliding window log/counter; Redis atomic Lua script for distributed counters"
+              ],
+              [
+                "**Blob storage (S3 / GCS)**",
+                "Stores large unstructured files cheaply with 11-nines durability",
+                "Pre-signed URLs let clients upload/download directly without proxying bytes through app servers"
+              ],
+              [
+                "**Monitoring & observability**",
+                "Metrics (latency p50/p99, QPS, errors), structured logs, distributed traces",
+                "Alert on symptoms (SLO error budget burn), not just CPU percentage"
+              ]
+            ]
+          },
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "5.2 The 6-step HLD frame (use every time)",
+            "subtitle": null
+          },
+          {
+            "type": "checklist",
+            "groupType": "practice",
+            "items": [
+              {
+                "id": "placement-sec-5-num-1",
+                "text": "**Requirements (4 min):** 3–4 functional requirements, 3 non-functional requirements (latency, availability vs consistency, scale/DAU).",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-5-num-2",
+                "text": "**Back-of-the-envelope estimates (4 min):** QPS (read vs write ratio), storage over 5 years, bandwidth/cache size.",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-5-num-3",
+                "text": "**API design (4 min):** Clean REST endpoints or RPC signatures with key request/response fields and pagination/idempotency keys.",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-5-num-4",
+                "text": "**Data model (5 min):** Core tables/collections, primary keys, indexes, and SQL vs NoSQL justification.",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-5-num-5",
+                "text": "**High-level diagram (10 min):** Client → CDN/LB → stateless API servers → Cache + DB + Queue + Workers. Walk the read path and write path end-to-end.",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-5-num-6",
+                "text": "**Deep dive & trade-offs (10 min):** Pick 2 bottlenecks (hot keys, sharding, consistency, failure modes) and defend concrete trade-offs.",
+                "kind": "numbered"
+              }
+            ]
+          },
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "5.3 Four rehearsed fresher designs",
+            "subtitle": null
+          },
+          {
+            "type": "subheading",
+            "variant": "group",
+            "title": "Design 1 — URL Shortener (TinyURL)",
+            "subtitle": null
+          },
+          {
+            "type": "checklist",
+            "groupType": "study",
+            "items": [
+              {
+                "id": "placement-sec-5-bullet-7",
+                "text": "**Requirements:** Shorten long URL to 7-char alias; redirect `GET /{code}` in < 20 ms p99; 100M writes/month (~40 write QPS), 100:1 read-heavy (~4K read QPS); optional expiry.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-5-bullet-8",
+                "text": "**API:** `POST /api/v1/urls { long_url, expires_at? } → { short_url }`; `GET /{code} → 302 Found (Location: long_url)`.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-5-bullet-9",
+                "text": "**Data model:** `urls(short_code PK, long_url, created_at, expires_at)`. 7 base62 chars = `62⁷ ≈ 3.5 trillion` unique codes. ~500 bytes/row → ~3 TB over 5 years.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-5-bullet-10",
+                "text": "**High-level diagram:** Client → LB → URL Service → Redis cache (80/20 rule: cache hot 20% mappings) → Sharded SQL / DynamoDB + ZooKeeper/Snowflake counter range allocator (each app server claims a block of 1M IDs and base62-encodes locally).",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-5-bullet-11",
+                "text": "**3 trade-offs:** (1) **301 vs 302 redirect** — 301 is browser-cached (less server load) but breaks click analytics; 302 hits server every time (enables analytics). (2) **Counter + Base62 vs MD5 hash** — counter guarantees zero collisions without DB lookup; MD5 needs collision retries. (3) **Pre-allocated ID ranges** — avoids single-DB auto-increment contention at the cost of small unused ID gaps on crash.",
+                "kind": "bullet"
+              }
+            ]
+          },
+          {
+            "type": "subheading",
+            "variant": "group",
+            "title": "Design 2 — Distributed Rate Limiter",
+            "subtitle": null
+          },
+          {
+            "type": "checklist",
+            "groupType": "study",
+            "items": [
+              {
+                "id": "placement-sec-5-bullet-12",
+                "text": "**Requirements:** Enforce per-user / per-API-key quotas (e.g. 100 req/min); < 5 ms overhead; accurate across multiple API gateway instances; return `429 Too Many Requests` with `Retry-After`.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-5-bullet-13",
+                "text": "**API:** Gateway middleware `allow(client_key, endpoint_rule) → { allowed: bool, remaining: int, reset_ts: int }`.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-5-bullet-14",
+                "text": "**Data model:** Redis keys `rl:{rule}:{client_key}` storing token count + last refill timestamp (Token Bucket) or sorted set of timestamps (Sliding Window Log).",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-5-bullet-15",
+                "text": "**High-level diagram:** Client → API Gateway (rate-limiter middleware) → Redis cluster (atomic Lua script executes read-refill-decrement in one round trip) → downstream services. Rules stored in config DB and cached locally in gateway memory.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-5-bullet-16",
+                "text": "**3 trade-offs:** (1) **Token bucket vs fixed window** — fixed window suffers 2× burst at boundary edges; token bucket smooths steady rate while allowing bounded bursts. (2) **Fail-open vs fail-closed** when Redis is down — fail-open preserves availability for legitimate users; fail-closed protects fragile downstream DBs. (3) **Strict atomic Redis Lua vs local in-memory batch sync** — Lua gives tight global accuracy with 1 network hop; local batching cuts Redis QPS 10× at the cost of slight over-admission.",
+                "kind": "bullet"
+              }
+            ]
+          },
+          {
+            "type": "subheading",
+            "variant": "group",
+            "title": "Design 3 — 1-to-1 Chat App (WhatsApp / Messenger)",
+            "subtitle": null
+          },
+          {
+            "type": "checklist",
+            "groupType": "study",
+            "items": [
+              {
+                "id": "placement-sec-5-bullet-17",
+                "text": "**Requirements:** Real-time 1-to-1 messaging with < 200 ms delivery, sent/delivered/read receipts, offline message storage, message history sync across devices; 50M DAU.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-5-bullet-18",
+                "text": "**API:** Persistent WebSocket connection `ws://chat/connect` (`send_msg { client_msg_id, to_user, body }`, `ack { msg_id, status }`); REST `GET /conversations/{id}/messages?before_id=...` for history.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-5-bullet-19",
+                "text": "**Data model:** `messages(conversation_id PARTITION KEY, message_id CLUSTERING KEY DESC, sender_id, body, status, created_at)` in wide-column store (Cassandra / DynamoDB) for fast range scans; Redis `user_session:{user_id} → gateway_server_id`.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-5-bullet-20",
+                "text": "**High-level diagram:** Client A ⇄ Chat Gateway 1 (WebSocket) → Message Service → persists to DB + looks up Client B's gateway in Redis → pushes to Chat Gateway 2 → Client B (or pushes to Notification Service via Kafka if B is offline).",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-5-bullet-21",
+                "text": "**3 trade-offs:** (1) **WebSockets vs HTTP long polling** — WebSockets cut header overhead and enable true bi-directional push, but require stateful gateway connection tracking. (2) **Client-generated UUID / Snowflake IDs** — ensures idempotency on retry and total ordering per conversation without clock-skew bugs. (3) **Wide-column store vs relational SQL** — chat history is append-heavy with sequential partition reads, matching LSM-tree storage cleanly.",
+                "kind": "bullet"
+              }
+            ]
+          },
+          {
+            "type": "subheading",
+            "variant": "group",
+            "title": "Design 4 — News Feed (Twitter / Instagram Home Timeline)",
+            "subtitle": null
+          },
+          {
+            "type": "checklist",
+            "groupType": "study",
+            "items": [
+              {
+                "id": "placement-sec-5-bullet-22",
+                "text": "**Requirements:** Publish posts (text/media), follow users, fetch home timeline ranked reverse-chronologically in < 200 ms p99; 100M DAU, heavily read-dominated.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-5-bullet-23",
+                "text": "**API:** `POST /api/v1/posts { text, media_url? }`; `POST /api/v1/follow { target_user_id }`; `GET /api/v1/feed?cursor=...&limit=20`.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-5-bullet-24",
+                "text": "**Data model:** `posts(post_id PK, author_id, content, created_at)`, `follows(follower_id, followee_id)` (indexed both ways), and per-user Redis list `feed:{user_id}` storing the latest ~500 `post_id`s.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-5-bullet-25",
+                "text": "**High-level diagram:** Write path: Post Service saves post → publishes event to Kafka → Fan-out Workers push `post_id` to followers' Redis feed caches. Read path: Feed Service reads `post_id` list from Redis → hydrates post/author objects from Post Cache / DB + merges celebrity posts on read.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-5-bullet-26",
+                "text": "**3 trade-offs:** (1) **Fan-out on write vs fan-out on read (hybrid)** — fan-out on write gives O(1) fast reads for normal users, while celebrities (millions of followers) use fan-out on read to avoid massive write amplification. (2) **Store only `post_id`s in feed cache** — keeps RAM small and avoids stale edits/deletions at the cost of one hydration batch lookup. (3) **Cursor pagination vs offset pagination** — cursor (`before_post_id`) stays O(log n) and avoids duplicate/skipped posts as new items arrive.",
+                "kind": "bullet"
+              }
+            ]
+          },
+          {
+            "type": "callout",
+            "variant": "gate",
+            "text": "**Gate §5.** Present the URL shortener in 20 minutes, including a capacity estimate.",
+            "checkId": "placement-sec-5-gate-27"
+          }
+        ],
+        "checkableIds": [
+          "placement-sec-5-num-1",
+          "placement-sec-5-num-2",
+          "placement-sec-5-num-3",
+          "placement-sec-5-num-4",
+          "placement-sec-5-num-5",
+          "placement-sec-5-num-6",
+          "placement-sec-5-gate-27"
+        ]
+      },
+      {
+        "id": "placement-sec-6",
+        "sectionNum": "6",
+        "title": "Resume and project pitch",
+        "format": "Your resume buys the OA/screen; your 60-second project pitch sets the ceiling for the first 10 minutes of every technical round.",
+        "elements": [
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "6.1 Fresher resume checklist",
+            "subtitle": null
+          },
+          {
+            "type": "checklist",
+            "groupType": "study",
+            "items": [
+              {
+                "id": "placement-sec-6-chk-1",
+                "text": "**Strictly one page** — zero exceptions for freshers and < 5 YoE candidates.",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-6-chk-2",
+                "text": "**Quantified project bullets** using Action + System/Tech + Measurable Result (latency, throughput, accuracy delta, users, or benchmarked speedup — never vague \"worked on\").",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-6-chk-3",
+                "text": "**Skills section mirrors the target job description** — list only languages, frameworks, and databases you can defend live in an interview.",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-6-chk-4",
+                "text": "**No skill rating bars, star icons, or multi-column Canva gimmicks** — single-column, selectable-text, ATS-friendly PDF (LaTeX / Jake's Resume style).",
+                "kind": "checklist"
+              },
+              {
+                "id": "placement-sec-6-chk-5",
+                "text": "**Every project has a clickable GitHub link** with a clean README, architecture diagram, and reproducible run command.",
+                "kind": "checklist"
+              }
+            ]
+          },
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "6.2 The 60-second project pitch formula",
+            "subtitle": null
+          },
+          {
+            "type": "paragraph",
+            "text": "Prepare and rehearse one tight 60-second pitch for each of your top 2 projects:"
+          },
+          {
+            "type": "checklist",
+            "groupType": "practice",
+            "items": [
+              {
+                "id": "placement-sec-6-num-6",
+                "text": "**Problem (10s):** What concrete problem existed and why existing tools/baselines fell short.",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-6-num-7",
+                "text": "**Your role (10s):** Exactly what *you* designed and owned end-to-end.",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-6-num-8",
+                "text": "**Hardest technical decision (20s):** One real bottleneck or trade-off (e.g. indexing strategy, race condition, memory cap, latency budget) and why you chose X over Y.",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-6-num-9",
+                "text": "**Result (10s):** Concrete numbers (p99 latency, F1/NDCG lift, test coverage, cost drop).",
+                "kind": "numbered"
+              },
+              {
+                "id": "placement-sec-6-num-10",
+                "text": "**What you'd change (10s):** One honest architectural improvement you would make at 10× scale.",
+                "kind": "numbered"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "*Cross-reference:* For the complete profile, resume, GitHub surface, and recruiter screening playbook, see **ML Roadmap Level 17.7 (Profile, Resume & Screening Surface)** — do not duplicate that work."
+          },
+          {
+            "type": "callout",
+            "variant": "gate",
+            "text": "**Gate §6.** Resume reviewed by one senior or peer; project pitch recorded and under 90 seconds.",
+            "checkId": "placement-sec-6-gate-11"
+          }
+        ],
+        "checkableIds": [
+          "placement-sec-6-chk-1",
+          "placement-sec-6-chk-2",
+          "placement-sec-6-chk-3",
+          "placement-sec-6-chk-4",
+          "placement-sec-6-chk-5",
+          "placement-sec-6-num-6",
+          "placement-sec-6-num-7",
+          "placement-sec-6-num-8",
+          "placement-sec-6-num-9",
+          "placement-sec-6-num-10",
+          "placement-sec-6-gate-11"
+        ]
+      },
+      {
+        "id": "placement-sec-7",
+        "sectionNum": "7",
+        "title": "OA extras (optional, for harder online tests)",
+        "format": "Optional, high-leverage algorithms that rarely appear in standard phone screens but regularly decide Q3/Q4 on tough online tests (Google OA, Uber, Atlassian, Quant/HFT).",
+        "elements": [
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "7.1 The five OA extras",
+            "subtitle": null
+          },
+          {
+            "type": "checklist",
+            "groupType": "study",
+            "items": [
+              {
+                "id": "placement-sec-7-bullet-1",
+                "text": "**Fenwick tree (Binary Indexed Tree):** supports point updates and prefix-sum queries in `O(log n)` using `i += i & -i` (update) and `i -= i & -i` (query), in 15 lines of code — half the code of a segment tree (Template §2.39).",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-7-bullet-2",
+                "text": "**Bridges and articulation points (Tarjan's algorithm):** single DFS tracking discovery time `disc[u]` and lowest reachable ancestor `low[u]`. An edge `(u, v)` is a bridge iff `low[v] > disc[u]`; a non-root node `u` is an articulation point iff `low[v] >= disc[u]` for some child `v` (Template §2.40).",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-7-bullet-3",
+                "text": "**Euler path (Hierholzer's algorithm):** traverses every *edge* exactly once in `O(E log E)` (or `O(E)` without lexical sorting). Pop edges greedily from an adjacency list/heap and append the vertex to the path in post-order, then reverse.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-7-bullet-4",
+                "text": "**String hashing (polynomial rolling hash & double hashing):** maps any substring `s[l..r]` to an integer hash in `O(1)` after `O(n)` prefix precomputation; pair with binary search on answer length, and use two independent moduli (`10⁹+7`, `10⁹+9`) to kill birthday collisions.",
+                "kind": "bullet"
+              },
+              {
+                "id": "placement-sec-7-bullet-5",
+                "text": "**Meet in the middle:** when `n ≤ 40` (`2⁴⁰` is impossible, `2²⁰ ≈ 10⁶` is easy), split the array in half, enumerate all `2^(n/2)` subset sums on each side, sort the right half, and binary-search/two-pointer the complement.",
+                "kind": "bullet"
+              }
+            ]
+          },
+          {
+            "type": "subheading",
+            "variant": "practice",
+            "title": "7.2 OA extras practice ladder",
+            "subtitle": null
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Tier",
+              "Problem",
+              "Cue",
+              "Target"
+            ],
+            "rows": [
+              [
+                "Medium",
+                "Range Sum Query – Mutable (LC 307)",
+                "Fenwick tree (BIT) point update and prefix query",
+                "25 min"
+              ],
+              [
+                "Hard",
+                "Critical Connections in a Network (LC 1192)",
+                "Tarjan DFS discovery and low-link bridge check",
+                "35 min"
+              ],
+              [
+                "Hard",
+                "Reconstruct Itinerary (LC 332)",
+                "Hierholzer Eulerian path with min-heap lexical order",
+                "35 min"
+              ],
+              [
+                "Hard",
+                "Longest Duplicate Substring (LC 1044)",
+                "Binary search on length + polynomial rolling hash",
+                "45 min"
+              ],
+              [
+                "Hard",
+                "Partition Array Into Two Arrays to Minimize Sum Difference (LC 2035)",
+                "Meet in the middle grouped by subset size + bisect",
+                "45 min"
+              ]
+            ]
+          },
+          {
+            "type": "callout",
+            "variant": "gate",
+            "text": "**Gate §7.** Fenwick tree and Tarjan's bridges written from memory once.",
+            "checkId": "placement-sec-7-gate-6"
+          }
+        ],
+        "checkableIds": [
+          "placement-sec-7-gate-6"
+        ]
+      }
+    ],
+    "checkableIds": [
+      "placement-sec-1-chk-1",
+      "placement-sec-1-chk-2",
+      "placement-sec-1-chk-3",
+      "placement-sec-1-chk-4",
+      "placement-sec-1-chk-5",
+      "placement-sec-1-chk-6",
+      "placement-sec-1-num-7",
+      "placement-sec-1-num-8",
+      "placement-sec-1-num-9",
+      "placement-sec-1-num-10",
+      "placement-sec-1-num-11",
+      "placement-sec-1-num-12",
+      "placement-sec-1-num-13",
+      "placement-sec-1-num-14",
+      "placement-sec-1-gate-15",
+      "placement-sec-2-chk-1",
+      "placement-sec-2-chk-2",
+      "placement-sec-2-chk-3",
+      "placement-sec-2-chk-4",
+      "placement-sec-2-chk-5",
+      "placement-sec-2-chk-6",
+      "placement-sec-2-chk-7",
+      "placement-sec-2-chk-8",
+      "placement-sec-2-chk-9",
+      "placement-sec-2-chk-10",
+      "placement-sec-2-chk-11",
+      "placement-sec-2-chk-12",
+      "placement-sec-2-chk-13",
+      "placement-sec-2-chk-14",
+      "placement-sec-2-chk-15",
+      "placement-sec-2-chk-16",
+      "placement-sec-2-chk-17",
+      "placement-sec-2-chk-18",
+      "placement-sec-2-chk-19",
+      "placement-sec-2-chk-20",
+      "placement-sec-2-chk-21",
+      "placement-sec-2-chk-22",
+      "placement-sec-2-chk-23",
+      "placement-sec-2-chk-24",
+      "placement-sec-2-chk-25",
+      "placement-sec-2-chk-26",
+      "placement-sec-2-chk-27",
+      "placement-sec-2-gate-31",
+      "placement-sec-3-chk-1",
+      "placement-sec-3-chk-2",
+      "placement-sec-3-chk-3",
+      "placement-sec-3-chk-4",
+      "placement-sec-3-gate-5",
+      "placement-sec-4-chk-1",
+      "placement-sec-4-chk-2",
+      "placement-sec-4-chk-3",
+      "placement-sec-4-chk-4",
+      "placement-sec-4-chk-5",
+      "placement-sec-4-num-6",
+      "placement-sec-4-num-7",
+      "placement-sec-4-num-8",
+      "placement-sec-4-num-9",
+      "placement-sec-4-num-10",
+      "placement-sec-4-num-11",
+      "placement-sec-4-num-12",
+      "placement-sec-4-num-13",
+      "placement-sec-4-num-14",
+      "placement-sec-4-num-15",
+      "placement-sec-4-gate-16",
+      "placement-sec-5-num-1",
+      "placement-sec-5-num-2",
+      "placement-sec-5-num-3",
+      "placement-sec-5-num-4",
+      "placement-sec-5-num-5",
+      "placement-sec-5-num-6",
+      "placement-sec-5-gate-27",
+      "placement-sec-6-chk-1",
+      "placement-sec-6-chk-2",
+      "placement-sec-6-chk-3",
+      "placement-sec-6-chk-4",
+      "placement-sec-6-chk-5",
+      "placement-sec-6-num-6",
+      "placement-sec-6-num-7",
+      "placement-sec-6-num-8",
+      "placement-sec-6-num-9",
+      "placement-sec-6-num-10",
+      "placement-sec-6-gate-11",
+      "placement-sec-7-gate-6"
     ]
   },
   "cheatSheets": {

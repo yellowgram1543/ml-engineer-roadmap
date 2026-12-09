@@ -17,6 +17,8 @@ import {
   Flame,
   FileCode,
   Database,
+  Briefcase,
+  Brain,
 } from 'lucide-react';
 import { DsaRoadmapData, DsaPhase } from '../types/dsaRoadmap';
 import { useDsaProgressStore, computeDsaCompletion } from '../store/useDsaProgressStore';
@@ -45,6 +47,9 @@ export const DsaHomePage: React.FC<DsaHomePageProps> = ({ data }) => {
       ids.push(...p.checkableIds);
     }
     ids.push(...data.appliedTrack.checkableIds);
+    if (data.placementTrack) {
+      ids.push(...data.placementTrack.checkableIds);
+    }
     return Array.from(new Set(ids));
   }, [data]);
 
@@ -67,7 +72,7 @@ export const DsaHomePage: React.FC<DsaHomePageProps> = ({ data }) => {
               </h1>
               <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
                 A focused, timed execution system for <strong className="font-semibold text-slate-900">SDEs, ML Engineers, and Applied Scientists</strong>. 
-                {data.cheatSheets?.patterns?.length || 22} core patterns, ~250 curated problems, active concept drills, spaced repetition checkpoints, and a parallel ML engineering track.
+                {data.cheatSheets?.patterns?.length || 37} core patterns, {data.meta.totalProblems} curated problems, active concept drills, spaced repetition checkpoints, and parallel Applied Scientist &amp; Placement tracks.
               </p>
 
               {/* Progress Summary Card */}
@@ -130,7 +135,7 @@ export const DsaHomePage: React.FC<DsaHomePageProps> = ({ data }) => {
                     The 100-Day Plan at a Glance
                   </span>
                   <span className="font-mono-code text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                    5 Phases · 31 Blocks
+                    {data.phases.length} Phases · {data.meta.totalBlocks} Blocks
                   </span>
                 </div>
 
@@ -343,14 +348,6 @@ export const DsaHomePage: React.FC<DsaHomePageProps> = ({ data }) => {
                         <strong className="font-semibold text-slate-800">Phase Goal:</strong> {phase.goal}
                       </p>
                     )}
-
-                    {phase.code === 'D' && (
-                      <div className="mt-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs text-amber-900 flex items-center justify-between">
-                        <span>
-                          <strong>Note:</strong> Phase D curriculum is synthesized from the master schedule. If you add <code className="font-mono-code bg-amber-100 px-1 py-0.5 rounded">part-04-days-63-82.md</code>, running <code className="font-mono-code bg-amber-100 px-1 py-0.5 rounded">npm run parse</code> will hydrate all custom problem cards.
-                        </span>
-                      </div>
-                    )}
                   </div>
 
                   {/* Blocks Grid */}
@@ -407,8 +404,129 @@ export const DsaHomePage: React.FC<DsaHomePageProps> = ({ data }) => {
               );
             })}
           </div>
+          {/* ───────────────── PARALLEL TRACKS CARDS ───────────────── */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+            <Link
+              to="/dsa/applied-track"
+              className="group rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50/70 via-white to-white p-6 shadow-xs hover:border-sky-400 hover:shadow-md transition-all flex flex-col justify-between gap-4"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-800">
+                    <Brain className="h-3.5 w-3.5" />
+                    <span>Part 06 · Parallel Track</span>
+                  </span>
+                  <span className="font-mono-code text-xs font-bold text-sky-800">
+                    {computeDsaCompletion(checked, data.appliedTrack.checkableIds).pct}% done
+                  </span>
+                </div>
+                <h3 className="font-display text-xl font-bold text-slate-900 group-hover:text-sky-700 transition">
+                  The Applied Scientist Track
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  ML coding from scratch, SQL, ML theory, probability, experimentation, ML system design, and CS fundamentals (OS, DBMS, CN, OOP, SDE SQL).
+                </p>
+              </div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700">
+                <span>Open Applied Scientist Track</span>
+                <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </div>
+            </Link>
+
+            {data.placementTrack && (
+              <Link
+                to="/dsa/placement-track"
+                className="group rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50/70 via-white to-white p-6 shadow-xs hover:border-indigo-400 hover:shadow-md transition-all flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-800">
+                      <Briefcase className="h-3.5 w-3.5" />
+                      <span>Part 08 · Parallel Track</span>
+                    </span>
+                    <span className="font-mono-code text-xs font-bold text-indigo-800">
+                      {computeDsaCompletion(checked, data.placementTrack.checkableIds).pct}% done
+                    </span>
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-slate-900 group-hover:text-indigo-700 transition">
+                    The Placement Track (OA · Aptitude · HLD)
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Online assessments (HackerRank, Codility, CodeSignal), campus aptitude, weekly contests, dry-run debugging drills, fresher HLD primer, resume pitch, and OA extras.
+                  </p>
+                </div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700">
+                  <span>Open Placement Track</span>
+                  <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </div>
+              </Link>
+            )}
+          </div>
         </div>
       </section>
+
+      {/* ───────────────── WEEK-BY-WEEK SCHEDULE & CHECKPOINTS ───────────────── */}
+      {data.schedule.length > 0 && (
+        <section className="py-12 border-t border-slate-200/80 bg-[#fcfcfd]">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-2.5">
+                <Calendar className="h-6 w-6 text-emerald-600" />
+                <div>
+                  <h2 className="font-display text-2xl font-bold text-slate-900">
+                    Week-by-Week Schedule &amp; Checkpoints
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    100 study days across 17 weeks (6 study days + 1 weekly review day) + Week 18 buffer. Checkpoints on Days {data.checkpoints.map((c) => c.day).join(', ')}.
+                  </p>
+                </div>
+              </div>
+              <Link
+                to="/dsa/checkpoints"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800"
+              >
+                <span>Open Checkpoints &amp; Weakness Ledger</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
+              <table className="min-w-full divide-y divide-slate-200 text-left text-xs sm:text-sm">
+                <thead className="bg-slate-50 font-mono-code uppercase tracking-wider text-slate-600 text-[11px]">
+                  <tr>
+                    <th className="px-4 py-2.5 w-16 text-center">Week</th>
+                    <th className="px-4 py-2.5 w-24">Days</th>
+                    <th className="px-4 py-2.5 w-20 text-center">Phase</th>
+                    <th className="px-4 py-2.5">Blocks</th>
+                    <th className="px-4 py-2.5">Checkpoint / Weekly Review</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-700">
+                  {data.schedule.map((w) => (
+                    <tr key={w.week} className="hover:bg-slate-50/70">
+                      <td className="px-4 py-2.5 text-center font-mono-code font-bold text-slate-900">
+                        {w.week}
+                      </td>
+                      <td className="px-4 py-2.5 font-mono-code text-xs text-slate-600">
+                        {w.days}
+                      </td>
+                      <td className="px-4 py-2.5 text-center font-mono-code font-semibold text-emerald-700">
+                        {w.phase}
+                      </td>
+                      <td className="px-4 py-2.5 text-slate-800">
+                        <RichText text={w.blocks} />
+                      </td>
+                      <td className="px-4 py-2.5 text-xs font-medium text-slate-700">
+                        <RichText text={w.checkpoint} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ───────────────── TEN RULES SECTION ───────────────── */}
       <section className="py-14 border-t border-slate-200 bg-white">

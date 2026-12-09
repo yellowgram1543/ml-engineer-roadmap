@@ -1,6 +1,6 @@
 # THE APPLIED SCIENTIST TRACK
 
-**ML coding · SQL · ML theory · Probability · Experimentation · ML system design · CS fundamentals**
+**ML coding · SQL · ML theory · Probability · Experimentation · ML system design · CS fundamentals · Placement track → Part 08**
 
 > **How to use this file.** It runs in parallel with the DSA plan at ~25 minutes/day from Day 1, and takes over Days 91–95. Everything here is interview-shaped: what gets asked, what a good answer contains, and what a weak answer sounds like.
 
@@ -8,7 +8,7 @@
 
 | Role | §1 ML coding | §2 SQL | §3 ML theory | §4 Probability | §5 Experimentation | §6 ML system design | §7 CS fundamentals |
 |---|---|---|---|---|---|---|---|
-| **SDE (generalist)** | optional | yes | no | light | no | replaces with HLD | **required** |
+| **SDE (generalist)** | optional | yes | no | light | no | replaces with HLD (Part 08 §5) | **required** |
 | **ML Engineer** | **required** | yes | **required** | yes | yes | **required** | light |
 | **Applied Scientist** | **required** | yes | **required** | **required** | **required** | yes | light |
 

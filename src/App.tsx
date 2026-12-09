@@ -15,6 +15,7 @@ import { DsaHomePage } from './pages/DsaHomePage';
 import { DsaBlockPage } from './pages/DsaBlockPage';
 import { DsaPatternsPage } from './pages/DsaPatternsPage';
 import { DsaAppliedTrackPage } from './pages/DsaAppliedTrackPage';
+import { DsaPlacementTrackPage } from './pages/DsaPlacementTrackPage';
 import { DsaCheckpointsPage } from './pages/DsaCheckpointsPage';
 import { DsaNegotiationPage } from './pages/DsaNegotiationPage';
 import { DsaSqlPage } from './pages/DsaSqlPage';
@@ -51,6 +52,7 @@ export function AppRoutes() {
           <Route path="/dsa/cheatsheets" element={<DsaCheatsheetsPage data={dsaData} />} />
           <Route path="/dsa/cs-fundamentals" element={<DsaCsFundamentalsPage data={dsaData} />} />
           <Route path="/dsa/applied-track" element={<DsaAppliedTrackPage data={dsaData} />} />
+          <Route path="/dsa/placement-track" element={<DsaPlacementTrackPage data={dsaData} />} />
           <Route path="/dsa/checkpoints" element={<DsaCheckpointsPage data={dsaData} />} />
           <Route path="/dsa/negotiation" element={<DsaNegotiationPage data={dsaData} />} />
 

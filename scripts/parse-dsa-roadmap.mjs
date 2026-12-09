@@ -730,6 +730,88 @@ function parseAppliedTrack(allCheckableIds) {
 }
 
 // ─────────────────────────────────────────────────────────────
+// Parse Part 08: Placement Track
+// ─────────────────────────────────────────────────────────────
+function parsePlacementTrack(allCheckableIds) {
+  const filePath = path.join(dsaDir, 'part-08-placement-track.md');
+  if (!fs.existsSync(filePath)) {
+    return null;
+  }
+  const content = fs.readFileSync(filePath, 'utf8');
+  const lines = content.split(/\r?\n/);
+
+  const title = 'The Placement Track';
+  const subtitle = 'Online assessments · Aptitude · Contests · Debugging · HLD primer · Resume · OA extras';
+  let intro = '';
+  let roleMatrix = null;
+
+  for (let i = 0; i < Math.min(lines.length, 25); i++) {
+    const l = lines[i].trim();
+    if (l.startsWith('> **How to use this file.**')) {
+      intro = l.replace(/^>\s*/, '').trim();
+    }
+  }
+
+  const h2Sections = splitByHeading(lines, '##');
+  const sections = [];
+  const trackCheckables = [];
+
+  const introSec = h2Sections.find((s) => s.heading === null);
+  if (introSec) {
+    const tbl = parseTable(introSec.lines);
+    if (tbl) roleMatrix = tbl;
+  }
+
+  for (const sec of h2Sections) {
+    const h = (sec.heading || '').trim();
+    if (!h) continue;
+
+    if (h.includes('Who needs what') || (roleMatrix === null && h.startsWith('§1'))) {
+      const tbl = parseTable(sec.lines);
+      if (tbl && tbl.headers.some((x) => x.toLowerCase().includes('role'))) {
+        roleMatrix = tbl;
+      }
+    }
+
+    const m = h.match(/^(?:§|P\s*)?(\d+)\s*[—–-]\s*(.*)$/);
+    const sectionNum = m ? m[1] : slugify(h);
+    const secTitle = m ? m[2].trim() : h;
+    const secId = `placement-sec-${sectionNum}`;
+
+    let format = '';
+    for (const l of sec.lines) {
+      if (l.trim().startsWith('**Format.**')) {
+        format = l.trim().replace(/^\*\*Format\.\*\*\s*/, '').trim();
+        break;
+      }
+    }
+
+    const secCheckables = [];
+    const elements = parseContentElements(sec.lines, secId, secCheckables);
+    allCheckableIds.push(...secCheckables);
+    trackCheckables.push(...secCheckables);
+
+    sections.push({
+      id: secId,
+      sectionNum,
+      title: secTitle,
+      format,
+      elements,
+      checkableIds: secCheckables,
+    });
+  }
+
+  return {
+    title,
+    subtitle,
+    intro,
+    roleMatrix,
+    sections,
+    checkableIds: trackCheckables,
+  };
+}
+
+// ─────────────────────────────────────────────────────────────
 // Parse Part 07: Banks, Templates and Cheatsheets
 // ─────────────────────────────────────────────────────────────
 function parseCheatSheets(allCheckableIds) {
@@ -882,6 +964,7 @@ function buildDsaRoadmap() {
   const phases = [phaseA, phaseB, phaseC, phaseD, phaseE].filter(Boolean);
 
   const appliedTrack = parseAppliedTrack(allCheckableIds);
+  const placementTrack = parsePlacementTrack(allCheckableIds);
   const cheatSheets = parseCheatSheets(allCheckableIds);
 
   let totalBlocks = 0;
@@ -918,6 +1001,7 @@ function buildDsaRoadmap() {
     checkpoints: readme.checkpoints,
     phases,
     appliedTrack,
+    placementTrack,
     cheatSheets,
   };
 
