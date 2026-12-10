@@ -79,7 +79,7 @@
 | Medium | Rotate List (LC 61) | Connect tail to head, break at k | 20 min |
 | Medium | Add Two Numbers (LC 2) | Traverse with carry propagation | 20 min |
 | Medium | Copy List with Random Pointer (LC 138) | Interweave nodes or hash map clone · old→new map, or interleaving for O(1) space | 30 min |
-| Medium | Flattening a Linked List (GFG / LC 430 Var) | Merge sorted sublists recursively | 30 min |
+| Medium | Flattening a Linked List (Striver) | Merge sorted sublists recursively | 30 min |
 | Hard | LRU Cache (LC 146) | Hash map + Doubly Linked List in O(1) | 35 min |
 | Hard | Reverse Nodes in k-Group (LC 25) | Segment reversal with count lookahead | 35 min |
 
@@ -144,13 +144,13 @@
 | Easy | Valid Parentheses (LC 20) | Stack top matching brackets | 10 min |
 | Easy | Implement Min Stack (LC 155) | Value and running minimum pairs | 15 min |
 | Easy | Next Greater Element I (LC 496) | Monotonic decreasing stack with hashmap | 15 min |
-| Easy | Next Smaller Element (InterviewBit / GFG) | Monotonic stack looking for smaller element | 15 min |
+| Easy | Next Smaller Element (Striver) | Monotonic stack looking for smaller element | 15 min |
 | Medium | Daily Temperatures (LC 739) | Monotonic stack storing unresolved indices | 20 min |
 | Medium | Next Greater Element II (LC 503) | Monotonic stack with 2n circular loop | 20 min |
 | Medium | Online Stock Span (LC 901) | Monotonic stack storing (price, span) | 20 min |
 | Medium | Asteroid Collision (LC 735) | Stack collision resolution with signs | 25 min |
 | Medium | The Celebrity Problem (LC 277) | Stack elimination or two-pointer candidate | 25 min |
-| Medium | Sort a Stack (GFG / Recursion) | Recursion-based insertion sort | 20 min |
+| Medium | Sort a Stack (Striver) | Recursion-based insertion sort | 20 min |
 | Hard | Largest Rectangle in Histogram (LC 84) | Monotonic stack with sentinel zero · sentinel 0; width i − stack[-1] − 1 | 35 min |
 | Hard | LFU Cache (LC 460) | Frequency map + DLL per frequency tier | 40 min |
 
@@ -274,7 +274,7 @@
 | Easy | Last Stone Weight (LC 1046) | Max-heap simulation via negated values | 12 min |
 | Medium | Top K Frequent Elements (LC 347) | Counter + min-heap or bucket sort O(n) | 25 min |
 | Medium | K Closest Points to Origin (LC 973) | Max-heap of size k on Euclidean distance | 20 min |
-| Medium | Maximum Sum Combination (InterviewBit / GFG) | Max-heap + visited index set on sorted arrays | 25 min |
+| Medium | Maximum Sum Combination (Striver) | Max-heap + visited index set on sorted arrays | 25 min |
 | Medium | Reorganize String (LC 767) | Max-heap tracking counts with cooldown slot | 30 min |
 | Medium | Furthest Building You Can Reach (LC 1642) | Min-heap of largest ladder allocations | 35 min |
 | Hard | Merge k Sorted Lists (LC 23) | Min-heap of current node heads | 35 min |
@@ -346,8 +346,8 @@
 | Medium | Binary Tree Zigzag Level Order Traversal (LC 103) | BFS levels with alternating reverse | 20 min |
 | Medium | Binary Tree Right Side View (LC 199) | Level order collecting rightmost element | 18 min |
 | Medium | Boundary Traversal of Binary Tree (LC 545) | Left boundary + leaves + reverse right boundary | 30 min |
-| Medium | Top View of Binary Tree (GFG / LC 314 Var) | BFS queue tracking horizontal coordinate | 25 min |
-| Medium | Bottom View of Binary Tree (GFG / LC 314 Var) | BFS horizontal coordinate map overwriting | 25 min |
+| Medium | Top View of Binary Tree (Striver) | BFS queue tracking horizontal coordinate | 25 min |
+| Medium | Bottom View of Binary Tree (Striver) | BFS horizontal coordinate map overwriting | 25 min |
 | Medium | Maximum Width of Binary Tree (LC 662) | BFS with 0-based node indexing | 25 min |
 | Medium | Lowest Common Ancestor of a Binary Tree (LC 236) | Subtree result matching both targets | 25 min |
 | Medium | Construct Tree from Preorder and Inorder (LC 105) | Root from preorder, split inorder via map | 30 min |
@@ -417,7 +417,7 @@
 | Medium | Kth Smallest Element in a BST (LC 230) | Inorder traversal counter or stack | 22 min |
 | Medium | Two Sum IV - Input is a BST (LC 653) | Dual BST iterators or hash set lookup | 20 min |
 | Medium | Populating Next Right Pointers (LC 116) | Level traversal or parent next links | 20 min |
-| Medium | Ceil and Floor in a BST (GFG / LC 700 Var) | Directional tracking of closest bounds | 20 min |
+| Medium | Ceil and Floor in a BST (Striver) | Directional tracking of closest bounds | 20 min |
 | Medium | Binary Search Tree Iterator (LC 173) | Explicit stack mimicking inorder descent | 25 min |
 | Hard | Recover a Binary Search Tree (LC 99) | Inorder traversal finding two swapped nodes | 35 min |
 | Hard | Size of the Largest BST in Binary Tree (LC 333) | Bottom-up return of (isBST, size, min, max) | 35 min |

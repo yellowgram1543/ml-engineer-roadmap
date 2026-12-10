@@ -162,4 +162,4 @@ The two documents are complementary by design: this one gets you through the cod
 | `part-07-banks-cheatsheets.md` | 37 pattern cards, 40 verified templates to memorise, complexity & master theorem, Python gotchas, failure modes, tracker |
 | `part-08-placement-track.md` | Online assessments, aptitude, contests, debugging & dry-running, fresher HLD primer, resume & pitch, OA extras |
 
-> **How each block is written.** Objective → pattern card → learning checklist → concept drill (questions with answers) → practice ladder (named problems with target times) → gate → what interviewers probe. If you can tick the gate, you own the block.
+> **How each block is written.** Objective → pattern card → learning checklist → concept drill (questions with answers) → practice ladder (named problems with target times) → gate → what interviewers probe. Problem sources: LeetCode or Striver only. If you can tick the gate, you own the block.

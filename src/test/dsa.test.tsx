@@ -650,4 +650,100 @@ describe('DSA + Interview Engineering (100 Days) Roadmap Application', () => {
     expect(screen.getByText('What will break my code?')).toBeInTheDocument();
     expect(screen.getByText('Why does it work, and how fast?')).toBeInTheDocument();
   });
+
+  it('guards practice ladder labels (LeetCode or Striver only, no GFG/InterviewBit) and keeps Striver 180 badges', () => {
+    const exemptPrefixRe = /^(LLD|HLD|Mock|Simulated|Day )/;
+    const allowedSourceRe = /(\(.*LC \d+.*\))|(\(Striver.*\))/;
+    let striverLabelCount = 0;
+
+    for (const phase of typedDsaData.phases) {
+      for (const block of phase.blocks) {
+        for (const row of block.practiceLadder) {
+          expect(row.problem).not.toMatch(/GFG|InterviewBit/);
+          expect(row.problem).not.toMatch(/\bLC \d+\s+Var\b/i);
+
+          if (!exemptPrefixRe.test(row.problem)) {
+            expect(row.problem).toMatch(allowedSourceRe);
+          }
+
+          if (/\(Striver/.test(row.problem)) {
+            striverLabelCount++;
+            expect(row.striver180).toBe(true);
+          }
+        }
+      }
+    }
+
+    expect(striverLabelCount).toBe(28);
+  });
+
+  it('keeps ticks on label-only ladder changes such as Matrix Median (InterviewBit / GFG) -> Matrix Median (Striver)', async () => {
+    // @ts-expect-error untyped ESM script
+    const migrationMod = await import('../../scripts/build-dsa-id-migration.mjs');
+    const { buildTextBasedMigration } = migrationMod as {
+      buildTextBasedMigration: (
+        before: unknown,
+        after: unknown
+      ) => { migrate: Record<string, string>; drop: string[]; unchanged: number };
+    };
+
+    const fakeBefore = {
+      phases: [
+        {
+          id: 'phase-a',
+          blocks: [
+            {
+              id: 'block-a6',
+              checklist: [],
+              practiceLadder: [
+                { id: 'block-a6-ladder-12', problem: 'Matrix Median (InterviewBit / GFG)' },
+                { id: 'block-a6-ladder-99', problem: 'Old Unrelated Problem (GFG)' },
+              ],
+              practiceTasks: [],
+              gate: null,
+            },
+          ],
+        },
+      ],
+    };
+    const fakeAfter = {
+      phases: [
+        {
+          id: 'phase-a',
+          blocks: [
+            {
+              id: 'block-a6',
+              checklist: [],
+              practiceLadder: [
+                { id: 'block-a6-ladder-12', problem: 'Matrix Median (Striver)' },
+                { id: 'block-a6-ladder-99', problem: 'Completely Different Replacement (LC 999)' },
+              ],
+              practiceTasks: [],
+              gate: null,
+            },
+          ],
+        },
+      ],
+    };
+
+    const diff = buildTextBasedMigration(fakeBefore, fakeAfter);
+    expect(diff.unchanged).toBe(1);
+    expect(diff.drop).not.toContain('block-a6-ladder-12');
+    expect(diff.drop).toContain('block-a6-ladder-99');
+
+    // Also verify against the real v1/v2 -> v3 store migration for Matrix Median (block-a6-ladder-12)
+    const blockA6 = typedDsaData.phases
+      .flatMap((p) => p.blocks)
+      .find((b) => b.id === 'block-a6')!;
+    const matrixMedianRow = blockA6.practiceLadder.find((p) =>
+      p.problem.startsWith('Matrix Median')
+    )!;
+    expect(matrixMedianRow.id).toBe('block-a6-ladder-12');
+    expect(matrixMedianRow.problem).toBe('Matrix Median (Striver)');
+
+    const fromV1 = migrateDsaProgressRecords({ 'block-a6-ladder-12': true }, {}, 1);
+    const fromV2 = migrateDsaProgressRecords({ 'block-a6-ladder-12': true }, {}, 2);
+    expect(fromV1.checked['block-a6-ladder-12']).toBe(true);
+    expect(fromV2.checked['block-a6-ladder-12']).toBe(true);
+  });
 });

@@ -68,7 +68,7 @@
 | Medium | House Robber (LC 198) | dp[i] = max(dp[i-1], dp[i-2] + nums[i]) | 15 min |
 | Medium | Decode Ways (LC 91) | Single digit and two-digit valid code transitions | 20 min |
 | Medium | Longest Increasing Subsequence (LC 300) | Patience sorting binary search or O(n²) DP | 25 min |
-| Medium | Maximum Sum Increasing Subsequence (GFG / LC 300 Var) | LIS variation accumulating max sum instead of length | 20 min |
+| Medium | Maximum Sum Increasing Subsequence (Striver) | LIS variation accumulating max sum instead of length | 20 min |
 | Medium | House Robber II (LC 213) | Break circle into two subproblems: nums[0..n-2] and nums[1..n-1] | 20 min |
 | Medium | Maximum Length of Repeated Subarray (LC 718) | Suffix match matching dp[i][j] = dp[i-1][j-1] + 1 | 25 min |
 | Medium | Integer Break (LC 343) | dp[i] = max(j * (i - j), j * dp[i - j]) | 20 min |
@@ -128,12 +128,12 @@
 
 | Tier | Problem | Cue | Target |
 |---|---|---|---|
-| Medium | 0/1 Knapsack Problem (GFG / Standard) | Item iteration with capacity iterating backwards to prevent reuse | 20 min |
+| Medium | 0/1 Knapsack Problem (Striver) | Item iteration with capacity iterating backwards to prevent reuse | 20 min |
 | Medium | Partition Equal Subset Sum (LC 416) | Target = sum(nums) / 2, 0/1 knapsack backward loop | 20 min |
 | Medium | Target Sum (LC 494) | Subset sum transformation: P = (sum + S) / 2 | 25 min |
 | Medium | Coin Change (LC 322) | Unbounded knapsack min coins: dp[a] = min(dp[a], dp[a - c] + 1) | 20 min |
 | Medium | Coin Change II (LC 518) | Unbounded knapsack total ways: coins outer loop | 20 min |
-| Medium | Rod Cutting Problem (GFG / LC 322 Var) | Unbounded knapsack max value cut: dp[j] = max(dp[j], price[i] + dp[j - i]) | 20 min |
+| Medium | Rod Cutting Problem (Striver) | Unbounded knapsack max value cut: dp[j] = max(dp[j], price[i] + dp[j - i]) | 20 min |
 | Medium | Ones and Zeroes (LC 474) | 2D capacity 0/1 knapsack: dp[m][n] iterating backwards | 30 min |
 | Medium | Last Stone Weight II (LC 1049) | Minimize difference between two partitions, target = sum // 2 | 25 min |
 | Medium | Combination Sum IV (LC 377) | Target outer loop counts all ordered permutations | 20 min |
@@ -258,7 +258,7 @@
 
 | Tier | Problem | Cue | Target |
 |---|---|---|---|
-| Hard | Matrix Chain Multiplication (MCM) (GFG / Partition DP) | Partition cut k from i to j: min(dp[i][k] + dp[k+1][j] + cost) | 35 min |
+| Hard | Matrix Chain Multiplication (MCM) (Striver) | Partition cut k from i to j: min(dp[i][k] + dp[k+1][j] + cost) | 35 min |
 | Hard | Burst Balloons (LC 312) | Interval DP: consider balloon k popped LAST in range [i, j] | 35 min |
 | Hard | Palindrome Partitioning II (LC 132) | MCM cut variation for minimum cuts to partition palindrome | 30 min |
 | Hard | Minimum Cost to Cut a Stick (LC 1547) | Interval DP on sorted cuts array with boundary sticks | 35 min |

@@ -944,7 +944,7 @@
             {
               "id": "block-a2-ladder-14",
               "tier": "Medium",
-              "problem": "Repeat and Missing Number (InterviewBit / GFG)",
+              "problem": "Repeat and Missing Number (Striver · LC 645)",
               "cue": "Math equations (sum & sum of squares) or XOR",
               "target": "35 min",
               "maxTime": "45 min",
@@ -1229,7 +1229,7 @@
                 ],
                 [
                   "Medium",
-                  "Repeat and Missing Number (InterviewBit / GFG)",
+                  "Repeat and Missing Number (Striver · LC 645)",
                   "Math equations (sum & sum of squares) or XOR",
                   "20 min"
                 ],
@@ -1542,7 +1542,7 @@
             {
               "id": "block-a3-ladder-8",
               "tier": "Medium",
-              "problem": "Largest Subarray with 0 Sum (GFG / LC 525)",
+              "problem": "Largest Subarray with 0 Sum (Striver)",
               "cue": "Earliest prefix sum index map",
               "target": "35 min",
               "maxTime": "45 min",
@@ -1551,7 +1551,7 @@
             {
               "id": "block-a3-ladder-9",
               "tier": "Medium",
-              "problem": "Count Subarrays with Given XOR K (InterviewBit / GFG)",
+              "problem": "Count Subarrays with Given XOR K (Striver)",
               "cue": "Prefix XOR running count hashmap",
               "target": "35 min",
               "maxTime": "45 min",
@@ -1849,13 +1849,13 @@
                 ],
                 [
                   "Medium",
-                  "Largest Subarray with 0 Sum (GFG / LC 525)",
+                  "Largest Subarray with 0 Sum (Striver)",
                   "Earliest prefix sum index map",
                   "20 min"
                 ],
                 [
                   "Medium",
-                  "Count Subarrays with Given XOR K (InterviewBit / GFG)",
+                  "Count Subarrays with Given XOR K (Striver)",
                   "Prefix XOR running count hashmap",
                   "25 min"
                 ],
@@ -2751,7 +2751,7 @@
             {
               "id": "block-a5-ladder-12",
               "tier": "Hard",
-              "problem": "Count Inversions in Array (GFG / LC 493 Var)",
+              "problem": "Count Inversions in Array (Striver)",
               "cue": "Merge sort inversion counting",
               "target": "50 min",
               "maxTime": "65 min",
@@ -3021,7 +3021,7 @@
                 ],
                 [
                   "Hard",
-                  "Count Inversions in Array (GFG / LC 493 Var)",
+                  "Count Inversions in Array (Striver)",
                   "Merge sort inversion counting",
                   "35 min"
                 ]
@@ -3324,7 +3324,7 @@
             {
               "id": "block-a6-ladder-10",
               "tier": "Hard",
-              "problem": "Allocate Minimum Number of Pages (GFG / LC 410)",
+              "problem": "Allocate Minimum Number of Pages (Striver · LC 410)",
               "cue": "Feasibility check on max page limit",
               "target": "50 min",
               "maxTime": "65 min",
@@ -3342,7 +3342,7 @@
             {
               "id": "block-a6-ladder-12",
               "tier": "Hard",
-              "problem": "Matrix Median (InterviewBit / GFG)",
+              "problem": "Matrix Median (Striver)",
               "cue": "Row-wise binary search count",
               "target": "50 min",
               "maxTime": "65 min",
@@ -3351,7 +3351,7 @@
             {
               "id": "block-a6-ladder-13",
               "tier": "Hard",
-              "problem": "K-th Element of Two Sorted Arrays (GFG / LC 4 Var)",
+              "problem": "K-th Element of Two Sorted Arrays (Striver)",
               "cue": "Partition invariant on two sorted arrays",
               "target": "50 min",
               "maxTime": "65 min",
@@ -3616,7 +3616,7 @@
                 ],
                 [
                   "Hard",
-                  "Allocate Minimum Number of Pages (GFG / LC 410)",
+                  "Allocate Minimum Number of Pages (Striver · LC 410)",
                   "Feasibility check on max page limit",
                   "35 min"
                 ],
@@ -3628,13 +3628,13 @@
                 ],
                 [
                   "Hard",
-                  "Matrix Median (InterviewBit / GFG)",
+                  "Matrix Median (Striver)",
                   "Row-wise binary search count",
                   "40 min"
                 ],
                 [
                   "Hard",
-                  "K-th Element of Two Sorted Arrays (GFG / LC 4 Var)",
+                  "K-th Element of Two Sorted Arrays (Striver)",
                   "Partition invariant on two sorted arrays",
                   "40 min"
                 ],
@@ -4463,7 +4463,7 @@
             {
               "id": "block-a8-ladder-10",
               "tier": "Hard",
-              "problem": "Minimum Characters to Make Palindromic (GFG / LC 214)",
+              "problem": "Minimum Characters to Make Palindromic (Striver · LC 214)",
               "cue": "KMP LPS on s + '#' + rev(s)",
               "target": "50 min",
               "maxTime": "65 min",
@@ -4715,7 +4715,7 @@
                 ],
                 [
                   "Hard",
-                  "Minimum Characters to Make Palindromic (GFG / LC 214)",
+                  "Minimum Characters to Make Palindromic (Striver · LC 214)",
                   "KMP LPS on s + '#' + rev(s)",
                   "35 min"
                 ]
@@ -5348,7 +5348,7 @@
             {
               "id": "block-b1-ladder-13",
               "tier": "Medium",
-              "problem": "Flattening a Linked List (GFG / LC 430 Var)",
+              "problem": "Flattening a Linked List (Striver)",
               "cue": "Merge sorted sublists recursively",
               "target": "35 min",
               "maxTime": "45 min",
@@ -5641,7 +5641,7 @@
                 ],
                 [
                   "Medium",
-                  "Flattening a Linked List (GFG / LC 430 Var)",
+                  "Flattening a Linked List (Striver)",
                   "Merge sorted sublists recursively",
                   "30 min"
                 ],
@@ -5901,7 +5901,7 @@
             {
               "id": "block-b2-ladder-4",
               "tier": "Easy",
-              "problem": "Next Smaller Element (InterviewBit / GFG)",
+              "problem": "Next Smaller Element (Striver)",
               "cue": "Monotonic stack looking for smaller element",
               "target": "20 min",
               "maxTime": "30 min",
@@ -5955,7 +5955,7 @@
             {
               "id": "block-b2-ladder-10",
               "tier": "Medium",
-              "problem": "Sort a Stack (GFG / Recursion)",
+              "problem": "Sort a Stack (Striver)",
               "cue": "Recursion-based insertion sort",
               "target": "35 min",
               "maxTime": "45 min",
@@ -6195,7 +6195,7 @@
                 ],
                 [
                   "Easy",
-                  "Next Smaller Element (InterviewBit / GFG)",
+                  "Next Smaller Element (Striver)",
                   "Monotonic stack looking for smaller element",
                   "15 min"
                 ],
@@ -6231,7 +6231,7 @@
                 ],
                 [
                   "Medium",
-                  "Sort a Stack (GFG / Recursion)",
+                  "Sort a Stack (Striver)",
                   "Recursion-based insertion sort",
                   "20 min"
                 ],
@@ -6978,7 +6978,7 @@
             {
               "id": "block-b4-ladder-5",
               "tier": "Medium",
-              "problem": "Maximum Sum Combination (InterviewBit / GFG)",
+              "problem": "Maximum Sum Combination (Striver)",
               "cue": "Max-heap + visited index set on sorted arrays",
               "target": "35 min",
               "maxTime": "45 min",
@@ -7235,7 +7235,7 @@
                 ],
                 [
                   "Medium",
-                  "Maximum Sum Combination (InterviewBit / GFG)",
+                  "Maximum Sum Combination (Striver)",
                   "Max-heap + visited index set on sorted arrays",
                   "25 min"
                 ],
@@ -7559,7 +7559,7 @@
             {
               "id": "block-b5-ladder-10",
               "tier": "Medium",
-              "problem": "Top View of Binary Tree (GFG / LC 314 Var)",
+              "problem": "Top View of Binary Tree (Striver)",
               "cue": "BFS queue tracking horizontal coordinate",
               "target": "35 min",
               "maxTime": "45 min",
@@ -7568,7 +7568,7 @@
             {
               "id": "block-b5-ladder-11",
               "tier": "Medium",
-              "problem": "Bottom View of Binary Tree (GFG / LC 314 Var)",
+              "problem": "Bottom View of Binary Tree (Striver)",
               "cue": "BFS horizontal coordinate map overwriting",
               "target": "35 min",
               "maxTime": "45 min",
@@ -7874,13 +7874,13 @@
                 ],
                 [
                   "Medium",
-                  "Top View of Binary Tree (GFG / LC 314 Var)",
+                  "Top View of Binary Tree (Striver)",
                   "BFS queue tracking horizontal coordinate",
                   "25 min"
                 ],
                 [
                   "Medium",
-                  "Bottom View of Binary Tree (GFG / LC 314 Var)",
+                  "Bottom View of Binary Tree (Striver)",
                   "BFS horizontal coordinate map overwriting",
                   "25 min"
                 ],
@@ -8200,7 +8200,7 @@
             {
               "id": "block-b6-ladder-9",
               "tier": "Medium",
-              "problem": "Ceil and Floor in a BST (GFG / LC 700 Var)",
+              "problem": "Ceil and Floor in a BST (Striver)",
               "cue": "Directional tracking of closest bounds",
               "target": "35 min",
               "maxTime": "45 min",
@@ -8463,7 +8463,7 @@
                 ],
                 [
                   "Medium",
-                  "Ceil and Floor in a BST (GFG / LC 700 Var)",
+                  "Ceil and Floor in a BST (Striver)",
                   "Directional tracking of closest bounds",
                   "20 min"
                 ],
@@ -9541,7 +9541,7 @@
             {
               "id": "block-c1-ladder-4",
               "tier": "Medium",
-              "problem": "Rat in a Maze Problem (GFG / Backtracking)",
+              "problem": "Rat in a Maze Problem (Striver)",
               "cue": "Backtracking 4-direction path discovery",
               "target": "35 min",
               "maxTime": "45 min",
@@ -9550,7 +9550,7 @@
             {
               "id": "block-c1-ladder-5",
               "tier": "Medium",
-              "problem": "M-Coloring Problem (GFG / Backtracking)",
+              "problem": "M-Coloring Problem (Striver)",
               "cue": "Backtracking vertex coloring check",
               "target": "35 min",
               "maxTime": "45 min",
@@ -9801,13 +9801,13 @@
                 ],
                 [
                   "Medium",
-                  "Rat in a Maze Problem (GFG / Backtracking)",
+                  "Rat in a Maze Problem (Striver)",
                   "Backtracking 4-direction path discovery",
                   "25 min"
                 ],
                 [
                   "Medium",
-                  "M-Coloring Problem (GFG / Backtracking)",
+                  "M-Coloring Problem (Striver)",
                   "Backtracking vertex coloring check",
                   "25 min"
                 ],
@@ -10160,7 +10160,7 @@
             {
               "id": "block-c2-ladder-11",
               "tier": "Hard",
-              "problem": "Strongly Connected Components (Kosaraju / GFG)",
+              "problem": "Strongly Connected Components — Kosaraju (Striver)",
               "cue": "DFS postorder stack + reverse transpose DFS",
               "target": "50 min",
               "maxTime": "65 min",
@@ -10446,7 +10446,7 @@
                 ],
                 [
                   "Hard",
-                  "Strongly Connected Components (Kosaraju / GFG)",
+                  "Strongly Connected Components — Kosaraju (Striver)",
                   "DFS postorder stack + reverse transpose DFS",
                   "35 min"
                 ],
@@ -10700,7 +10700,7 @@
             {
               "id": "block-c3-ladder-6",
               "tier": "Medium",
-              "problem": "MST using Prim's Algorithm (GFG / LC 1584 Var)",
+              "problem": "MST using Prim's Algorithm (Striver)",
               "cue": "Priority queue growing tree from seed",
               "target": "35 min",
               "maxTime": "45 min",
@@ -10949,7 +10949,7 @@
                 ],
                 [
                   "Medium",
-                  "MST using Prim's Algorithm (GFG / LC 1584 Var)",
+                  "MST using Prim's Algorithm (Striver)",
                   "Priority queue growing tree from seed",
                   "30 min"
                 ],
@@ -11731,7 +11731,7 @@
             {
               "id": "block-c5-ladder-2",
               "tier": "Medium",
-              "problem": "N Meetings in One Room (GFG / LC 435 Var)",
+              "problem": "N Meetings in One Room (Striver)",
               "cue": "Sort by finish time, greedy selection",
               "target": "35 min",
               "maxTime": "45 min",
@@ -11740,7 +11740,7 @@
             {
               "id": "block-c5-ladder-3",
               "tier": "Medium",
-              "problem": "Minimum Platforms Required (GFG / LC 253 Var)",
+              "problem": "Minimum Platforms Required (Striver)",
               "cue": "Sort arrivals and departures, sweep line",
               "target": "35 min",
               "maxTime": "45 min",
@@ -11749,7 +11749,7 @@
             {
               "id": "block-c5-ladder-4",
               "tier": "Medium",
-              "problem": "Job Sequencing Problem (GFG / LC 1235 Var)",
+              "problem": "Job Sequencing Problem (Striver)",
               "cue": "Sort by profit desc, place at latest slot",
               "target": "35 min",
               "maxTime": "45 min",
@@ -11758,7 +11758,7 @@
             {
               "id": "block-c5-ladder-5",
               "tier": "Medium",
-              "problem": "Fractional Knapsack Problem (GFG / Greedy)",
+              "problem": "Fractional Knapsack Problem (Striver)",
               "cue": "Sort by value/weight ratio desc, greedy fill",
               "target": "35 min",
               "maxTime": "45 min",
@@ -11767,7 +11767,7 @@
             {
               "id": "block-c5-ladder-6",
               "tier": "Medium",
-              "problem": "Greedy Minimum Coins (GFG / Greedy)",
+              "problem": "Greedy Minimum Coins (Striver)",
               "cue": "Greedy largest denomination decrement",
               "target": "35 min",
               "maxTime": "45 min",
@@ -12029,31 +12029,31 @@
                 ],
                 [
                   "Medium",
-                  "N Meetings in One Room (GFG / LC 435 Var)",
+                  "N Meetings in One Room (Striver)",
                   "Sort by finish time, greedy selection",
                   "15 min"
                 ],
                 [
                   "Medium",
-                  "Minimum Platforms Required (GFG / LC 253 Var)",
+                  "Minimum Platforms Required (Striver)",
                   "Sort arrivals and departures, sweep line",
                   "25 min"
                 ],
                 [
                   "Medium",
-                  "Job Sequencing Problem (GFG / LC 1235 Var)",
+                  "Job Sequencing Problem (Striver)",
                   "Sort by profit desc, place at latest slot",
                   "25 min"
                 ],
                 [
                   "Medium",
-                  "Fractional Knapsack Problem (GFG / Greedy)",
+                  "Fractional Knapsack Problem (Striver)",
                   "Sort by value/weight ratio desc, greedy fill",
                   "20 min"
                 ],
                 [
                   "Medium",
-                  "Greedy Minimum Coins (GFG / Greedy)",
+                  "Greedy Minimum Coins (Striver)",
                   "Greedy largest denomination decrement",
                   "15 min"
                 ],
@@ -13247,7 +13247,7 @@
             {
               "id": "block-d1-ladder-5",
               "tier": "Medium",
-              "problem": "Maximum Sum Increasing Subsequence (GFG / LC 300 Var)",
+              "problem": "Maximum Sum Increasing Subsequence (Striver)",
               "cue": "LIS variation accumulating max sum instead of length",
               "target": "35 min",
               "maxTime": "45 min",
@@ -13522,7 +13522,7 @@
                 ],
                 [
                   "Medium",
-                  "Maximum Sum Increasing Subsequence (GFG / LC 300 Var)",
+                  "Maximum Sum Increasing Subsequence (Striver)",
                   "LIS variation accumulating max sum instead of length",
                   "20 min"
                 ],
@@ -13756,7 +13756,7 @@
             {
               "id": "block-d2-ladder-1",
               "tier": "Medium",
-              "problem": "0/1 Knapsack Problem (GFG / Standard)",
+              "problem": "0/1 Knapsack Problem (Striver)",
               "cue": "Item iteration with capacity iterating backwards to prevent reuse",
               "target": "35 min",
               "maxTime": "45 min",
@@ -13801,7 +13801,7 @@
             {
               "id": "block-d2-ladder-6",
               "tier": "Medium",
-              "problem": "Rod Cutting Problem (GFG / LC 322 Var)",
+              "problem": "Rod Cutting Problem (Striver)",
               "cue": "Unbounded knapsack max value cut: dp[j] = max(dp[j], price[i] + dp[j - i])",
               "target": "35 min",
               "maxTime": "45 min",
@@ -14028,7 +14028,7 @@
               "rows": [
                 [
                   "Medium",
-                  "0/1 Knapsack Problem (GFG / Standard)",
+                  "0/1 Knapsack Problem (Striver)",
                   "Item iteration with capacity iterating backwards to prevent reuse",
                   "20 min"
                 ],
@@ -14058,7 +14058,7 @@
                 ],
                 [
                   "Medium",
-                  "Rod Cutting Problem (GFG / LC 322 Var)",
+                  "Rod Cutting Problem (Striver)",
                   "Unbounded knapsack max value cut: dp[j] = max(dp[j], price[i] + dp[j - i])",
                   "20 min"
                 ],
@@ -14838,7 +14838,7 @@
             {
               "id": "block-d4-ladder-1",
               "tier": "Hard",
-              "problem": "Matrix Chain Multiplication (MCM) (GFG / Partition DP)",
+              "problem": "Matrix Chain Multiplication (MCM) (Striver)",
               "cue": "Partition cut k from i to j: min(dp[i][k] + dp[k+1][j] + cost)",
               "target": "50 min",
               "maxTime": "65 min",
@@ -15128,7 +15128,7 @@
               "rows": [
                 [
                   "Hard",
-                  "Matrix Chain Multiplication (MCM) (GFG / Partition DP)",
+                  "Matrix Chain Multiplication (MCM) (Striver)",
                   "Partition cut k from i to j: min(dp[i][k] + dp[k+1][j] + cost)",
                   "35 min"
                 ],

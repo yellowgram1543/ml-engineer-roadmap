@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
 const v1BeforePath = path.join(rootDir, 'scripts', 'snapshots', 'dsaRoadmapData.before.json');
@@ -11,12 +12,31 @@ const afterPath = path.join(rootDir, 'src', 'data', 'dsaRoadmapData.json');
 const remapPath = path.join(rootDir, 'scripts', 'checklist-remap.json');
 const outPath = path.join(rootDir, 'src', 'data', 'dsaIdMigration.json');
 
-function normaliseText(text) {
+export function stripTrailingSourceLabel(text) {
+  return String(text || '').replace(/\s*\([^()]*\)\s*$/, '').trim();
+}
+
+export function normaliseText(text) {
   return String(text || '')
     .toLowerCase()
     .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function isSameLadderProblemStem(oldItem, newItem) {
+  if (oldItem.kind !== 'ladder' || newItem.kind !== 'ladder') return false;
+  if (!oldItem.normStem || !newItem.normStem) return false;
+  if (oldItem.normStem === newItem.normStem) return true;
+  // Handle e.g. "Strongly Connected Components (Kosaraju / GFG)" -> "Strongly Connected Components — Kosaraju (Striver)"
+  if (
+    oldItem.normStem.length >= 10 &&
+    newItem.normStem.startsWith(oldItem.normStem + ' ') &&
+    oldItem.normText.includes(newItem.normStem.slice(oldItem.normStem.length).trim())
+  ) {
+    return true;
+  }
+  return false;
 }
 
 function tokenOverlap(a, b) {
@@ -41,6 +61,7 @@ function collectFromElements(elements, scope, kindPrefix, out) {
             id: item.id,
             text: item.text || '',
             normText: normaliseText(item.text || ''),
+            normStem: normaliseText(stripTrailingSourceLabel(item.text || '')),
             scope,
             kind: kindPrefix,
           });
@@ -51,6 +72,7 @@ function collectFromElements(elements, scope, kindPrefix, out) {
         id: el.checkId,
         text: el.text || '',
         normText: normaliseText(el.text || ''),
+        normStem: normaliseText(stripTrailingSourceLabel(el.text || '')),
         scope,
         kind: 'gate',
       });
@@ -58,7 +80,7 @@ function collectFromElements(elements, scope, kindPrefix, out) {
   }
 }
 
-function collectAllDsaCheckables(data) {
+export function collectAllDsaCheckables(data) {
   const items = [];
   const seen = new Set();
 
@@ -77,6 +99,7 @@ function collectAllDsaCheckables(data) {
           id: chk.id,
           text: chk.text || '',
           normText: normaliseText(chk.text || ''),
+          normStem: normaliseText(stripTrailingSourceLabel(chk.text || '')),
           scope,
           kind: 'checklist',
         });
@@ -86,6 +109,7 @@ function collectAllDsaCheckables(data) {
           id: pr.id,
           text: pr.problem || '',
           normText: normaliseText(pr.problem || ''),
+          normStem: normaliseText(stripTrailingSourceLabel(pr.problem || '')),
           scope,
           kind: 'ladder',
         });
@@ -95,6 +119,7 @@ function collectAllDsaCheckables(data) {
           id: t.id,
           text: t.text || '',
           normText: normaliseText(t.text || ''),
+          normStem: normaliseText(stripTrailingSourceLabel(t.text || '')),
           scope,
           kind: 'task',
         });
@@ -104,6 +129,7 @@ function collectAllDsaCheckables(data) {
           id: block.gate.id,
           text: block.gate.text || '',
           normText: normaliseText(block.gate.text || ''),
+          normStem: normaliseText(stripTrailingSourceLabel(block.gate.text || '')),
           scope,
           kind: 'gate',
         });
@@ -130,18 +156,27 @@ function collectAllDsaCheckables(data) {
   return items;
 }
 
-function buildTextBasedMigration(beforeData, afterData) {
-  const beforeItems = collectAllDsaCheckables(beforeData);
+export function buildTextBasedMigration(beforeData, afterData, filterFn = null) {
+  const allBefore = collectAllDsaCheckables(beforeData);
+  const beforeItems = filterFn ? allBefore.filter(filterFn) : allBefore;
   const afterItems = collectAllDsaCheckables(afterData);
 
   const afterById = new Map();
   const afterByNormText = new Map();
+  const afterLadderByStem = new Map();
   for (const item of afterItems) {
     afterById.set(item.id, item);
     if (!afterByNormText.has(item.normText)) {
       afterByNormText.set(item.normText, []);
     }
     afterByNormText.get(item.normText).push(item);
+
+    if (item.kind === 'ladder' && item.normStem) {
+      if (!afterLadderByStem.has(item.normStem)) {
+        afterLadderByStem.set(item.normStem, []);
+      }
+      afterLadderByStem.get(item.normStem).push(item);
+    }
   }
 
   const migrate = {};
@@ -151,14 +186,20 @@ function buildTextBasedMigration(beforeData, afterData) {
   for (const oldItem of beforeItems) {
     const sameIdNew = afterById.get(oldItem.id);
 
-    // 1. Exact same ID + exact same normalised text -> unchanged
-    if (sameIdNew && sameIdNew.normText === oldItem.normText) {
+    // 1. Exact same ID + exact same normalised text (or label-only ladder change with trailing (...) removed) -> unchanged
+    if (
+      sameIdNew &&
+      (sameIdNew.normText === oldItem.normText || isSameLadderProblemStem(oldItem, sameIdNew))
+    ) {
       unchanged++;
       continue;
     }
 
-    // 2. Look for an exact normalised-text match in the new dataset (prefer same phase/scope & kind)
-    const candidates = afterByNormText.get(oldItem.normText) || [];
+    // 2. Look for an exact normalised-text match (or stem match for ladders) in the new dataset
+    let candidates = afterByNormText.get(oldItem.normText) || [];
+    if (candidates.length === 0 && oldItem.kind === 'ladder' && oldItem.normStem) {
+      candidates = afterLadderByStem.get(oldItem.normStem) || [];
+    }
     const match =
       candidates.find((c) => c.scope === oldItem.scope && c.kind === oldItem.kind) ||
       candidates.find((c) => c.scope === oldItem.scope) ||
@@ -225,17 +266,13 @@ function buildIter2ChecklistMigration(v2Data, v3Data, checklistRemap) {
     }
   }
 
-  // Count unchanged non-checklist items from v2 -> v3
-  const v2Items = collectAllDsaCheckables(v2Data);
-  for (const item of v2Items) {
-    if (item.kind !== 'checklist') {
-      if (v3Checkables.has(item.id)) {
-        unchanged++;
-      } else {
-        drop.push(item.id);
-      }
-    }
-  }
+  // Evaluate non-checklist items from v2 -> v3 using text/stem comparison
+  // (so label-only changes like "(InterviewBit / GFG)" -> "(Striver)" stay unchanged,
+  // while genuine problem replacements get migrated or dropped).
+  const nonChecklist = buildTextBasedMigration(v2Data, v3Data, (item) => item.kind !== 'checklist');
+  Object.assign(migrate, nonChecklist.migrate);
+  drop.push(...nonChecklist.drop);
+  unchanged += nonChecklist.unchanged;
 
   return { migrate, keep, drop, unchanged };
 }
@@ -277,67 +314,69 @@ function composeMigrations(iter1, iter2, v1Items, v3Checkables) {
     }
   }
 
-  // Also include v2-only IDs (e.g. Iteration-1 new checklist items) in top-level migrate/drop
-  // ONLY if they aren't already v1 IDs — wait: keep composed v1->v3 clean, while iter2 holds all v2->v3!
-  // Let's verify: any v2 user runs `iter2`, any v1 user runs `iter1` then `iter2` (identical to composed v1->v3).
   return { migrate, drop, unchanged };
 }
 
-const v1Data = JSON.parse(fs.readFileSync(v1BeforePath, 'utf-8'));
-const v2Data = JSON.parse(fs.readFileSync(v2BeforePath, 'utf-8'));
-const v3Data = JSON.parse(fs.readFileSync(afterPath, 'utf-8'));
-const checklistRemap = JSON.parse(fs.readFileSync(remapPath, 'utf-8'));
+function runCli() {
+  const v1Data = JSON.parse(fs.readFileSync(v1BeforePath, 'utf-8'));
+  const v2Data = JSON.parse(fs.readFileSync(v2BeforePath, 'utf-8'));
+  const v3Data = JSON.parse(fs.readFileSync(afterPath, 'utf-8'));
+  const checklistRemap = JSON.parse(fs.readFileSync(remapPath, 'utf-8'));
 
-const v3Items = collectAllDsaCheckables(v3Data);
-const v3Checkables = new Set(v3Items.map((x) => x.id));
+  const v3Items = collectAllDsaCheckables(v3Data);
+  const v3Checkables = new Set(v3Items.map((x) => x.id));
 
-const iter1 = buildTextBasedMigration(v1Data, v2Data);
-const iter2 = buildIter2ChecklistMigration(v2Data, v3Data, checklistRemap);
-const composed = composeMigrations(iter1, iter2, iter1.beforeItems, v3Checkables);
+  const iter1 = buildTextBasedMigration(v1Data, v2Data);
+  const iter2 = buildIter2ChecklistMigration(v2Data, v3Data, checklistRemap);
+  const composed = composeMigrations(iter1, iter2, iter1.beforeItems, v3Checkables);
 
-// Safety check: every value in migrate, iter2.migrate must exist in v3Checkables
-for (const [k, v] of Object.entries(composed.migrate)) {
-  if (!v3Checkables.has(v)) {
-    throw new Error(`Composed migrate target missing in v3: ${k} -> ${v}`);
+  for (const [k, v] of Object.entries(composed.migrate)) {
+    if (!v3Checkables.has(v)) {
+      throw new Error(`Composed migrate target missing in v3: ${k} -> ${v}`);
+    }
+  }
+  for (const [k, v] of Object.entries(iter2.migrate)) {
+    if (!v3Checkables.has(v)) {
+      throw new Error(`Iter2 migrate target missing in v3: ${k} -> ${v}`);
+    }
+  }
+
+  const output = {
+    migrate: composed.migrate,
+    drop: composed.drop,
+    iter1: {
+      migrate: iter1.migrate,
+      drop: iter1.drop,
+    },
+    iter2: {
+      migrate: iter2.migrate,
+      keep: iter2.keep,
+      drop: iter2.drop,
+    },
+  };
+
+  fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n', 'utf-8');
+
+  console.log('DSA ID migration generated:', outPath);
+  console.log(`- v1 checkables: ${iter1.beforeItems.length}`);
+  console.log(`- v2 checkables: ${iter1.afterItems.length}`);
+  console.log(`- v3 checkables: ${v3Items.length}`);
+  console.log('\nIteration 1 (v1 -> v2):');
+  console.log(`  migrated: ${Object.keys(iter1.migrate).length}, dropped: ${iter1.drop.length}, unchanged: ${iter1.unchanged}`);
+  console.log('\nIteration 2 (v2 -> v3):');
+  console.log(`  migrated: ${Object.keys(iter2.migrate).length}, dropped: ${iter2.drop.length}, unchanged: ${iter2.unchanged}`);
+  console.log('\nComposed (v1 -> v3, single-hop):');
+  console.log(`  migrated: ${Object.keys(composed.migrate).length}, dropped: ${composed.drop.length}, unchanged: ${composed.unchanged}`);
+
+  if (iter2.drop.length > 0) {
+    const v2ById = new Map(collectAllDsaCheckables(v2Data).map((x) => [x.id, x.text]));
+    console.log('\nDropped in Iteration 2:');
+    for (const id of iter2.drop) {
+      console.log(`  ${id}  ("${(v2ById.get(id) || '').slice(0, 70)}")`);
+    }
   }
 }
-for (const [k, v] of Object.entries(iter2.migrate)) {
-  if (!v3Checkables.has(v)) {
-    throw new Error(`Iter2 migrate target missing in v3: ${k} -> ${v}`);
-  }
-}
 
-const output = {
-  migrate: composed.migrate,
-  drop: composed.drop,
-  iter1: {
-    migrate: iter1.migrate,
-    drop: iter1.drop,
-  },
-  iter2: {
-    migrate: iter2.migrate,
-    keep: iter2.keep,
-    drop: iter2.drop,
-  },
-};
-
-fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n', 'utf-8');
-
-console.log('DSA ID migration generated:', outPath);
-console.log(`- v1 checkables: ${iter1.beforeItems.length}`);
-console.log(`- v2 checkables: ${iter1.afterItems.length}`);
-console.log(`- v3 checkables: ${v3Items.length}`);
-console.log('\nIteration 1 (v1 -> v2):');
-console.log(`  migrated: ${Object.keys(iter1.migrate).length}, dropped: ${iter1.drop.length}, unchanged: ${iter1.unchanged}`);
-console.log('\nIteration 2 (v2 -> v3):');
-console.log(`  migrated: ${Object.keys(iter2.migrate).length}, dropped: ${iter2.drop.length}, unchanged: ${iter2.unchanged}`);
-console.log('\nComposed (v1 -> v3, single-hop):');
-console.log(`  migrated: ${Object.keys(composed.migrate).length}, dropped: ${composed.drop.length}, unchanged: ${composed.unchanged}`);
-
-if (iter2.drop.length > 0) {
-  const v2ById = new Map(collectAllDsaCheckables(v2Data).map((x) => [x.id, x.text]));
-  console.log('\nDropped in Iteration 2:');
-  for (const id of iter2.drop) {
-    console.log(`  ${id}  ("${(v2ById.get(id) || '').slice(0, 70)}")`);
-  }
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  runCli();
 }

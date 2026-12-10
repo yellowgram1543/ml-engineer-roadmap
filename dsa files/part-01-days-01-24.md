@@ -131,7 +131,7 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 | Medium | Container With Most Water (LC 11) | Move the shorter wall inward | 20 min |
 | Medium | Rotate Array (LC 189) | Three reversals, O(1) space | 20 min |
 | Medium | Find the Duplicate Number (LC 287) | Floyd cycle detection on array indices | 20 min |
-| Medium | Repeat and Missing Number (InterviewBit / GFG) | Math equations (sum & sum of squares) or XOR | 20 min |
+| Medium | Repeat and Missing Number (Striver · LC 645) | Math equations (sum & sum of squares) or XOR | 20 min |
 | Hard | Trapping Rain Water (LC 42) | Opposite ends with running max | 35 min |
 
 ### What interviewers probe
@@ -200,8 +200,8 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 | Medium | 4Sum (LC 18) | Sort + two nested loops + two pointers | 25 min |
 | Medium | Subarray Sum Equals K (LC 560) | Prefix sum + {0: 1} frequency map | 25 min |
 | Medium | Longest Consecutive Sequence (LC 128) | HashSet + start-of-sequence lookup | 25 min |
-| Medium | Largest Subarray with 0 Sum (GFG / LC 525) | Earliest prefix sum index map | 20 min |
-| Medium | Count Subarrays with Given XOR K (InterviewBit / GFG) | Prefix XOR running count hashmap | 25 min |
+| Medium | Largest Subarray with 0 Sum (Striver) | Earliest prefix sum index map | 20 min |
+| Medium | Count Subarrays with Given XOR K (Striver) | Prefix XOR running count hashmap | 25 min |
 | Medium | Continuous Subarray Sum (LC 523) | Prefix mod k + earliest index | 25 min |
 | Medium | Find All Duplicates in an Array (LC 442) | Negate the value at index \|x\|−1 | 15 min |
 | Medium | Find All Numbers Disappeared in an Array (LC 448) | Same marking; collect positives | 15 min |
@@ -342,7 +342,7 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 | Medium | Range Sum Query 2D — Immutable (LC 304) | 2D inclusion-exclusion | 25 min |
 | Medium | Contiguous Array (LC 525) | Map 0 to -1, prefix sum index map | 25 min |
 | Hard | Reverse Pairs (LC 493) | Modified merge sort split counting | 35 min |
-| Hard | Count Inversions in Array (GFG / LC 493 Var) | Merge sort inversion counting | 35 min |
+| Hard | Count Inversions in Array (Striver) | Merge sort inversion counting | 35 min |
 
 ### What interviewers probe
 
@@ -409,10 +409,10 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 | Medium | Find Minimum in Rotated Sorted Array (LC 153) | Pivot search comparison with high | 20 min |
 | Medium | Find Peak Element (LC 162) | Gradient / local monotonicity climb | 20 min |
 | Medium | Koko Eating Bananas (LC 875) | Predicate feasibility search on speed | 30 min |
-| Hard | Allocate Minimum Number of Pages (GFG / LC 410) | Feasibility check on max page limit | 35 min |
+| Hard | Allocate Minimum Number of Pages (Striver · LC 410) | Feasibility check on max page limit | 35 min |
 | Hard | Aggressive Cows (SPOJ / LC 1552) | Feasibility distance check on sorted stalls | 35 min |
-| Hard | Matrix Median (InterviewBit / GFG) | Row-wise binary search count | 40 min |
-| Hard | K-th Element of Two Sorted Arrays (GFG / LC 4 Var) | Partition invariant on two sorted arrays | 40 min |
+| Hard | Matrix Median (Striver) | Row-wise binary search count | 40 min |
+| Hard | K-th Element of Two Sorted Arrays (Striver) | Partition invariant on two sorted arrays | 40 min |
 | Hard | Median of Two Sorted Arrays (LC 4) | Partition cut balance condition | 45 min |
 
 ### What interviewers probe
@@ -545,7 +545,7 @@ Write each of these from a blank file, no reference, timed at 10 minutes each:
 | Medium | Longest Palindromic Substring (LC 5) | Expand around 2n-1 potential centres | 25 min |
 | Medium | Count and Say (LC 38) | Run-length string generation | 20 min |
 | Medium | Compare Version Numbers (LC 165) | Two-pointer chunk numerical comparison | 20 min |
-| Hard | Minimum Characters to Make Palindromic (GFG / LC 214) | KMP LPS on s + '#' + rev(s) | 35 min |
+| Hard | Minimum Characters to Make Palindromic (Striver · LC 214) | KMP LPS on s + '#' + rev(s) | 35 min |
 
 ### What interviewers probe
 
